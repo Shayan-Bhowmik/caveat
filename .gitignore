@@ -1,0 +1,29 @@
+# Local only
+/models/
+/.tools/
+/.venv/
+/.cache/
+/.footprint/
+/runs/
+.caveat/
+.claude/settings.local.json
+
+# Secrets
+.env*
+!.env.example
+
+# Build output
+node_modules/
+.next/
+/build/
+/dist/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+
+CLAUDE.md
+PLAN.md
+TICKETS.md
+PRD.md

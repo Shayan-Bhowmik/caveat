@@ -1,0 +1,1 @@
+This file marks the Caveat project folder. scripts/cleanup.sh refuses to delete a folder without it.

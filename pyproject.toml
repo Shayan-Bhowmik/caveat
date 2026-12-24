@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "caveat"
+version = "0.0.1"
+description = "Tells you whether a change broke your AI agent, at which step, and which edit caused it."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Shayan Bhowmik" }]
+dependencies = ["typer>=0.29.5,<1"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "ruff==0.17.8"]
+
+[project.scripts]
+caveat = "caveat.cli:app"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = [".cache", ".tools", "models", "runs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
