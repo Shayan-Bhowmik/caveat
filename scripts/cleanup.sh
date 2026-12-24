@@ -23,7 +23,8 @@ show_unpushed_work() {
   if [ -n "$unpushed" ]; then echo "  WARNING: commits not pushed:"; echo "$unpushed"; fi
   if [ -n "$stashed" ]; then echo "  WARNING: stashed changes:"; echo "$stashed"; fi
   if [ -z "$changed$unpushed$stashed" ]; then echo "  None found."; fi
-  echo "  Git ignores runs/, models/ and .env files, so they are never on GitHub."
+  echo "  Files in .gitignore are never on GitHub: runs/, models/, .env files and the planning"
+  echo "  documents (CLAUDE.md, PRD.md, PLAN.md, TICKETS.md). Copy any you want to keep."
 }
 
 # Everything is in one function so bash has read the whole script before deleting it.

@@ -1,10 +1,10 @@
 # Progress
 
-**Now:** T00 is built and tested. Shayan ran the full suite on 24 December 2026: 17 passed, including the deletion tests. Still to do: push it and check that GitHub Actions is green. Next is T01, the local model.
+**Now:** T00 is done and pushed. All 17 tests pass on this PC, and GitHub Actions is green on Windows and Linux. Next is T01, the local model.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
-| T00 | Project setup | 24 Dec | Built and tested, waiting for push |
+| T00 | Project setup | 24 Dec | Done |
 | T01 | Local model | 25 Dec | Not started |
 | T02 | Refund agent | 25 to 26 Dec | Not started |
 | T03 | Break it by hand | 26 Dec | Not started |
