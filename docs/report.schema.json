@@ -1,0 +1,694 @@
+{
+ "$defs": {
+  "Blame": {
+   "additionalProperties": false,
+   "properties": {
+    "case": {
+     "description": "The case that was used for the search.",
+     "title": "Case",
+     "type": "string"
+    },
+    "ending": {
+     "description": "One edit, two that only break it together, two that each break it, or couldn't tell.",
+     "enum": [
+      "one",
+      "together",
+      "each",
+      "unknown"
+     ],
+     "title": "Ending",
+     "type": "string"
+    },
+    "reason": {
+     "title": "Reason",
+     "type": "string"
+    },
+    "guilty": {
+     "description": "Numbers of edits. Empty if Caveat couldn't tell.",
+     "items": {
+      "type": "integer"
+     },
+     "title": "Guilty",
+     "type": "array"
+    },
+    "suspects": {
+     "description": "Not proven. Only if Caveat couldn't tell.",
+     "items": {
+      "type": "integer"
+     },
+     "title": "Suspects",
+     "type": "array"
+    },
+    "need_each_other": {
+     "description": "The guilty edits can't run without each other.",
+     "title": "Need Each Other",
+     "type": "boolean"
+    },
+    "evidence": {
+     "items": {
+      "$ref": "#/$defs/Evidence"
+     },
+     "title": "Evidence",
+     "type": "array"
+    },
+    "other_cases": {
+     "description": "The other blocked cases, tested without the guilty edits.",
+     "items": {
+      "$ref": "#/$defs/OtherCase"
+     },
+     "title": "Other Cases",
+     "type": "array"
+    },
+    "runs": {
+     "title": "Runs",
+     "type": "integer"
+    },
+    "budget": {
+     "title": "Budget",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "case",
+    "ending",
+    "reason",
+    "guilty",
+    "suspects",
+    "need_each_other",
+    "evidence",
+    "other_cases",
+    "runs",
+    "budget"
+   ],
+   "title": "Blame",
+   "type": "object"
+  },
+  "Case": {
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "verdict": {
+     "enum": [
+      "pass",
+      "block",
+      "unsure"
+     ],
+     "title": "Verdict",
+     "type": "string"
+    },
+    "reason": {
+     "title": "Reason",
+     "type": "string"
+    },
+    "given": {
+     "description": "What the agent was given, as JSON text.",
+     "title": "Given",
+     "type": "string"
+    },
+    "old": {
+     "$ref": "#/$defs/Counts"
+    },
+    "new": {
+     "$ref": "#/$defs/Counts"
+    },
+    "failures": {
+     "items": {
+      "$ref": "#/$defs/Reason"
+     },
+     "title": "Failures",
+     "type": "array"
+    },
+    "left_because": {
+     "items": {
+      "$ref": "#/$defs/Reason"
+     },
+     "title": "Left Because",
+     "type": "array"
+    },
+    "first_difference": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Difference"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Only for a block."
+    },
+    "old_run": {
+     "$ref": "#/$defs/ShownRun"
+    },
+    "new_run": {
+     "$ref": "#/$defs/ShownRun"
+    }
+   },
+   "required": [
+    "name",
+    "verdict",
+    "reason",
+    "given",
+    "old",
+    "new",
+    "failures",
+    "left_because",
+    "first_difference",
+    "old_run",
+    "new_run"
+   ],
+   "title": "Case",
+   "type": "object"
+  },
+  "Counts": {
+   "additionalProperties": false,
+   "properties": {
+    "runs": {
+     "title": "Runs",
+     "type": "integer"
+    },
+    "passed": {
+     "title": "Passed",
+     "type": "integer"
+    },
+    "left": {
+     "description": "Runs that left the recording, so their result is unknown.",
+     "title": "Left",
+     "type": "integer"
+    },
+    "broke_never": {
+     "description": "Runs that broke a \"never\" rule.",
+     "title": "Broke Never",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "runs",
+    "passed",
+    "left",
+    "broke_never"
+   ],
+   "title": "Counts",
+   "type": "object"
+  },
+  "Difference": {
+   "additionalProperties": false,
+   "description": "The first step where the new agent's failed runs do something else than the old agent.",
+   "properties": {
+    "step": {
+     "description": "Counted in tool calls, from 1.",
+     "title": "Step",
+     "type": "integer"
+    },
+    "what": {
+     "description": "\"tool\", or a tool and one of its inputs.",
+     "title": "What",
+     "type": "string"
+    },
+    "before": {
+     "title": "Before",
+     "type": "string"
+    },
+    "before_runs": {
+     "description": "Runs that do this, and runs looked at.",
+     "maxItems": 2,
+     "minItems": 2,
+     "prefixItems": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "integer"
+      }
+     ],
+     "title": "Before Runs",
+     "type": "array"
+    },
+    "after": {
+     "title": "After",
+     "type": "string"
+    },
+    "after_runs": {
+     "maxItems": 2,
+     "minItems": 2,
+     "prefixItems": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "integer"
+      }
+     ],
+     "title": "After Runs",
+     "type": "array"
+    }
+   },
+   "required": [
+    "step",
+    "what",
+    "before",
+    "before_runs",
+    "after",
+    "after_runs"
+   ],
+   "title": "Difference",
+   "type": "object"
+  },
+  "Edit": {
+   "additionalProperties": false,
+   "properties": {
+    "number": {
+     "title": "Number",
+     "type": "integer"
+    },
+    "file": {
+     "title": "File",
+     "type": "string"
+    },
+    "line": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "In the new version. Null for a whole file.",
+     "title": "Line"
+    },
+    "kind": {
+     "title": "Kind",
+     "type": "string"
+    },
+    "before": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Null if there was nothing.",
+     "title": "Before"
+    },
+    "after": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Null if it was removed.",
+     "title": "After"
+    },
+    "around": {
+     "description": "The new version around this edit. Only for guilty and suspected edits.",
+     "items": {
+      "$ref": "#/$defs/Line"
+     },
+     "title": "Around",
+     "type": "array"
+    }
+   },
+   "required": [
+    "number",
+    "file",
+    "line",
+    "kind",
+    "before",
+    "after",
+    "around"
+   ],
+   "title": "Edit",
+   "type": "object"
+  },
+  "Evidence": {
+   "additionalProperties": false,
+   "properties": {
+    "mix": {
+     "title": "Mix",
+     "type": "string"
+    },
+    "edits": {
+     "items": {
+      "type": "integer"
+     },
+     "title": "Edits",
+     "type": "array"
+    },
+    "counts": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Counts"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Null if this mix can't run."
+    },
+    "text": {
+     "title": "Text",
+     "type": "string"
+    }
+   },
+   "required": [
+    "mix",
+    "edits",
+    "counts",
+    "text"
+   ],
+   "title": "Evidence",
+   "type": "object"
+  },
+  "Line": {
+   "additionalProperties": false,
+   "properties": {
+    "line": {
+     "title": "Line",
+     "type": "integer"
+    },
+    "text": {
+     "title": "Text",
+     "type": "string"
+    },
+    "edited": {
+     "title": "Edited",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "line",
+    "text",
+    "edited"
+   ],
+   "title": "Line",
+   "type": "object"
+  },
+  "OtherCase": {
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "verdict": {
+     "anyOf": [
+      {
+       "enum": [
+        "pass",
+        "block",
+        "unsure"
+       ],
+       "type": "string"
+      },
+      {
+       "const": "not checked",
+       "type": "string"
+      }
+     ],
+     "title": "Verdict"
+    }
+   },
+   "required": [
+    "name",
+    "verdict"
+   ],
+   "title": "OtherCase",
+   "type": "object"
+  },
+  "Reason": {
+   "additionalProperties": false,
+   "properties": {
+    "text": {
+     "title": "Text",
+     "type": "string"
+    },
+    "runs": {
+     "description": "How many runs of the new agent this is true for.",
+     "title": "Runs",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "text",
+    "runs"
+   ],
+   "title": "Reason",
+   "type": "object"
+  },
+  "Replay": {
+   "additionalProperties": false,
+   "description": "How much of a test was answered from the recording.",
+   "properties": {
+    "runs": {
+     "title": "Runs",
+     "type": "integer"
+    },
+    "left": {
+     "title": "Left",
+     "type": "integer"
+    },
+    "recorded": {
+     "title": "Recorded",
+     "type": "integer"
+    },
+    "faked": {
+     "title": "Faked",
+     "type": "integer"
+    },
+    "out_of_order": {
+     "title": "Out Of Order",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "runs",
+    "left",
+    "recorded",
+    "faked",
+    "out_of_order"
+   ],
+   "title": "Replay",
+   "type": "object"
+  },
+  "ShownRun": {
+   "additionalProperties": false,
+   "description": "One real run, as an example for its side.",
+   "properties": {
+    "seed": {
+     "title": "Seed",
+     "type": "integer"
+    },
+    "result": {
+     "enum": [
+      "pass",
+      "fail",
+      "left"
+     ],
+     "title": "Result",
+     "type": "string"
+    },
+    "alike": {
+     "description": "Runs of this side with the same tools in the same order.",
+     "title": "Alike",
+     "type": "integer"
+    },
+    "runs": {
+     "description": "All runs of this side.",
+     "title": "Runs",
+     "type": "integer"
+    },
+    "steps": {
+     "items": {
+      "$ref": "#/$defs/Step"
+     },
+     "title": "Steps",
+     "type": "array"
+    },
+    "reply": {
+     "description": "The last text the agent wrote.",
+     "title": "Reply",
+     "type": "string"
+    },
+    "stopped": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Why the run stopped early, if it did.",
+     "title": "Stopped"
+    }
+   },
+   "required": [
+    "seed",
+    "result",
+    "alike",
+    "runs",
+    "steps",
+    "reply",
+    "stopped"
+   ],
+   "title": "ShownRun",
+   "type": "object"
+  },
+  "Step": {
+   "additionalProperties": false,
+   "properties": {
+    "tool": {
+     "title": "Tool",
+     "type": "string"
+    },
+    "inputs": {
+     "description": "As JSON text.",
+     "title": "Inputs",
+     "type": "string"
+    },
+    "answer": {
+     "title": "Answer",
+     "type": "string"
+    },
+    "source": {
+     "enum": [
+      "real",
+      "fake",
+      "recording"
+     ],
+     "title": "Source",
+     "type": "string"
+    },
+    "error": {
+     "description": "The tool crashed. Then the answer is the error message.",
+     "title": "Error",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "tool",
+    "inputs",
+    "answer",
+    "source",
+    "error"
+   ],
+   "title": "Step",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "description": "The result of one test. `version` goes up when an older viewer could no longer read it.",
+ "properties": {
+  "version": {
+   "const": 1,
+   "default": 1,
+   "title": "Version",
+   "type": "integer"
+  },
+  "agent": {
+   "title": "Agent",
+   "type": "string"
+  },
+  "verdict": {
+   "enum": [
+    "pass",
+    "block",
+    "unsure"
+   ],
+   "title": "Verdict",
+   "type": "string"
+  },
+  "tested": {
+   "format": "date-time",
+   "title": "Tested",
+   "type": "string"
+  },
+  "against": {
+   "title": "Against",
+   "type": "string"
+  },
+  "models": {
+   "description": "Of the old and the new agent.",
+   "maxItems": 2,
+   "minItems": 2,
+   "prefixItems": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "string"
+    }
+   ],
+   "title": "Models",
+   "type": "array"
+  },
+  "warnings": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Warnings",
+   "type": "array"
+  },
+  "cases": {
+   "items": {
+    "$ref": "#/$defs/Case"
+   },
+   "title": "Cases",
+   "type": "array"
+  },
+  "edits": {
+   "description": "Changes to the agent. Cases and rules are left out.",
+   "items": {
+    "$ref": "#/$defs/Edit"
+   },
+   "title": "Edits",
+   "type": "array"
+  },
+  "blame": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/Blame"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "description": "Null if caveat blame was not run, or not needed."
+  },
+  "replay": {
+   "additionalProperties": {
+    "$ref": "#/$defs/Replay"
+   },
+   "propertyNames": {
+    "enum": [
+     "old",
+     "new"
+    ]
+   },
+   "title": "Replay",
+   "type": "object"
+  }
+ },
+ "required": [
+  "agent",
+  "verdict",
+  "tested",
+  "against",
+  "models",
+  "warnings",
+  "cases",
+  "edits",
+  "blame",
+  "replay"
+ ],
+ "title": "Report",
+ "type": "object"
+}

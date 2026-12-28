@@ -20,7 +20,7 @@ dev = ["pytest==9.2.0", "ruff==0.17.8"]
 caveat = "caveat.cli:run"
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/agents/refund"]
+include = ["/src", "/tests", "/agents/refund", "/viewer"]
 
 # `caveat init` copies these. They stay out of src so that there is only one refund agent.
 [tool.hatch.build.targets.wheel.force-include]
@@ -31,6 +31,8 @@ include = ["/src", "/tests", "/agents/refund"]
 "agents/refund/record.py" = "caveat/starter/record.py"
 "agents/refund/rules.toml" = "caveat/starter/rules.toml"
 "agents/refund/tools.py" = "caveat/starter/tools.py"
+"viewer/report.css" = "caveat/viewer/report.css"
+"viewer/report.js" = "caveat/viewer/report.js"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

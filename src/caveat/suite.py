@@ -6,7 +6,7 @@ What a recording folder holds:
     version/         a copy of the agent's files
     baseline/        replays of that copy
     old_<id>/        the same for an older version from Git: version/ and runs/
-    test_<time>/     one test: version/, runs/ and result.json, and blame.json after caveat blame
+    test_<time>/     one test: version/, runs/ and result.json. Later also blame.json and report.*
     mix_<id>/        the agent with only some of the edits: version/ and runs/
 """
 
@@ -244,6 +244,7 @@ def compare(
         "tested": datetime.now().astimezone().isoformat(timespec="seconds"),
         "against": against,
         "recording": folder.name,
+        "old_runs": old.runs.relative_to(folder).as_posix(),
         "models": [side.version.settings.model.name for side in (old, new)],
         "cases": {
             name: _explain(case, checker, old_runs[name], new_runs[name])
@@ -255,6 +256,8 @@ def compare(
         },
         "note": _untested_code(old.version, new.version),
     }
+    # The old agent can be another one than the last time.
+    (new.runs.parent / "blame.json").unlink(missing_ok=True)
     text = json.dumps(result, indent=1, ensure_ascii=False) + "\n"
     (new.runs.parent / "result.json").write_text(text, encoding="utf-8", newline="\n")
     return result

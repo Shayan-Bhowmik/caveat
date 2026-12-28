@@ -10,6 +10,7 @@ import typer
 
 from caveat import blame as blaming
 from caveat import doctor as pc
+from caveat import report as reporting
 from caveat import server, starter
 from caveat.lock import AGAIN, changes_since, lock_file, read_lock, write_lock
 from caveat.model import Model, ModelError
@@ -194,6 +195,19 @@ def blame(
         _fail(RuntimeError("Stopped. The finished runs are kept, so the same command carries on"))
     typer.echo("\n" + "\n".join(blaming.report_lines(found)))
     raise typer.Exit(2 if found["ending"] == "unknown" else 0)
+
+
+@app.command()
+def report(config: Config = Path("caveat.toml")) -> None:
+    """Make a web page of the last test, and of blame if you ran it. It opens offline."""
+    try:
+        now = working_version(config)
+        folder = latest_recording(now.settings.agent.name)
+        place = reporting.last_test(folder)
+        page = reporting.save(reporting.build(folder, place, now), place)
+    except PROBLEMS as error:
+        _fail(error)
+    typer.echo(f"Saved to {page.resolve()}\nDouble-click it to open it. The data is in report.json")
 
 
 @app.command()

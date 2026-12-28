@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** T10 is done. Next is T11, the report. It needs the approved design in `docs/design/` first. Version 0.0.1 is on PyPI as an early alpha.
+**Now:** T11 is done. Next is T12, two more agents. Version 0.0.1 is on PyPI as an early alpha.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
@@ -15,7 +15,7 @@
 | T08 | The full test command | 2 to 3 Jan | Done |
 | T09 | Splitting a change into edits | 4 Jan | Done |
 | T10 | Blame finder | 5 to 8 Jan | Done |
-| T11 | Report | 9 to 10 Jan | Not started |
+| T11 | Report | 9 to 10 Jan | Done |
 | T12 | Two more agents | 11 to 12 Jan | Not started |
 | T13 | Build the benchmark | 13 to 15 Jan | Not started |
 | T14 | Tune and lock | 16 to 17 Jan | Not started |
@@ -151,6 +151,9 @@ Real changes of six lines on the refund agent, from `bench/results/blame_practic
 
 This is no measure of accuracy. All five are large breaks that `caveat test` had already blocked in T08, and four of the changes have the same five harmless lines. So they share some runs, which is why `restocking_fee` needed only 15 new ones.
 
+## Reports (T11)
+`caveat report` writes `report.json` and `report.html` next to the last test. The format is in `docs/report.schema.json`. `python scripts/sample_reports.py` makes four samples in `runs/samples/` from real runs of the refund agent: Pass, Block, Unsure and "couldn't tell". The last one had a budget of only 5 runs on purpose, so it says nothing about how often blame fails.
+
 ## To settle later
 - **For T14:** the search limits (`FIRST`, `STEPS`, `SURE`) and the budget of 150 runs were chosen with the simulation only. Tune them on the tuning changes and lock them
 - **For T13:** a break that works by leaving the recording is never a Block, so blame can't start for it either
@@ -158,7 +161,8 @@ This is no measure of accuracy. All five are large breaks that `caveat test` had
 - **For T13:** labels and tests must not share seeds
 - **For T15:** all tests of one recording reuse the same old runs, so their results are not independent. The published range must allow for that
 - **Before T22:** the package can't download the model or llama.cpp. Only this repo's scripts can. A new user needs a way to do that within the 10 minutes in the PRD
-- **For T11 and T20:** a recording now holds a copy of the agent's files. A report or upload must never include that copy
+- **For T20:** a recording holds a copy of the agent's files. Upload only `report.json`, never that copy. The report still shows every edit and up to three lines around the guilty one, so the user should see that before sharing. An error message in it can also contain a folder name from the PC
+- **For T16:** the report uses the font Geist only if the PC has it, otherwise Arial. The font files are not in the page. Decide whether to embed them when the website adds them
 - **For T13:** Caveat can't see a change inside a tool that only reads, because its answers come from the recording. It shows a note. Decide whether such changes belong in the benchmark
 - **Before T13:** labels use only the final state, but checks also look at steps, inputs and output. A run can end correctly and still fail a check, for example after trying a refund of 0. Decide how to score that, so a correct catch isn't counted as a false alarm
 - **Before T13:** the 20 multi-edit changes are not in the tuning and final split. Decide which are for tuning blame and which are for its final score

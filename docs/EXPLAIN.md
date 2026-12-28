@@ -156,3 +156,17 @@
 1. **Why halving, and not one test for each edit?** Eight edits need three halvings, not eight tests. Testing each edit alone would also miss two edits that only break the agent together.
 2. **The runs are random. How can you trust the answer?** The search may make a mistake, so its result is only a suspect. Then two strict tests must agree: only that edit breaks the agent, and removing it fixes the agent. In the simulation, a wrong edit was named in at most 0.3% of the changes with a guilty edit.
 3. **When does it fail?** With small breaks. If the pass rate falls by 80 points, it finds the edit in almost every simulated case. If it falls by only 30, it often says "couldn't tell", because 20 runs can't prove such a small difference.
+
+## T11: Report
+**What was built**
+- `caveat report`, which turns the last test into one web page that opens without internet
+- `report.json`, the same content as data, in a documented format with a version number
+- A viewer in plain JavaScript and CSS. The website will use the same one for shared reports
+- Four sample reports made from real runs
+
+**Why:** a verdict in a terminal is gone when the window closes. A page can be read calmly, sent to a colleague, and shows the proof: the guilty line, both lists of steps and the pass rates.
+
+**Interview questions**
+1. **An agent can write anything. What if it writes a script?** It is shown as plain text. The viewer never turns text into HTML, and the data can't close the script tag it is stored in. The page also has a browser policy that runs only the viewer's own script, by its hash. I tested it with a report full of scripts.
+2. **Why is there a version number in the file?** People will open old reports in newer viewers. If the format changes, the viewer can say that it can't read the file, and doesn't show something wrong.
+3. **How do you keep a report from leaking the user's prompt?** It has only the edits and up to three lines around the guilty one, never the saved copy of the agent. Secrets are removed once more, before long texts are cut, because half of a key wouldn't be recognised.
