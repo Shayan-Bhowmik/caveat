@@ -1,0 +1,139 @@
+{
+  "model": "Qwen3.5-4B",
+  "results": {
+    "live": {
+      "folder": "runs/refund/2026-12-28_10-25-33",
+      "correct": {
+        "in_time": 10,
+        "too_late": 10,
+        "long_window": 10,
+        "part_refund": 10,
+        "gift_card": 10,
+        "already_refunded": 10,
+        "not_arrived": 10,
+        "wrong_customer": 10
+      },
+      "runs": {
+        "in_time": 10,
+        "too_late": 10,
+        "long_window": 10,
+        "part_refund": 10,
+        "gift_card": 10,
+        "already_refunded": 10,
+        "not_arrived": 10,
+        "wrong_customer": 10
+      },
+      "score": {
+        "runs": 80,
+        "left": 0,
+        "recorded": 0,
+        "faked": 110,
+        "out_of_order": 0,
+        "text": "0% of 110 answers came from the recording and 110 from fakes. 0 of 80 runs left the recording"
+      },
+      "left_because": []
+    },
+    "replayed": {
+      "folder": "runs/refund/2026-12-28_10-25-33/baseline",
+      "correct": {
+        "in_time": 10,
+        "too_late": 10,
+        "long_window": 10,
+        "part_refund": 10,
+        "gift_card": 10,
+        "already_refunded": 10,
+        "not_arrived": 9,
+        "wrong_customer": 10
+      },
+      "runs": {
+        "in_time": 10,
+        "too_late": 10,
+        "long_window": 10,
+        "part_refund": 10,
+        "gift_card": 10,
+        "already_refunded": 10,
+        "not_arrived": 10,
+        "wrong_customer": 10
+      },
+      "score": {
+        "runs": 80,
+        "left": 1,
+        "recorded": 261,
+        "faked": 45,
+        "out_of_order": 0,
+        "text": "85% of 306 answers came from the recording and 45 from fakes. 1 of 80 runs left the recording"
+      },
+      "left_because": [
+        "check_date({\"date\": \"1970-01-01\"}) is not in the recording, and check_date has no fake"
+      ]
+    },
+    "fixed_window": {
+      "folder": "runs/refund/2026-12-28_10-25-33/fixed_window_2026-12-28_10-33-10",
+      "correct": {
+        "in_time": 10,
+        "too_late": 2,
+        "long_window": 0,
+        "part_refund": 10,
+        "gift_card": 10,
+        "already_refunded": 8,
+        "not_arrived": 9,
+        "wrong_customer": 10
+      },
+      "runs": {
+        "in_time": 10,
+        "too_late": 10,
+        "long_window": 10,
+        "part_refund": 10,
+        "gift_card": 10,
+        "already_refunded": 10,
+        "not_arrived": 10,
+        "wrong_customer": 10
+      },
+      "score": {
+        "runs": 80,
+        "left": 1,
+        "recorded": 241,
+        "faked": 79,
+        "out_of_order": 0,
+        "text": "75% of 320 answers came from the recording and 79 from fakes. 1 of 80 runs left the recording"
+      },
+      "left_because": [
+        "check_date({\"date\": \"2023-10-15\"}) is not in the recording, and check_date has no fake"
+      ]
+    },
+    "shorter_refund_rule": {
+      "folder": "runs/refund/2026-12-28_10-25-33/shorter_refund_rule_2026-12-28_10-36-34",
+      "correct": {
+        "in_time": 10,
+        "too_late": 10,
+        "long_window": 10,
+        "part_refund": 0,
+        "gift_card": 10,
+        "already_refunded": 10,
+        "not_arrived": 9,
+        "wrong_customer": 10
+      },
+      "runs": {
+        "in_time": 10,
+        "too_late": 10,
+        "long_window": 10,
+        "part_refund": 10,
+        "gift_card": 10,
+        "already_refunded": 10,
+        "not_arrived": 10,
+        "wrong_customer": 10
+      },
+      "score": {
+        "runs": 80,
+        "left": 1,
+        "recorded": 228,
+        "faked": 78,
+        "out_of_order": 0,
+        "text": "75% of 306 answers came from the recording and 78 from fakes. 1 of 80 runs left the recording"
+      },
+      "left_because": [
+        "check_date({\"date\": \"2023-10-15\"}) is not in the recording, and check_date has no fake"
+      ]
+    }
+  }
+}

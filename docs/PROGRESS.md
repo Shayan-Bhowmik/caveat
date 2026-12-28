@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** T04 is done. `caveat record` saves runs of the refund agent, without secrets. Next is T05, replay.
+**Now:** T05 is done. The refund agent can be replayed against a recording. Next is T06, checks.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
@@ -9,7 +9,7 @@
 | T02 | Refund agent | 25 to 26 Dec | Done |
 | T03 | Break it by hand | 26 Dec | Done |
 | T04 | Recording | 27 Dec | Done |
-| T05 | Replay | 28 to 29 Dec | Not started |
+| T05 | Replay | 28 to 29 Dec | Done |
 | T06 | Checks | 30 Dec | Not started |
 | T07 | Verdicts | 31 Dec to 1 Jan | Not started |
 | T08 | The full test command | 2 to 3 Jan | Not started |
@@ -60,9 +60,21 @@ Correct runs, 10 for each case. Cases not listed scored 9 or 10 of 10 with every
 | `part_refund` | 10 | 10 | 0 | 10 | 10 |
 | All cases, of 80 | 79 | 80 | 70 | 80 | 61 |
 
+## Replay against live runs (T05)
+Correct runs of 80 (eight cases, seeds 1 to 10, 4B model), from `bench/results/replay_check.json`. The live numbers for the two changes are from T03.
+
+| | Live | Replayed | Left the recording |
+| --- | --- | --- | --- |
+| Unchanged agent | 80 | 79 | 1 |
+| `fixed_window` | 61 | 59 | 1 |
+| `shorter_refund_rule` | 70 | 69 | 1 |
+
+All three stopped runs were in `not_arrived`: the agent made up a delivery date and asked `check_date` about it. That exact date was never recorded.
+
 ## To settle later
-- **For T05:** clean the inputs of a live call with the same key before comparing them with a recording. Saved runs hold labels such as `[email:3f9a1c2b]`, not the real value
-- **For T05:** `issue_refund` and `send_message` change the fake shop. If their answer comes from a recording, the shop must still be updated, or the final state will be wrong
+- **For T06:** expected values in the cases must be cleaned with the same key before they are compared with a saved final state, or a case with an email in it always fails
+- **For T07:** decide how a run that left the recording counts. It isn't correct, but it doesn't prove a break either. If many runs leave, the verdict should be Unsure
+- **For T08:** a recording must be refused when the cases or tools changed after it was made. Replay doesn't notice that yet
 - **For T08:** `caveat init` must add `runs/` and `.caveat/` to the user's `.gitignore`
 - **Before T07:** judge each case by itself, not only the total. `shorter_refund_rule` ruins one case completely, but the total falls only from 79 to 70 of 80, which is less than the 20 points in the plan
 - **Before T08:** a harmless edit can still change the usual steps. `reworded_date_rule` made most `already_refunded` runs one step longer. A different step alone must not count as a break

@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, NoReturn
 
 from caveat.model import ModelError, Reply
 from caveat.redact import Redactor, load_key
@@ -18,6 +18,10 @@ from caveat.runs import End, ModelStep, Run, Start, Step, ToolStep, save_run
 from caveat.settings import Settings, SettingsError, load_cases
 
 ToolCaller = Callable[[str, Any], Any]  # Takes a tool's name and its arguments.
+
+
+class LeftRecording(BaseException):
+    """Stops a replay. Not an Exception, so an agent that catches every error can't hide it."""
 
 
 class Session:
@@ -28,7 +32,8 @@ class Session:
         self.seed = seed
         self.steps: list[Step] = []
         self.problem: Exception | None = None
-        self._kinds = kinds
+        self.left: str | None = None
+        self.kinds = kinds
         self._allow_changes = allow_changes
         self._final_state: Callable[[], Any] | None = None
 
@@ -43,10 +48,18 @@ class Session:
     def read_final_state(self) -> Any:
         if self._final_state is None:
             raise SettingsError("The agent's run function must call session.final_state_from(...)")
-        return _copy(self._final_state(), "The final state")
+        return copy_json(self._final_state(), "The final state")
+
+    def leave(self, reason: str) -> NoReturn:
+        self.left = self.left or reason
+        raise LeftRecording(self.left)
+
+    def stop_if_left(self) -> None:
+        if self.left:
+            raise LeftRecording(self.left)
 
     def check_offered(self, tools: Iterable[dict[str, Any]]) -> None:
-        missing = {tool["function"]["name"] for tool in tools} - self._kinds.keys()
+        missing = {tool["function"]["name"] for tool in tools} - self.kinds.keys()
         if missing:
             raise SettingsError(
                 f"Add these tools to [tools] in caveat.toml: {', '.join(sorted(missing))}. "
@@ -57,7 +70,7 @@ class Session:
         self, name: str, real: ToolCaller | None, fake: ToolCaller | None
     ) -> tuple[ToolCaller, str]:
         """Which function answers this call, and whether it is the real tool or the fake."""
-        kind = self._kinds.get(name)
+        kind = self.kinds.get(name)
         if kind == "changes" and not self._allow_changes:
             raise SettingsError(changes_message([name]))
         if kind in ("reads", "changes"):
@@ -79,6 +92,12 @@ class Session:
             yield
         except Exception as error:
             step.error = f"{type(error).__name__}: {error}"
+            if step.type == "tool":
+                step.error_type = f"{type(error).__module__}.{type(error).__qualname__}"
+                try:
+                    step.error_args = copy_json(list(error.args), "The error")
+                except SettingsError:
+                    pass  # A replay then stops here, because it can't raise the same error.
             raise
         finally:
             step.seconds = round(time.perf_counter() - started, 3)
@@ -105,15 +124,16 @@ class RecordedModel:
         **settings: Any,
     ) -> Reply:
         with self._session.watching():
+            self._session.stop_if_left()
             self._session.check_offered(tools)
             step = ModelStep(
-                messages=_copy(list(messages), "The conversation"),
-                tools=_copy(list(tools), "The list of tools"),
-                settings=_copy(settings, "The model settings"),
+                messages=copy_json(list(messages), "The conversation"),
+                tools=copy_json(list(tools), "The list of tools"),
+                settings=copy_json(settings, "The model settings"),
             )
             with self._session.recording(step):
                 reply = self._model.chat(messages, tools, **settings)
-            step.reply = _copy(reply.message, "The model's reply")
+            step.reply = copy_json(reply.message, "The model's reply")
             step.finish_reason = reply.finish_reason
             step.prompt_tokens, step.output_tokens = reply.prompt_tokens, reply.output_tokens
             return reply
@@ -128,15 +148,15 @@ class Tools:
     def call(self, name: str, arguments: Any) -> Any:
         with self._session.watching():
             function, source = self._session.choose(name, self._real, self._fake)
-            copied = _copy(arguments, f"The input of {name}")
+            copied = copy_json(arguments, f"The input of {name}")
             step = ToolStep(name=name, arguments=copied, source=source)
             with self._session.recording(step):
                 result = function(name, arguments)
-            step.result = _copy(result, f"The answer of {name}")
+            step.result = copy_json(result, f"The answer of {name}")
             return result
 
 
-def _copy(value: Any, what: str) -> Any:
+def copy_json(value: Any, what: str) -> Any:
     """The value as it is now, in the form it will be saved. The agent may change it later."""
     try:
         return json.loads(json.dumps(value))
@@ -164,57 +184,81 @@ def load_agent(settings: Settings) -> Callable[[Session, dict[str, Any]], None]:
         ) from error
 
 
-def run_once(
-    agent: Callable, model: Any, settings: Settings, case: dict, seed: int, allow_changes: bool
-) -> Run:
-    session = Session(model, seed, settings.tools, allow_changes)
+def make_redactor(settings: Settings) -> Redactor:
+    return Redactor(load_key(Path.cwd()), settings.secrets.patterns)
+
+
+def run_once(agent: Callable, session: Session, settings: Settings, case: dict) -> Run:
     start = Start(
         agent=settings.agent.name,
         case=case["name"],
-        seed=seed,
+        seed=session.seed,
         model=settings.model.name,
         started=datetime.now().astimezone().isoformat(timespec="seconds"),
     )
     started, crash = time.perf_counter(), None
     try:
         agent(session, copy.deepcopy(case))
+    except LeftRecording:
+        pass  # The session knows why.
     except Exception as error:
         crash = f"{type(error).__name__}: {error}"
     seconds = round(time.perf_counter() - started, 3)
     if session.problem:
         raise session.problem  # The model or the settings failed, so this is not a real run.
-    end = End(final_state=session.read_final_state(), error=crash, seconds=seconds)
+    end = End(
+        final_state=session.read_final_state(),
+        error=crash,
+        left_recording=session.left,
+        seconds=seconds,
+    )
     return Run(start=start, steps=session.steps, end=end)
 
 
-def record(
+def run_all(
     settings: Settings,
-    model: Any,
-    runs: int,
+    make_session: Callable[[dict, int], Session],
+    seeds: Sequence[int],
     at_once: int,
-    allow_changes: bool = False,
-    show: Callable[[Run], None] = lambda run: None,
+    folder: Path,
+    redactor: Redactor,
+    show: Callable[[Run], None],
 ) -> Path:
-    """Runs every case with seeds 1 to runs. Returns the folder with the recording."""
+    """Runs every case with every seed and saves the runs in this folder."""
     agent, cases = load_agent(settings), load_cases(settings.agent.cases)
-    redactor = Redactor(load_key(Path.cwd()), settings.secrets.patterns)
     if any(redactor.clean(case["name"]) != case["name"] for case in cases):
         raise SettingsError("A case name looks like a secret, and file names show it. Change it")
-    folder = Path.cwd() / "runs" / settings.agent.name / f"{datetime.now():%Y-%m-%d_%H-%M-%S}"
     unfinished = folder.with_name(folder.name + ".part")
     unfinished.mkdir(parents=True)
 
     def job(case: dict, seed: int) -> Run:
-        run = run_once(agent, model, settings, case, seed, allow_changes)
+        run = run_once(agent, make_session(case, seed), settings, case)
         return save_run(run, unfinished / f"{case['name']}-{seed}.jsonl", redactor)
 
     with ThreadPoolExecutor(at_once) as pool:
-        jobs = [pool.submit(job, case, seed) for case in cases for seed in range(1, runs + 1)]
+        jobs = [pool.submit(job, case, seed) for case in cases for seed in seeds]
         try:
             for done in as_completed(jobs):
                 show(done.result())
         except BaseException:
             pool.shutdown(cancel_futures=True)
             raise
-    unfinished.rename(folder)  # Only a complete recording gets its final name.
+    unfinished.rename(folder)  # Only a complete set of runs gets its final name.
     return folder
+
+
+def record(
+    settings: Settings,
+    model: Any,
+    seeds: Sequence[int],
+    at_once: int,
+    allow_changes: bool = False,
+    show: Callable[[Run], None] = lambda run: None,
+) -> Path:
+    """Records the working agent. Returns the folder with the recording."""
+
+    def session(case: dict, seed: int) -> Session:
+        return Session(model, seed, settings.tools, allow_changes)
+
+    folder = Path.cwd() / "runs" / settings.agent.name / f"{datetime.now():%Y-%m-%d_%H-%M-%S}"
+    return run_all(settings, session, seeds, at_once, folder, make_redactor(settings), show)

@@ -11,7 +11,8 @@ from caveat import server
 from caveat.model import Model, ModelError
 from caveat.record import changes_message
 from caveat.record import record as record_runs
-from caveat.runs import Run
+from caveat.replay import load_runs, replay, score
+from caveat.runs import Run, RunFileError
 from caveat.settings import SettingsError, load_settings
 
 app = typer.Typer(help="Find the edit that broke your AI agent.", no_args_is_help=True)
@@ -57,10 +58,12 @@ def _describe(state: server.Running) -> str:
 
 
 def _show_run(run: Run) -> None:
-    crashed = f", CRASHED: {run.end.error}" if run.end.error else ""
+    ending = f", CRASHED: {run.end.error}" if run.end.error else ""
+    if run.end.left_recording:
+        ending = f", LEFT THE RECORDING: {run.end.left_recording}"
     typer.echo(
         f"{run.start.case}, seed {run.start.seed}: {len(run.steps)} steps, {run.tokens} tokens, "
-        f"{run.end.seconds:.1f} s{crashed}"
+        f"{run.end.seconds:.1f} s{ending}"
     )
 
 
@@ -72,7 +75,7 @@ def record(
         bool, typer.Option("--allow-changes", help='Let tools marked "changes" really run.')
     ] = False,
 ) -> None:
-    """Save runs of the working agent."""
+    """Save runs of the working agent, then replay it to get a fair baseline."""
     root = pc.project_root()
     try:
         settings = load_settings(config)
@@ -80,12 +83,16 @@ def record(
         if real_changes and not allow_changes:
             raise SettingsError(changes_message(real_changes))
         with server.borrowed(root, settings.model.name) as state:
-            folder = record_runs(
-                settings, Model(state.url), runs, state.runs_at_once, allow_changes, _show_run
-            )
-    except (SettingsError, server.ServerError, ModelError, OSError) as error:
+            model, seeds, at_once = Model(state.url), range(1, runs + 1), state.runs_at_once
+            typer.echo("Recording the agent ...")
+            folder = record_runs(settings, model, seeds, at_once, allow_changes, _show_run)
+            typer.echo(f"Saved to {folder}\n\nReplaying the same agent ...")
+            baseline = folder / "baseline"
+            replay(settings, model, folder, baseline, seeds, at_once, _show_run)
+            replayed = [run for case in load_runs(baseline).values() for run in case]
+    except (SettingsError, server.ServerError, ModelError, RunFileError, OSError) as error:
         _fail(error)
-    typer.echo(f"Saved to {folder}")
+    typer.echo(f"Saved to {baseline}\n\nReplay score: {score(replayed)}")
 
 
 @model_app.command("start")

@@ -71,3 +71,17 @@
 1. **How do you keep secrets out of the files?** One function saves runs, and it always cleans them first. It looks for known shapes, such as API keys, emails and card numbers, and for fields with names like "password". Tests plant made-up secrets in every place that is saved and then search every file. A secret in an unknown shape can still slip through, so users can add their own patterns.
 2. **Why not replace every email with the same word?** Then two customers would look the same, and replay could give one customer's answer to the other. Each secret gets its own code, made with a random key that stays on the PC.
 3. **What if the agent hides an error from the model server?** The session remembers it and stops the recording. Otherwise a server problem would be saved as the agent's behaviour and spoil the comparison.
+
+## T05: Replay
+**What was built**
+- Replay: the model runs for real, but tool answers come from the recording or from a fake. If neither has an answer, the run stops
+- `caveat record` now also replays the unchanged agent, as a fair baseline for later tests
+- A replay score: how many answers were recorded, how many came from fakes, and how many runs had to stop
+- `scripts/check_replay.py`, which compares live and replayed results
+
+**Why:** an edited agent can be tested again and again without sending emails or paying money, and both versions get the same answers to the same questions.
+
+**Interview questions**
+1. **How do you know that replay never makes something up?** There are only two places an answer can come from: a saved run or the developer's own fake. Without either, the run stops. The real tools are dropped when the session starts, so no code can call them. A test tries many calls and checks where each answer came from.
+2. **What if the agent catches the stop signal?** The signal isn't a normal error, so `except Exception` doesn't catch it. Even if the agent catches everything, the session remembers and marks the run.
+3. **Why run the fake when you already have a recorded answer?** The fake is where refunds and messages are kept. If it were skipped, the final state would miss them. It also notices when an earlier step was different, so the recorded answer no longer fits.

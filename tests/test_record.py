@@ -40,7 +40,8 @@ def settings(**changes):
 
 def one_run(agent, model, kinds=None, allow_changes=False):
     chosen = settings(tools=kinds or {"look": "reads"})
-    return run_once(agent, model, chosen, {"name": "one"}, 7, allow_changes)
+    session = Session(model, 7, chosen.tools, allow_changes)
+    return run_once(agent, session, chosen, {"name": "one"})
 
 
 def small_agent(session, case):
@@ -233,7 +234,7 @@ def run(session, case):
 
 def test_planted_secrets_never_reach_the_disk(project):
     model = EveryRun(tool_reply("look", what=" and ".join(SECRETS)))
-    folder = record(settings(), model, runs=3, at_once=3)
+    folder = record(settings(), model, seeds=[1, 2, 3], at_once=3)
     assert len(list(folder.iterdir())) == 6
     for file in project.rglob("*"):
         if file.is_file() and file.suffix not in (".py", ".pyc"):
@@ -246,7 +247,7 @@ def test_planted_secrets_never_reach_the_disk(project):
 
 def test_failed_recording_keeps_no_final_folder(project):
     with pytest.raises(ModelError):
-        record(settings(), ScriptedModel([]), runs=2, at_once=2)
+        record(settings(), ScriptedModel([]), seeds=[1, 2], at_once=2)
     assert [folder.suffix for folder in (project / "runs" / "demo").iterdir()] == [".part"]
 
 
@@ -324,7 +325,7 @@ def test_refund_agent_records_with_under_10_changed_lines(monkeypatch):
         ]
     )
     case = load_cases(chosen.agent.cases)[0]
-    run = run_once(load_agent(chosen), model, chosen, case, 1, allow_changes=False)
+    run = run_once(load_agent(chosen), Session(model, 1, chosen.tools), chosen, case)
     assert run.end.final_state == case["expected"]
     tools = [(step.name, step.source) for step in run.steps if step.type == "tool"]
     assert tools == [("find_order", "real"), ("issue_refund", "fake"), ("send_message", "fake")]

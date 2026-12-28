@@ -40,9 +40,12 @@ class ToolStep(_Line):
     type: Literal["tool"] = "tool"
     name: str
     arguments: Any  # None if the model did not write valid JSON.
-    source: Literal["real", "fake"]
+    source: Literal["real", "fake", "recording"]
     result: Any = None
     error: str | None = None  # The tool crashed. A tool that answers "not found" has a result.
+    error_type: str | None = None  # With error_args, enough to raise the same error in a replay.
+    error_args: list[Any] | None = None
+    out_of_order: bool = False  # Replay: recorded after other actions than in this run.
     seconds: float = 0.0
 
 
@@ -63,6 +66,7 @@ class End(_Line):
     type: Literal["end"] = "end"
     final_state: Any = None
     error: str | None = None  # The agent itself crashed.
+    left_recording: str | None = None  # Replay: why the run was stopped.
     seconds: float
 
 

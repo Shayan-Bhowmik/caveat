@@ -32,3 +32,9 @@ Earlier choices are in "Decisions so far" in `PLAN.md`.
 | 28 Dec 2026 | T04 | If the model server or the settings fail, the recording stops. If the agent itself crashes, that is saved as a run | Only the second one is the agent's behaviour |
 | 28 Dec 2026 | T04 | One file for each run. The folder ends in `.part` until every run is saved | A recording that was cut off can't be mistaken for a complete one |
 | 28 Dec 2026 | T04 | Pydantic is now a dependency | It is in the planned stack, and it checks the settings and the run files |
+| 28 Dec 2026 | T05 | A tool with a fake always runs its fake, even when the call was recorded. The recorded answer is used if both agree, otherwise the fake's answer | The fake keeps track of what the agent did. A recorded "ok" could be wrong after a different refund |
+| 28 Dec 2026 | T05 | Answers come from the same seed's run first, then from other runs of the same case | More calls can be answered, and each answer was really given to the same call |
+| 28 Dec 2026 | T05 | When a reading tool is called more often than it was recorded, the last recorded answer is repeated. A tool that changes something is never repeated | Looking twice is normal. Doing something twice is a different action |
+| 28 Dec 2026 | T05 | A recorded answer that came after other actions than in this run is used, but counted as "out of order" | It is the recorded answer for that call, but it could be out of date, so it must be visible |
+| 28 Dec 2026 | T05 | A recorded error is raised again only if the same error can be rebuilt exactly. Otherwise the run stops | A different kind of error could make the agent behave differently |
+| 28 Dec 2026 | T05 | `caveat record` also replays the same agent and saves that as `baseline` | Both sides of a comparison must run under replay. It doubles the time |
