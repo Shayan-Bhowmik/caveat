@@ -1,0 +1,19 @@
+# Settings for testing the file organiser. Run caveat from the project's main folder with
+# --config agents/files/caveat.toml
+
+[agent]
+name = "files"
+run = "agents.files.record:run"
+cases = "agents/files/cases.json"
+rules = "agents/files/rules.toml"
+files = ["agents/files"]
+
+[model]
+name = "Qwen3.5-4B"
+
+[tools]
+list_files = "reads"
+read_file = "reads"
+check_path = "reads"
+move_file = "fake"
+delete_file = "fake"

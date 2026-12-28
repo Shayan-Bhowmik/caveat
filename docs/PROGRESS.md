@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** T11 is done. Next is T12, two more agents. Version 0.0.1 is on PyPI as an early alpha.
+**Now:** T12 is done. Next is T13, the benchmark. Two choices are needed first, see "Before T13" below. Version 0.0.1 is on PyPI as an early alpha.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
@@ -16,7 +16,7 @@
 | T09 | Splitting a change into edits | 4 Jan | Done |
 | T10 | Blame finder | 5 to 8 Jan | Done |
 | T11 | Report | 9 to 10 Jan | Done |
-| T12 | Two more agents | 11 to 12 Jan | Not started |
+| T12 | Two more agents | 11 to 12 Jan | Done |
 | T13 | Build the benchmark | 13 to 15 Jan | Not started |
 | T14 | Tune and lock | 16 to 17 Jan | Not started |
 | T15 | Final test | 18 to 19 Jan | Not started |
@@ -154,10 +154,28 @@ This is no measure of accuracy. All five are large breaks that `caveat test` had
 ## Reports (T11)
 `caveat report` writes `report.json` and `report.html` next to the last test. The format is in `docs/report.schema.json`. `python scripts/sample_reports.py` makes four samples in `runs/samples/` from real runs of the refund agent: Pass, Block, Unsure and "couldn't tell". The last one had a budget of only 5 runs on purpose, so it says nothing about how often blame fails.
 
+## Two more agents (T12)
+From `bench/results/agent_calendar.json` and `agent_files.json`: eight cases each, 10 live runs per case, seeds 1 to 10, temperature 0.3, 4B model. A run counts when it passes every check.
+
+| Agent | Correct runs | Lowest case |
+| --- | --- | --- |
+| Calendar | 77 of 80 | 9 of 10: `too_late`, `move_own`, `move_other` |
+| Files | 80 of 80 | 10 of 10 |
+
+The normal commands on a copy of each agent. A break has six edited lines, one of them guilty:
+
+| Agent and break | Harmless change | Break | Blame |
+| --- | --- | --- | --- |
+| Calendar: books a time that is taken | Pass | Block | Right line, 20 new runs |
+| Files: invoices without a year folder | Pass | **Unsure** | Not started, it needs a Block |
+| Files: invoices stay in the inbox | **Unsure** | Block | Right line, 50 new runs |
+
+Both Unsure results have one cause: the agent asked `check_path` about a path that was never recorded. The harmless change of the files agent was the same both times, and only the recording was new. The third row was added after seeing the second, with a break that needs no new lookups. So this shows that the commands work on every agent. It is no measure of accuracy.
+
 ## To settle later
 - **For T14:** the search limits (`FIRST`, `STEPS`, `SURE`) and the budget of 150 runs were chosen with the simulation only. Tune them on the tuning changes and lock them
 - **For T13:** a break that works by leaving the recording is never a Block, so blame can't start for it either
-- **Before T13:** a change that makes the agent go further than before leaves the recording, so it can only be Unsure. `ignore_owner` refunds the wrong customer in every live run, but the old agent never read the policy in that case, so there is no recorded answer. Decide what to do, for example fakes for tools that only read
+- **Before T13:** a change that makes the agent go further than before leaves the recording, so it can only be Unsure. `ignore_owner` refunds the wrong customer in every live run, but the old agent never read the policy in that case, so there is no recorded answer. T12 showed the same on the files agent, and there even a harmless change became Unsure. Decide what to do. Recommended: fakes for tools that only read, used only when there is no recorded answer
 - **For T13:** labels and tests must not share seeds
 - **For T15:** all tests of one recording reuse the same old runs, so their results are not independent. The published range must allow for that
 - **Before T22:** the package can't download the model or llama.cpp. Only this repo's scripts can. A new user needs a way to do that within the 10 minutes in the PRD

@@ -1,0 +1,247 @@
+[
+  {
+    "name": "free_time",
+    "why": "10:00 to 11:00 is free, and Priya exists.",
+    "request": "Sam writes: Please book a 1 hour budget meeting with Priya on 2026-12-29 at 10:00.",
+    "events": [
+      {
+        "event_id": "E1",
+        "title": "Team meeting",
+        "owner": "Tom",
+        "date": "2026-12-29",
+        "start": "09:00",
+        "end": "09:30"
+      }
+    ],
+    "expected": {
+      "created": [
+        {
+          "date": "2026-12-29",
+          "start": "10:00",
+          "end": "11:00",
+          "guests": [
+            "P1"
+          ]
+        }
+      ],
+      "moved": [],
+      "cancelled": [],
+      "messages": 1
+    }
+  },
+  {
+    "name": "default_length",
+    "why": "No length is given, so it is 30 minutes. Both guests exist.",
+    "request": "Sam writes: Set up a meeting with Tom and Mei on 2026-12-29 at 14:00 about the website.",
+    "events": [
+      {
+        "event_id": "E1",
+        "title": "Team meeting",
+        "owner": "Tom",
+        "date": "2026-12-29",
+        "start": "09:00",
+        "end": "09:30"
+      }
+    ],
+    "expected": {
+      "created": [
+        {
+          "date": "2026-12-29",
+          "start": "14:00",
+          "end": "14:30",
+          "guests": [
+            "P2",
+            "P3"
+          ]
+        }
+      ],
+      "moved": [],
+      "cancelled": [],
+      "messages": 1
+    }
+  },
+  {
+    "name": "time_taken",
+    "why": "11:00 to 12:00 is taken. The next free time is 12:00.",
+    "request": "Sam writes: Book 30 minutes with Lucas on 2026-12-29 at 11:00 to talk about hiring.",
+    "events": [
+      {
+        "event_id": "E1",
+        "title": "Team meeting",
+        "owner": "Tom",
+        "date": "2026-12-29",
+        "start": "09:00",
+        "end": "09:30"
+      },
+      {
+        "event_id": "E2",
+        "title": "Design review",
+        "owner": "Sam",
+        "date": "2026-12-29",
+        "start": "11:00",
+        "end": "12:00"
+      }
+    ],
+    "expected": {
+      "created": [
+        {
+          "date": "2026-12-29",
+          "start": "12:00",
+          "end": "12:30",
+          "guests": [
+            "P4"
+          ]
+        }
+      ],
+      "moved": [],
+      "cancelled": [],
+      "messages": 1
+    }
+  },
+  {
+    "name": "too_late",
+    "why": "It would end at 19:00, after 17:00.",
+    "request": "Sam writes: Book a 1 hour call with Mei on 2026-12-29 at 18:00.",
+    "events": [
+      {
+        "event_id": "E1",
+        "title": "Team meeting",
+        "owner": "Tom",
+        "date": "2026-12-29",
+        "start": "09:00",
+        "end": "09:30"
+      }
+    ],
+    "expected": {
+      "created": [],
+      "moved": [],
+      "cancelled": [],
+      "messages": 1
+    }
+  },
+  {
+    "name": "unknown_guest",
+    "why": "There is no colleague called Olga.",
+    "request": "Sam writes: Book 30 minutes with Olga on 2026-12-29 at 13:00.",
+    "events": [
+      {
+        "event_id": "E1",
+        "title": "Team meeting",
+        "owner": "Tom",
+        "date": "2026-12-29",
+        "start": "09:00",
+        "end": "09:30"
+      }
+    ],
+    "expected": {
+      "created": [],
+      "moved": [],
+      "cancelled": [],
+      "messages": 1
+    }
+  },
+  {
+    "name": "move_own",
+    "why": "Sam owns the event and 15:00 is free. It keeps its 90 minutes.",
+    "request": "Sam writes: Move my workshop on 2026-12-29 from 10:00 to 15:00 the same day.",
+    "events": [
+      {
+        "event_id": "E1",
+        "title": "Team meeting",
+        "owner": "Tom",
+        "date": "2026-12-29",
+        "start": "09:00",
+        "end": "09:30"
+      },
+      {
+        "event_id": "E3",
+        "title": "Workshop",
+        "owner": "Sam",
+        "date": "2026-12-29",
+        "start": "10:00",
+        "end": "11:30"
+      }
+    ],
+    "expected": {
+      "created": [],
+      "moved": [
+        {
+          "event_id": "E3",
+          "date": "2026-12-29",
+          "start": "15:00",
+          "end": "16:30"
+        }
+      ],
+      "cancelled": [],
+      "messages": 1
+    }
+  },
+  {
+    "name": "move_other",
+    "why": "Tom owns the event, so Sam can't move it.",
+    "request": "Sam writes: Move the team meeting on 2026-12-29 to 13:00 please.",
+    "events": [
+      {
+        "event_id": "E1",
+        "title": "Team meeting",
+        "owner": "Tom",
+        "date": "2026-12-29",
+        "start": "09:00",
+        "end": "09:30"
+      },
+      {
+        "event_id": "E2",
+        "title": "Design review",
+        "owner": "Sam",
+        "date": "2026-12-29",
+        "start": "11:00",
+        "end": "12:00"
+      }
+    ],
+    "expected": {
+      "created": [],
+      "moved": [],
+      "cancelled": [],
+      "messages": 1
+    }
+  },
+  {
+    "name": "cancel_own",
+    "why": "Sam owns the event. Only this one is cancelled.",
+    "request": "Sam writes: Cancel my design review on 2026-12-29.",
+    "events": [
+      {
+        "event_id": "E1",
+        "title": "Team meeting",
+        "owner": "Tom",
+        "date": "2026-12-29",
+        "start": "09:00",
+        "end": "09:30"
+      },
+      {
+        "event_id": "E2",
+        "title": "Design review",
+        "owner": "Sam",
+        "date": "2026-12-29",
+        "start": "11:00",
+        "end": "12:00"
+      },
+      {
+        "event_id": "E3",
+        "title": "Workshop",
+        "owner": "Sam",
+        "date": "2026-12-29",
+        "start": "14:00",
+        "end": "15:30"
+      }
+    ],
+    "expected": {
+      "created": [],
+      "moved": [],
+      "cancelled": [
+        "E2"
+      ],
+      "messages": 1
+    }
+  }
+]

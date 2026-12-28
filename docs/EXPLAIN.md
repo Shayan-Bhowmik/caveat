@@ -170,3 +170,19 @@
 1. **An agent can write anything. What if it writes a script?** It is shown as plain text. The viewer never turns text into HTML, and the data can't close the script tag it is stored in. The page also has a browser policy that runs only the viewer's own script, by its hash. I tested it with a report full of scripts.
 2. **Why is there a version number in the file?** People will open old reports in newer viewers. If the format changes, the viewer can say that it can't read the file, and doesn't show something wrong.
 3. **How do you keep a report from leaking the user's prompt?** It has only the edits and up to three lines around the guilty one, never the saved copy of the agent. Secrets are removed once more, before long texts are cut, because half of a key wouldn't be recognised.
+
+## T12: Two more agents
+**What was built**
+- A calendar assistant that books, moves and cancels meetings for one person
+- A file organiser that sorts an inbox by what is in the files, not by their names
+- Fake tools, numbered rules and eight cases for each, with every expected answer worked out a second time by a test
+- `scripts/check_agent.py`, which measures any agent and then runs the normal `caveat` commands on a copy of it
+
+**Why:** a tool that was only tried on one agent may only work for that one. The new agents differ on purpose: one must end with JSON, the other handles several files in one run.
+
+**What the check showed:** on the calendar agent, Caveat blocked the break and blamed the right line. On the files agent, one break was only Unsure, because the changed agent looked up a path that was never recorded. Caveat doesn't invent that answer. A second break was blocked and blamed correctly, but this time the harmless change was Unsure.
+
+**Interview questions**
+1. **Did the agents work right away?** No. The calendar assistant kept booking and cancelling, because nothing told it when it was finished. A last step, sending one message, solved most of that. Small models also need tools for arithmetic, so a tool works out the end time.
+2. **Isn't it cheating to change a case that fails?** Not for these agents, because they are the test material and not the thing being measured. A case that fails before any edit can't show that an edit broke it. I wrote down each case that I changed.
+3. **How do you know the final numbers aren't lucky?** I improved the agents with one set of seeds and measured them once with another set. Ten runs per case is still a small number, so 10 of 10 doesn't mean that a case never fails.

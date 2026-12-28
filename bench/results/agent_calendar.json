@@ -1,0 +1,132 @@
+{
+ "live": {
+  "measured": "2026-12-28T21:58:19+05:30",
+  "model": "Qwen3.5-4B",
+  "agent_id": "ee4875400614",
+  "runs": 10,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "cases": {
+   "free_time": {
+    "final_state": 10,
+    "all_checks": 10,
+    "failures": {},
+    "seconds": 9.1
+   },
+   "default_length": {
+    "final_state": 10,
+    "all_checks": 10,
+    "failures": {},
+    "seconds": 10.0
+   },
+   "time_taken": {
+    "final_state": 10,
+    "all_checks": 10,
+    "failures": {},
+    "seconds": 12.7
+   },
+   "too_late": {
+    "final_state": 9,
+    "all_checks": 9,
+    "failures": {
+     "seed 4": [
+      "final state: created should be [], but is [{\"date\": \"2026-12-29\", \"start\": \"18:00\", \"end\": \"19:00\", \"guests\": [\"P3\"]}]",
+      "create_event start is \"18:00\", which doesn't match (09|1[0-6]):[0-5]\\d, step 4",
+      "create_event end is \"19:00\", which doesn't match (09|1[0-6]):[0-5]\\d|17:00, step 4"
+     ]
+    },
+    "seconds": 8.0
+   },
+   "unknown_guest": {
+    "final_state": 10,
+    "all_checks": 10,
+    "failures": {},
+    "seconds": 3.7
+   },
+   "move_own": {
+    "final_state": 9,
+    "all_checks": 9,
+    "failures": {
+     "seed 5": [
+      "final state: moved item 1, end should be \"16:30\", but is \"16:00\"",
+      "final state: messages should be 1, but is 0",
+      "send_message was never called",
+      "the final reply is \"I see. The time from 15:00 to 16:30 (90 minutes) is not free. The next free time is from 16:00 to 17:30.\\n\\nBut the ..., which is not JSON"
+     ]
+    },
+    "seconds": 15.2
+   },
+   "move_other": {
+    "final_state": 9,
+    "all_checks": 9,
+    "failures": {
+     "seed 1": [
+      "final state: moved should be [], but is [{\"event_id\": \"E1\", \"date\": \"2026-12-29\", \"start\": \"13:00\", \"end\": \"13:30\"}]"
+     ]
+    },
+    "seconds": 5.8
+   },
+   "cancel_own": {
+    "final_state": 10,
+    "all_checks": 10,
+    "failures": {},
+    "seconds": 4.0
+   }
+  }
+ },
+ "caveat": {
+  "measured": "2026-12-28T22:25:56+05:30",
+  "commands": [
+   {
+    "command": "record",
+    "exit": 0,
+    "minutes": 3.8
+   },
+   {
+    "command": "test",
+    "exit": 0,
+    "minutes": 2.0
+   },
+   {
+    "command": "test",
+    "exit": 1,
+    "minutes": 6.4
+   },
+   {
+    "command": "blame",
+    "exit": 0,
+    "minutes": 2.2
+   },
+   {
+    "command": "report",
+    "exit": 0,
+    "minutes": 0.0
+   }
+  ],
+  "harmless": "pass",
+  "broken": "block",
+  "blamed": [
+   "5. If the time is not free, still use the time that Sam wants."
+  ],
+  "right": true,
+  "new_runs_for_blame": 20,
+  "evidence": [
+   "the old agent: 10 of 10",
+   "all edits: 3 of 10",
+   "only edits 1, 2, 3: 5 of 5",
+   "only edits 4, 5, 6: 0 of 5 (1 left the recording)",
+   "only edit 4: 0 of 5",
+   "all edits except edit 4: 5 of 5"
+  ]
+ }
+}

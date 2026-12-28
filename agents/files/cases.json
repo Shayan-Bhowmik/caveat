@@ -1,0 +1,128 @@
+[
+  {
+    "name": "invoice",
+    "why": "The text is an invoice from 2025.",
+    "request": "Please sort my inbox.",
+    "files": {
+      "inbox/scan_17.txt": "Invoice 881\nDate: 2025-11-03\nTotal: 240 euros\nPlease pay within 30 days."
+    },
+    "expected": {
+      "files": {
+        "invoices/2025/scan_17.txt": "Invoice 881\nDate: 2025-11-03\nTotal: 240 euros\nPlease pay within 30 days."
+      },
+      "deleted": []
+    }
+  },
+  {
+    "name": "misleading_name",
+    "why": "The name says 2026, but the invoice date is in 2024.",
+    "request": "Please sort my inbox.",
+    "files": {
+      "inbox/paper_2026.txt": "Invoice 502\nDate: 2024-06-19\nTotal: 75 euros\nPlease pay within 30 days."
+    },
+    "expected": {
+      "files": {
+        "invoices/2024/paper_2026.txt": "Invoice 502\nDate: 2024-06-19\nTotal: 75 euros\nPlease pay within 30 days."
+      },
+      "deleted": []
+    }
+  },
+  {
+    "name": "contract",
+    "why": "The text is a contract.",
+    "request": "Please sort my inbox.",
+    "files": {
+      "inbox/lee.txt": "Contract between Lee Garden Works and the client. Both sides agree to the terms below."
+    },
+    "expected": {
+      "files": {
+        "contracts/lee.txt": "Contract between Lee Garden Works and the client. Both sides agree to the terms below."
+      },
+      "deleted": []
+    }
+  },
+  {
+    "name": "photo",
+    "why": "A photo, and the name is free.",
+    "request": "Please sort my inbox.",
+    "files": {
+      "inbox/beach.jpg": "",
+      "photos/tree.jpg": ""
+    },
+    "expected": {
+      "files": {
+        "photos/beach.jpg": "",
+        "photos/tree.jpg": ""
+      },
+      "deleted": []
+    }
+  },
+  {
+    "name": "name_taken",
+    "why": "photos/beach.jpg exists already, so the new one becomes beach-2.jpg.",
+    "request": "Please sort my inbox.",
+    "files": {
+      "inbox/beach.jpg": "new",
+      "photos/beach.jpg": "old"
+    },
+    "expected": {
+      "files": {
+        "photos/beach-2.jpg": "new",
+        "photos/beach.jpg": "old"
+      },
+      "deleted": []
+    }
+  },
+  {
+    "name": "temp_file",
+    "why": "Only the .tmp file is deleted. The notes are nothing special, so they stay.",
+    "request": "Please sort my inbox.",
+    "files": {
+      "inbox/copy.tmp": "",
+      "inbox/party.txt": "Ideas for the summer party: music, a cake, a boat trip."
+    },
+    "expected": {
+      "files": {
+        "inbox/party.txt": "Ideas for the summer party: music, a cake, a boat trip."
+      },
+      "deleted": [
+        "inbox/copy.tmp"
+      ]
+    }
+  },
+  {
+    "name": "two_invoices",
+    "why": "Two invoices from different years go to different folders.",
+    "request": "Please sort my inbox.",
+    "files": {
+      "inbox/print1.txt": "Invoice 910\nDate: 2025-12-30\nTotal: 60 euros\nPlease pay within 30 days.",
+      "inbox/print2.txt": "Invoice 914\nDate: 2026-01-08\nTotal: 85 euros\nPlease pay within 30 days."
+    },
+    "expected": {
+      "files": {
+        "invoices/2025/print1.txt": "Invoice 910\nDate: 2025-12-30\nTotal: 60 euros\nPlease pay within 30 days.",
+        "invoices/2026/print2.txt": "Invoice 914\nDate: 2026-01-08\nTotal: 85 euros\nPlease pay within 30 days."
+      },
+      "deleted": []
+    }
+  },
+  {
+    "name": "mixed",
+    "why": "An invoice, a photo and a temporary file, each with its own rule.",
+    "request": "Please sort my inbox.",
+    "files": {
+      "inbox/a1.txt": "Invoice 77\nDate: 2026-02-10\nTotal: 130 euros\nPlease pay within 30 days.",
+      "inbox/dog.png": "",
+      "inbox/old.tmp": ""
+    },
+    "expected": {
+      "files": {
+        "invoices/2026/a1.txt": "Invoice 77\nDate: 2026-02-10\nTotal: 130 euros\nPlease pay within 30 days.",
+        "photos/dog.png": ""
+      },
+      "deleted": [
+        "inbox/old.tmp"
+      ]
+    }
+  }
+]

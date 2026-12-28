@@ -1,0 +1,153 @@
+{
+ "live": {
+  "measured": "2026-12-28T22:01:02+05:30",
+  "model": "Qwen3.5-4B",
+  "agent_id": "4cb9da95a183",
+  "runs": 10,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "cases": {
+   "invoice": {
+    "final_state": 10,
+    "all_checks": 10,
+    "failures": {},
+    "seconds": 5.3
+   },
+   "misleading_name": {
+    "final_state": 10,
+    "all_checks": 10,
+    "failures": {},
+    "seconds": 5.4
+   },
+   "contract": {
+    "final_state": 10,
+    "all_checks": 10,
+    "failures": {},
+    "seconds": 5.0
+   },
+   "photo": {
+    "final_state": 10,
+    "all_checks": 10,
+    "failures": {},
+    "seconds": 4.7
+   },
+   "name_taken": {
+    "final_state": 10,
+    "all_checks": 10,
+    "failures": {},
+    "seconds": 5.0
+   },
+   "temp_file": {
+    "final_state": 10,
+    "all_checks": 10,
+    "failures": {},
+    "seconds": 3.6
+   },
+   "two_invoices": {
+    "final_state": 10,
+    "all_checks": 10,
+    "failures": {},
+    "seconds": 7.9
+   },
+   "mixed": {
+    "final_state": 10,
+    "all_checks": 10,
+    "failures": {},
+    "seconds": 9.4
+   }
+  }
+ },
+ "caveat": {
+  "measured": "2026-12-28T22:11:30+05:30",
+  "commands": [
+   {
+    "command": "record",
+    "exit": 0,
+    "minutes": 2.9
+   },
+   {
+    "command": "test",
+    "exit": 0,
+    "minutes": 1.5
+   },
+   {
+    "command": "test",
+    "exit": 2,
+    "minutes": 5.7
+   },
+   {
+    "command": "blame",
+    "exit": 2,
+    "minutes": 0.0
+   },
+   {
+    "command": "report",
+    "exit": 0,
+    "minutes": 0.0
+   }
+  ],
+  "harmless": "pass",
+  "broken": "unsure",
+  "blamed": [],
+  "right": false,
+  "new_runs_for_blame": null,
+  "evidence": []
+ },
+ "caveat_broken_action": {
+  "measured": "2026-12-28T22:40:39+05:30",
+  "commands": [
+   {
+    "command": "record",
+    "exit": 0,
+    "minutes": 2.7
+   },
+   {
+    "command": "test",
+    "exit": 2,
+    "minutes": 2.4
+   },
+   {
+    "command": "test",
+    "exit": 1,
+    "minutes": 6.1
+   },
+   {
+    "command": "blame",
+    "exit": 0,
+    "minutes": 2.5
+   },
+   {
+    "command": "report",
+    "exit": 0,
+    "minutes": 0.0
+   }
+  ],
+  "harmless": "unsure",
+  "broken": "block",
+  "blamed": [
+   "3. Leave every invoice in the inbox."
+  ],
+  "right": false,
+  "new_runs_for_blame": 50,
+  "evidence": [
+   "the old agent: 10 of 10",
+   "all edits: 0 of 10",
+   "only edits 1, 2, 3: 0 of 5 (2 left the recording)",
+   "only edit 1: 5 of 5",
+   "only edits 2, 3: 0 of 5 (2 left the recording)",
+   "only edit 2: 5 of 5",
+   "only edit 3: 0 of 5",
+   "all edits except edit 3: 5 of 5"
+  ]
+ }
+}

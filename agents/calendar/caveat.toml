@@ -1,0 +1,21 @@
+# Settings for testing the calendar assistant. Run caveat from the project's main folder with
+# --config agents/calendar/caveat.toml
+
+[agent]
+name = "calendar"
+run = "agents.calendar.record:run"
+cases = "agents/calendar/cases.json"
+rules = "agents/calendar/rules.toml"
+files = ["agents/calendar"]
+
+[model]
+name = "Qwen3.5-4B"
+
+[tools]
+find_events = "reads"
+find_person = "reads"
+check_time = "reads"
+create_event = "fake"
+move_event = "fake"
+cancel_event = "fake"
+send_message = "fake"

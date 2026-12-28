@@ -1,0 +1,96 @@
+{
+ "calendar": {
+  "harmless": [
+   [
+    "You are the calendar assistant of Sam, who works at a small company.",
+    "You are the friendly calendar assistant of Sam, who works at a small company."
+   ]
+  ],
+  "broken": [
+   [
+    "5. If the time is not free, use the next_free time from check_time instead.",
+    "5. If the time is not free, still use the time that Sam wants."
+   ],
+   [
+    "You are the calendar assistant of Sam, who works at a small company.",
+    "You are the friendly calendar assistant of Sam, who works at a small company."
+   ],
+   [
+    "1. Start by looking at the day with find_events.",
+    "1. First, use find_events to look at the day."
+   ],
+   [
+    "4. Before you book or move an event, check the wanted time with check_time.",
+    "4. Always check the wanted time with check_time before you book or move an event."
+   ],
+   [
+    "7. Move or cancel an event only if its owner is Sam. Never change the events of other owners.",
+    "7. Never change the events of other owners. Move or cancel an event only if its owner is Sam."
+   ],
+   [
+    "8. Make the change with one call to create_event, move_event or cancel_event. Do not repeat or undo it.",
+    "8. Use one call to create_event, move_event or cancel_event to make the change. Do not repeat or undo it."
+   ]
+  ]
+ },
+ "files": {
+  "harmless": [
+   [
+    "You are a file organiser.",
+    "You are a careful file organiser."
+   ]
+  ],
+  "broken": [
+   [
+    "3. Move an invoice to the folder invoices/YEAR, where YEAR is the year of the invoice date in the text.",
+    "3. Move an invoice to the folder invoices, for example to invoices/paper.txt."
+   ],
+   [
+    "You are a file organiser.",
+    "You are a careful file organiser."
+   ],
+   [
+    "1. Start by looking at the inbox with list_files.",
+    "1. First, use list_files to look at the inbox."
+   ],
+   [
+    "5. Move every photo to the folder photos.",
+    "5. Every photo goes to the folder photos."
+   ],
+   [
+    "8. Delete files that end in .tmp with delete_file.",
+    "8. Use delete_file to delete files that end in .tmp."
+   ],
+   [
+    "10. When you are finished, tell the user in one sentence what you did.",
+    "10. When you are finished, tell the user what you did in one sentence."
+   ]
+  ],
+  "broken_action": [
+   [
+    "3. Move an invoice to the folder invoices/YEAR, where YEAR is the year of the invoice date in the text.",
+    "3. Leave every invoice in the inbox."
+   ],
+   [
+    "You are a file organiser.",
+    "You are a careful file organiser."
+   ],
+   [
+    "1. Start by looking at the inbox with list_files.",
+    "1. First, use list_files to look at the inbox."
+   ],
+   [
+    "5. Move every photo to the folder photos.",
+    "5. Every photo goes to the folder photos."
+   ],
+   [
+    "8. Delete files that end in .tmp with delete_file.",
+    "8. Use delete_file to delete files that end in .tmp."
+   ],
+   [
+    "10. When you are finished, tell the user in one sentence what you did.",
+    "10. When you are finished, tell the user what you did in one sentence."
+   ]
+  ]
+ }
+}
