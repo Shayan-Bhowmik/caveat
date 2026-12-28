@@ -3,6 +3,7 @@
 import json
 import sys
 from contextlib import nullcontext
+from datetime import datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -13,7 +14,7 @@ from caveat import cli, runs, server
 from caveat.model import ModelError, ScriptedModel, text_reply, tool_reply
 from caveat.record import Session, load_agent, record, run_once
 from caveat.redact import Redactor
-from caveat.replay import replay
+from caveat.replay import latest_recording, replay
 from caveat.runs import RunFileError, load_run, save_run
 from caveat.settings import Settings, SettingsError, load_cases, load_settings
 
@@ -359,3 +360,21 @@ def test_moving_waits_while_windows_refuses(tmp_path, monkeypatch):
     with pytest.raises(PermissionError):
         runs.move(tmp_path / "b", tmp_path / "a")
     assert len(waited) == 4
+
+
+def test_two_recordings_in_the_same_second_are_both_kept(project, monkeypatch):
+    waited = []
+
+    class Clock(datetime):
+        """Stands still until someone waits."""
+
+        @classmethod
+        def now(cls):
+            return datetime(2026, 1, 1) + timedelta(seconds=len(waited))
+
+    monkeypatch.setattr("caveat.record.datetime", Clock)
+    monkeypatch.setattr("caveat.record.time.sleep", waited.append)
+    model = EveryRun(text_reply("ok"))
+    folders = [record(settings(), model, seeds=[1], at_once=1) for _ in range(2)]
+    assert folders[0] < folders[1] == latest_recording("demo")
+    assert [len(list(folder.glob("*.jsonl"))) for folder in folders] == [2, 2]  # Two cases.

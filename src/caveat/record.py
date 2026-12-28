@@ -272,5 +272,10 @@ def record(
     def session(case: dict, seed: int) -> Session:
         return Session(model, seed, settings.tools, allow_changes)
 
-    folder = Path.cwd() / "runs" / settings.agent.name / f"{datetime.now():%Y-%m-%d_%H-%M-%S}"
+    def new_folder() -> Path:
+        return Path.cwd() / "runs" / settings.agent.name / f"{datetime.now():%Y-%m-%d_%H-%M-%S}"
+
+    # The names must sort by time, so a second recording in the same second waits for the next one.
+    while (folder := new_folder()).exists():
+        time.sleep(0.1)
     return run_all(settings, session, seeds, at_once, folder, make_redactor(settings), show)
