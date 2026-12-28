@@ -2,7 +2,8 @@
 
 A tool call is answered in one of three ways:
 1. The same tool with the same inputs was recorded: the recorded answer
-2. The tool has a fake: the fake's answer
+2. The tool has a fake: the fake's answer. For a tool that only reads, this is used only when
+   the call was not recorded
 3. Neither: the run stops and is marked "left the recording"
 """
 
@@ -18,6 +19,8 @@ from caveat.record import Seeds, Session, ToolCaller, copy_json, make_redactor, 
 from caveat.redact import Redactor
 from caveat.runs import Run, Step, ToolStep, load_run
 from caveat.settings import Settings, SettingsError
+
+RULES = 2  # Higher whenever a call would be answered in another way. Old recordings are refused.
 
 
 def plain(value: Any) -> Any:
@@ -156,6 +159,8 @@ class ReplayTools:
             step = ToolStep(name=name, arguments=given, source="recording")
             kind = session.kinds.get(name)
             if kind in ("reads", "changes"):
+                if recorded is None and kind == "reads" and self._fake is not None:
+                    return self._look_up(step, arguments)
                 if recorded is None:
                     session.leave(_why_left(name, given, kind))
                 step.out_of_order = out_of_order
@@ -179,6 +184,20 @@ class ReplayTools:
             )
         with self._session.recording(step):
             raise error
+
+    def _look_up(self, step: ToolStep, arguments: Any) -> Any:
+        """The fake answers a lookup that the recording doesn't have."""
+        step.source = "fake"
+        try:
+            result = self._fake(step.name, arguments)
+        except Exception as error:  # Many fakes only know the tools that change something.
+            self._session.leave(
+                f"{step.name}({json.dumps(step.arguments)}) is not in the recording, and the fake "
+                f"could not answer it: {type(error).__name__}: {error}"
+            )
+        step.result = copy_json(result, f"The answer of {step.name}")
+        self._session.steps.append(step)
+        return result
 
     def _run_fake(self, step: ToolStep, recorded: ToolStep | None, arguments: Any) -> Any:
         """Always runs the fake, because it keeps track of what the agent did."""

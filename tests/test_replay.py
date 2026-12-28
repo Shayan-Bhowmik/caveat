@@ -136,6 +136,32 @@ def test_new_tool_leaves_the_recording(recorded):
     assert "brand_new" in run.end.left_recording
 
 
+def test_the_fake_answers_a_lookup_only_when_it_was_not_recorded(recorded):
+    run = recorded(1, [("look", {"id": "A"}, "recorded")])
+    asked = []
+
+    def fake(name, arguments):
+        asked.append(arguments)
+        return "made up"
+
+    got, played = answers([run], ("look", {"id": "A"}), ("look", {"id": "B"}), fake=fake)
+    assert got == ["recorded", "made up"]
+    assert asked == [{"id": "B"}]
+    assert [step.source for step in played.steps] == ["recording", "fake"]
+    assert (score([played]).recorded, score([played]).faked) == (1, 1)
+
+
+def test_a_fake_that_cannot_answer_a_lookup_leaves_the_recording(recorded):
+    """It must not look like a crash of the agent, which would count as a failed run."""
+
+    def fake(name, arguments):
+        raise KeyError(name)
+
+    got, played = answers([recorded(1, [])], ("look", {"id": "B"}), fake=fake)
+    assert (got, played.steps, played.end.error) == ([], [], None)
+    assert "the fake could not answer it: KeyError" in played.end.left_recording
+
+
 def test_a_made_up_tool_name_goes_to_the_fake(recorded):
     got, run = answers(
         [recorded(1, [])], ("brand_new", {}), fake=lambda name, given: "no such tool"
@@ -312,7 +338,7 @@ def test_every_answer_is_recorded_or_from_the_fake(recorded):
                 assert got[0] in known
             else:
                 assert got == ["from the fake"]
-                assert name in ("pay", "made_up")
+                assert name in ("look", "pay", "made_up")
 
 
 def test_score(recorded):

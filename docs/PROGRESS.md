@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** T12 is done. Next is T13, the benchmark. Two choices are needed first, see "Before T13" below. Version 0.0.1 is on PyPI as an early alpha.
+**Now:** T13 is built, but the labels are missing. Next: Shayan reads `bench/CHANGES.md`, then runs `python bench/label.py` overnight. Version 0.0.1 is on PyPI as an early alpha.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
@@ -17,7 +17,7 @@
 | T10 | Blame finder | 5 to 8 Jan | Done |
 | T11 | Report | 9 to 10 Jan | Done |
 | T12 | Two more agents | 11 to 12 Jan | Done |
-| T13 | Build the benchmark | 13 to 15 Jan | Not started |
+| T13 | Build the benchmark | 13 to 15 Jan | Built, waiting for the labels |
 | T14 | Tune and lock | 16 to 17 Jan | Not started |
 | T15 | Final test | 18 to 19 Jan | Not started |
 | T16 | Website base and Product page | 20 to 21 Jan | Not started |
@@ -172,15 +172,24 @@ The normal commands on a copy of each agent. A break has six edited lines, one o
 
 Both Unsure results have one cause: the agent asked `check_path` about a path that was never recorded. The harmless change of the files agent was the same both times, and only the recording was new. The third row was added after seeing the second, with a break that needs no new lookups. So this shows that the commands work on every agent. It is no measure of accuracy.
 
+## The benchmark (T13)
+| | Planned | Spares |
+| --- | --- | --- |
+| Prompt breaks | 20 | 8 |
+| Tool breaks, 4 of them inside tools that only read | 20 | 8 |
+| Model and code breaks | 20 | 6 |
+| Harmless changes | 30 | 6 |
+| Changes with six edits | 20, put together by the script | |
+
+Labels: not measured yet. Remaining run time: not measured yet, `label.py` prints it at the end.
+
+**The results of T08, T10 and T12 above were made with the old replay rule.** Since T13, a lookup that was never recorded is answered by the agent's fake, and the run no longer stops. Recordings from before T13 are refused, so record again before testing.
+
 ## To settle later
+- **For T15:** the score must say that only breaks of 30 points or more were measured, and that the changes and the agents come from the same people as Caveat
+- **For T15:** the guilty edits of the 20 multi-edit changes are also in the main score, so the two scores are not independent
 - **For T14:** the search limits (`FIRST`, `STEPS`, `SURE`) and the budget of 150 runs were chosen with the simulation only. Tune them on the tuning changes and lock them
-- **For T13:** a break that works by leaving the recording is never a Block, so blame can't start for it either
-- **Before T13:** a change that makes the agent go further than before leaves the recording, so it can only be Unsure. `ignore_owner` refunds the wrong customer in every live run, but the old agent never read the policy in that case, so there is no recorded answer. T12 showed the same on the files agent, and there even a harmless change became Unsure. Decide what to do. Recommended: fakes for tools that only read, used only when there is no recorded answer
-- **For T13:** labels and tests must not share seeds
 - **For T15:** all tests of one recording reuse the same old runs, so their results are not independent. The published range must allow for that
 - **Before T22:** the package can't download the model or llama.cpp. Only this repo's scripts can. A new user needs a way to do that within the 10 minutes in the PRD
 - **For T20:** a recording holds a copy of the agent's files. Upload only `report.json`, never that copy. The report still shows every edit and up to three lines around the guilty one, so the user should see that before sharing. An error message in it can also contain a folder name from the PC
 - **For T16:** the report uses the font Geist only if the PC has it, otherwise Arial. The font files are not in the page. Decide whether to embed them when the website adds them
-- **For T13:** Caveat can't see a change inside a tool that only reads, because its answers come from the recording. It shows a note. Decide whether such changes belong in the benchmark
-- **Before T13:** labels use only the final state, but checks also look at steps, inputs and output. A run can end correctly and still fail a check, for example after trying a refund of 0. Decide how to score that, so a correct catch isn't counted as a false alarm
-- **Before T13:** the 20 multi-edit changes are not in the tuning and final split. Decide which are for tuning blame and which are for its final score

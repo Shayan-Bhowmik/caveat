@@ -74,7 +74,7 @@
 
 ## T05: Replay
 **What was built**
-- Replay: the model runs for real, but tool answers come from the recording or from a fake. If neither has an answer, the run stops
+- Replay: the model runs for real, but tool answers come from the recording or from a fake. If neither has an answer, the run stops. Since T13, this also holds for tools that only read
 - `caveat record` now also replays the unchanged agent, as a fair baseline for later tests
 - A replay score: how many answers were recorded, how many came from fakes, and how many runs had to stop
 - `scripts/check_replay.py`, which compares live and replayed results
@@ -186,3 +186,17 @@
 1. **Did the agents work right away?** No. The calendar assistant kept booking and cancelling, because nothing told it when it was finished. A last step, sending one message, solved most of that. Small models also need tools for arithmetic, so a tool works out the end time.
 2. **Isn't it cheating to change a case that fails?** Not for these agents, because they are the test material and not the thing being measured. A case that fails before any edit can't show that an edit broke it. I wrote down each case that I changed.
 3. **How do you know the final numbers aren't lucky?** I improved the agents with one set of seeds and measured them once with another set. Ten runs per case is still a small number, so 10 of 10 doesn't mean that a case never fails.
+
+## T13: The benchmark
+**What was built**
+- 90 planned changes to the three agents: 60 breaks and 30 harmless ones. All can be read in `bench/CHANGES.md`
+- 28 spares, for planned changes that turn out differently
+- `bench/label.py`, which runs every changed agent live and measures what the change really does. Then it splits the changes into tuning and final ones, and puts together 20 changes with six edits each
+- A better rule for lookups: if the recording has no answer, the agent's fake gives one
+
+**Why:** I can't claim that Caveat finds breaks without knowing which changes are breaks. My own opinion isn't enough, because a planned break sometimes breaks nothing. So the label comes from 30 runs per case, before Caveat sees the change.
+
+**Interview questions**
+1. **Isn't it unfair to test a tool on breaks you wrote yourself?** It is a limit, and I say so. To reduce it, labels come from data and not from my plan, the final changes stay untouched until the settings are locked, and I included four breaks of a kind that Caveat mostly can't see.
+2. **Why not simply use every break that I planned?** Some break nothing, because the model finds another way. Counting those as missed breaks would be wrong, and so would counting a harmless change that really breaks something as a false alarm.
+3. **How do you prove that you didn't adjust the labels later?** Labels and split are pushed to a public repo before the settings are tuned. The split file also holds a fingerprint of every file that a label depends on, and the scripts refuse to go on if one changed.

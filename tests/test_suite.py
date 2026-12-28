@@ -195,6 +195,17 @@ def test_an_outdated_recording_is_refused(project):
     assert not (project / "caveat.lock").exists()
 
 
+def test_a_recording_with_older_replay_rules_is_refused(project):
+    """Its replays of the old agent were answered in another way than new ones would be."""
+    file = latest_recording("demo") / "recording.json"
+    text = file.read_text(encoding="utf-8")
+    assert '"replay_rules": 2' in text
+    file.write_text(text.replace(',\n "replay_rules": 2', ""), encoding="utf-8")
+    result = caveat("test")
+    assert result.exit_code == 3
+    assert "answered tool calls differently" in result.output
+
+
 def test_a_new_expected_result_judges_both_versions(project):
     edit(project / "demo" / "cases.json", "50", "60")
     result = caveat("test")

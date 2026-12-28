@@ -11,7 +11,7 @@ files = ["agents/refund"]             # everything the agent is made of
 [model]
 name = "Qwen3.5-4B"
 
-# reads:   only looks things up
+# reads:   only looks things up. A test uses the recorded answer, or the fake for a new lookup
 # changes: does something for real. Refused unless you add --allow-changes
 # fake:    has a stand-in, which is always used instead of the real tool
 [tools]

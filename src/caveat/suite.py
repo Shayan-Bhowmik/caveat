@@ -28,7 +28,7 @@ from caveat import server
 from caveat.checks import Checker, Rules, missing_rules
 from caveat.compare import first_difference
 from caveat.record import make_redactor
-from caveat.replay import canonical, load_runs, score
+from caveat.replay import RULES, canonical, load_runs, score
 from caveat.runs import Run, move
 from caveat.settings import Settings, SettingsError, load_cases, load_toml
 from caveat.verdict import CaseVerdict, Pair, decide
@@ -47,6 +47,7 @@ class Recording(BaseModel):
     cases: dict[str, str]
     tools: dict[str, str]
     patterns: list[str]
+    replay_rules: int = 1  # Files from before this was saved don't have it.
 
 
 @dataclass(frozen=True)
@@ -83,6 +84,7 @@ def describe_recording(folder: Path, version: Version, root: Path) -> None:
         cases=_case_marks(load_cases(version.folder / settings.agent.cases)),
         tools=settings.tools,
         patterns=settings.secrets.patterns,
+        replay_rules=RULES,
     )
     text = recording.model_dump_json(indent=1) + "\n"
     (folder / "recording.json").write_text(text, encoding="utf-8", newline="\n")
@@ -103,13 +105,19 @@ def check_copy_works(live: dict[str, list[Run]], replayed: dict[str, list[Run]])
 def open_recording(folder: Path) -> Recording:
     file = folder / "recording.json"
     try:
-        return Recording.model_validate_json(file.read_text(encoding="utf-8"))
+        recording = Recording.model_validate_json(file.read_text(encoding="utf-8"))
     except FileNotFoundError as error:
         raise SettingsError(
             f"{folder} was not finished, or is from an older Caveat. {AGAIN}"
         ) from error
     except ValidationError as error:
         raise SettingsError(f"{file} is damaged. {AGAIN}") from error
+    if recording.replay_rules != RULES:
+        raise SettingsError(
+            f"{folder} was replayed by another Caveat, which answered tool calls differently. "
+            f"{AGAIN}"
+        )
+    return recording
 
 
 def _check_still_fits(recording: Recording, settings: Settings, cases: list[dict]) -> None:
@@ -293,7 +301,8 @@ def _untested_code(old: Version, new: Version) -> str | None:
         return None
     return (
         f"{', '.join(changed)} changed. The answers of {', '.join(recorded)} come from the "
-        "recording, so a change inside those tools is not tested. If you made one, record again"
+        "recording when it has them, so a change inside those tools may not be tested. If you "
+        "made one, record again"
     )
 
 

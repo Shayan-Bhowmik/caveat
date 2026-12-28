@@ -1,0 +1,5 @@
+{
+ "refund": ["too_late", "long_window", "part_refund", "already_refunded", "wrong_customer"],
+ "calendar": ["default_length", "time_taken", "too_late", "unknown_guest", "move_other"],
+ "files": ["misleading_name", "contract", "name_taken", "temp_file", "mixed"]
+}

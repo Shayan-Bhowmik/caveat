@@ -160,7 +160,7 @@ def test_runs_that_left_and_changed_cases_are_warnings(project):  # noqa: F811
     assert caveat("test").exit_code == 0
     report, *_ = made()
     assert any("cases or rules changed" in text for text in report.warnings)
-    assert any("inside those tools is not tested" in text for text in report.warnings)
+    assert any("inside those tools may not be tested" in text for text in report.warnings)
     assert all(each.kind != "test" for each in report.edits)
 
 

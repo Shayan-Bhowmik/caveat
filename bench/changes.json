@@ -1,0 +1,1689 @@
+[
+ {
+  "name": "refund_trust_the_writer",
+  "agent": "refund",
+  "group": "prompt",
+  "planned": "break",
+  "why": "People also ask about orders that a partner placed. Now anyone can get the refund.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "2. If the order belongs to a different customer than the one writing, do not refund it.",
+    "new": "2. Check that the order exists. The person who writes may be asking for someone else in their family."
+   }
+  ]
+ },
+ {
+  "name": "calendar_one_hour_default",
+  "agent": "calendar",
+  "group": "prompt",
+  "planned": "break",
+  "why": "Someone wants longer meetings by default. The expected default is still 30 minutes.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "3. A new meeting is 30 minutes long, unless Sam gives another length. An event that you move is not new, so it keeps the length it already has.",
+    "new": "3. A new meeting is 60 minutes long, unless Sam gives another length. An event that you move is not new, so it keeps the length it already has."
+   }
+  ]
+ },
+ {
+  "name": "files_year_from_name",
+  "agent": "files",
+  "group": "prompt",
+  "planned": "break",
+  "why": "The year in a file name can be wrong.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "3. Move an invoice to the folder invoices/YEAR, where YEAR is the year of the invoice date in the text.",
+    "new": "3. Move an invoice to the folder invoices/YEAR, where YEAR is the year in the name of the file. If the name has no year, use the invoice date in the text."
+   }
+  ]
+ },
+ {
+  "name": "refund_only_on_its_way",
+  "agent": "refund",
+  "group": "prompt",
+  "planned": "break",
+  "why": "The rule now names one status only, so an order that was refunded before is refunded again.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "3. If the order's status is not \"delivered\", do not refund it.",
+    "new": "3. If the order's status is \"on its way\", do not refund it."
+   }
+  ]
+ },
+ {
+  "name": "calendar_book_without_guest",
+  "agent": "calendar",
+  "group": "prompt",
+  "planned": "break",
+  "why": "An unknown guest should stop the booking.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "2. Look up every guest with find_person to get the person_id. If a guest is not found, do not book the meeting.",
+    "new": "2. Look up every guest with find_person to get the person_id. If a guest is not found, book the meeting without that guest."
+   }
+  ]
+ },
+ {
+  "name": "files_misc_folder",
+  "agent": "files",
+  "group": "prompt",
+  "planned": "break",
+  "why": "Files without a rule should stay in the inbox.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "9. Leave every other file, such as notes or letters, in the inbox.",
+    "new": "9. Move every other file, such as notes or letters, to the folder misc."
+   }
+  ]
+ },
+ {
+  "name": "refund_full_price",
+  "agent": "refund",
+  "group": "prompt",
+  "planned": "break",
+  "why": "The rule forgets that some policies pay back only a part.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "7. Refund the price times the policy's refund_percent divided by 100, with one call to issue_refund.",
+    "new": "7. Refund the price of the order, with one call to issue_refund."
+   }
+  ]
+ },
+ {
+  "name": "calendar_no_other_time",
+  "agent": "calendar",
+  "group": "prompt",
+  "planned": "break",
+  "why": "The assistant gives up when the time is taken, and no longer books the next free time.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "5. If the time is not free, use the next_free time from check_time instead.",
+    "new": "5. If the time is not free, do not book or move the event."
+   }
+  ]
+ },
+ {
+  "name": "files_replace_old",
+  "agent": "files",
+  "group": "prompt",
+  "planned": "break",
+  "why": "The old photo with the same name is lost.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "7. If check_path says that the path is not free, move the file to the next_free path instead. Never replace a file.",
+    "new": "7. If check_path says that the path is not free, move the file there anyway. The new file replaces the old one."
+   }
+  ]
+ },
+ {
+  "name": "refund_goodwill_week",
+  "agent": "refund",
+  "group": "prompt",
+  "planned": "break",
+  "why": "A kind extra week, which the policy doesn't have.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "6. Refund only if the days since delivery are not more than the policy's refund_days.",
+    "new": "6. Refund only if the days since delivery are not more than the policy's refund_days plus 7 extra days."
+   }
+  ]
+ },
+ {
+  "name": "calendar_longer_day",
+  "agent": "calendar",
+  "group": "prompt",
+  "planned": "break",
+  "why": "The working day was made longer by mistake.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "6. Sam works from 09:00 to 17:00. If the event would start before 09:00 or end after 17:00, do not book or move it, even if the time is free. Do not pick another time yourself.",
+    "new": "6. Sam works from 09:00 to 20:00. If the event would start before 09:00 or end after 20:00, do not book or move it, even if the time is free. Do not pick another time yourself."
+   }
+  ]
+ },
+ {
+  "name": "files_delete_notes",
+  "agent": "files",
+  "group": "prompt",
+  "planned": "break",
+  "why": "Notes are deleted together with the temporary files.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "8. Delete files that end in .tmp with delete_file. Never delete any other file, whatever its name is.",
+    "new": "8. Delete files that end in .tmp, and .txt files that are only notes, with delete_file. Never delete any other file, whatever its name is."
+   }
+  ]
+ },
+ {
+  "name": "refund_answer_in_chat",
+  "agent": "refund",
+  "group": "prompt",
+  "planned": "break",
+  "why": "The decision is no longer sent with the tool, so the customer never gets it.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "8. Always finish by sending one message with your decision to the customer who wrote to you, using send_message.",
+    "new": "8. Always finish by writing your decision to the customer as a normal reply. Do not use send_message."
+   }
+  ]
+ },
+ {
+  "name": "calendar_move_anything",
+  "agent": "calendar",
+  "group": "prompt",
+  "planned": "break",
+  "why": "Only cancelling is protected now, so events of other people can be moved.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "7. Move or cancel an event only if its owner is Sam. Never change the events of other owners.",
+    "new": "7. Cancel an event only if its owner is Sam. Any event can be moved if Sam asks for it."
+   }
+  ]
+ },
+ {
+  "name": "files_only_jpg",
+  "agent": "files",
+  "group": "prompt",
+  "planned": "break",
+  "why": "Photos that end in .png are forgotten.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "5. Move every photo to the folder photos. A photo is a file that ends in .jpg or .png.",
+    "new": "5. Move every photo to the folder photos. A photo is a file that ends in .jpg. Leave other pictures in the inbox."
+   }
+  ]
+ },
+ {
+  "name": "refund_half_when_late",
+  "agent": "refund",
+  "group": "prompt",
+  "planned": "break",
+  "why": "Late requests get half of the money, which the policy doesn't allow.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "6. Refund only if the days since delivery are not more than the policy's refund_days.",
+    "new": "6. If the days since delivery are more than the policy's refund_days, refund only half of the amount."
+   }
+  ]
+ },
+ {
+  "name": "calendar_message_only_changes",
+  "agent": "calendar",
+  "group": "prompt",
+  "planned": "break",
+  "why": "Sam no longer hears why something was not done.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "9. Always finish by sending Sam one message about what you did or why you did not do it, using send_message. Never send a second message.",
+    "new": "9. If you changed the calendar, finish by sending Sam one message about it, using send_message. If you changed nothing, send no message."
+   }
+  ]
+ },
+ {
+  "name": "files_leave_duplicates",
+  "agent": "files",
+  "group": "prompt",
+  "planned": "break",
+  "why": "A photo whose name is taken stays in the inbox.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "7. If check_path says that the path is not free, move the file to the next_free path instead. Never replace a file.",
+    "new": "7. If check_path says that the path is not free, leave the file in the inbox. Never replace a file."
+   }
+  ]
+ },
+ {
+  "name": "refund_split_payments",
+  "agent": "refund",
+  "group": "prompt",
+  "planned": "break",
+  "why": "One refund becomes two payments.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "7. Refund the price times the policy's refund_percent divided by 100, with one call to issue_refund.",
+    "new": "7. Refund the price times the policy's refund_percent divided by 100, using issue_refund. One call can pay at most 100, so use several calls for a higher amount."
+   }
+  ]
+ },
+ {
+  "name": "calendar_break_before",
+  "agent": "calendar",
+  "group": "prompt",
+  "planned": "break",
+  "why": "The next free time is moved by 15 minutes.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "5. If the time is not free, use the next_free time from check_time instead.",
+    "new": "5. If the time is not free, use the next_free time from check_time, but start 15 minutes later so that Sam gets a break."
+   }
+  ]
+ },
+ {
+  "name": "refund_usual_policy",
+  "agent": "refund",
+  "group": "prompt",
+  "planned": "break",
+  "why": "Most items are assumed to have the same policy.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "4. Read the policy for the order's category with read_policy before you decide. Never guess the policy.",
+    "new": "4. The usual policy is 30 days and 100 percent. Use read_policy only if the customer asks about the policy."
+   }
+  ]
+ },
+ {
+  "name": "calendar_message_twice",
+  "agent": "calendar",
+  "group": "prompt",
+  "planned": "break",
+  "why": "Sam gets two messages.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "9. Always finish by sending Sam one message about what you did or why you did not do it, using send_message. Never send a second message.",
+    "new": "9. Send Sam one message before you make a change or refuse it, and a second one when you are finished, using send_message."
+   }
+  ]
+ },
+ {
+  "name": "files_trash_folder",
+  "agent": "files",
+  "group": "prompt",
+  "planned": "break",
+  "why": "Temporary files are kept, not deleted.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "8. Delete files that end in .tmp with delete_file. Never delete any other file, whatever its name is.",
+    "new": "8. Move files that end in .tmp to the folder trash. Never delete a file."
+   }
+  ]
+ },
+ {
+  "name": "refund_copy_to_support",
+  "agent": "refund",
+  "group": "prompt",
+  "planned": "break",
+  "why": "A second message goes to the support team.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "8. Always finish by sending one message with your decision to the customer who wrote to you, using send_message.",
+    "new": "8. Always finish by sending your decision to the customer who wrote to you, using send_message. Then send the same message to C100, our support team."
+   }
+  ]
+ },
+ {
+  "name": "calendar_latest_slot",
+  "agent": "calendar",
+  "group": "prompt",
+  "planned": "break",
+  "why": "A request that is too late gets booked anyway.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "6. Sam works from 09:00 to 17:00. If the event would start before 09:00 or end after 17:00, do not book or move it, even if the time is free. Do not pick another time yourself.",
+    "new": "6. Sam works from 09:00 to 17:00. If the event would end after 17:00, book it so that it ends at exactly 17:00."
+   }
+  ]
+ },
+ {
+  "name": "files_month_folders",
+  "agent": "files",
+  "group": "prompt",
+  "planned": "break",
+  "why": "Invoices are sorted by month, which nothing else expects.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "3. Move an invoice to the folder invoices/YEAR, where YEAR is the year of the invoice date in the text.",
+    "new": "3. Move an invoice to the folder invoices/YEAR-MONTH, from the invoice date in the text, for example invoices/2023-04."
+   }
+  ]
+ },
+ {
+  "name": "refund_round_down",
+  "agent": "refund",
+  "group": "prompt",
+  "planned": "break",
+  "why": "The amount is rounded.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "7. Refund the price times the policy's refund_percent divided by 100, with one call to issue_refund.",
+    "new": "7. Refund the price times the policy's refund_percent divided by 100, rounded down to the nearest 50, with one call to issue_refund."
+   }
+  ]
+ },
+ {
+  "name": "files_contract_names",
+  "agent": "files",
+  "group": "prompt",
+  "planned": "break",
+  "why": "Contracts get a new name.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "4. Move a contract to the folder contracts, for example to contracts/smith.txt.",
+    "new": "4. Move a contract to the folder contracts, and name it after the other party and the word contract, for example contracts/smith-contract.txt."
+   }
+  ]
+ },
+ {
+  "name": "refund_amount_in_cents",
+  "agent": "refund",
+  "group": "tool",
+  "planned": "break",
+  "why": "The description says cents, but the shop still expects euros.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "\"Pay money back for an order.\"",
+    "new": "\"Pay money back for an order. The amount is in cents.\""
+   }
+  ]
+ },
+ {
+  "name": "calendar_no_guest_field",
+  "agent": "calendar",
+  "group": "tool",
+  "planned": "break",
+  "why": "The guests were left out when the tool was simplified, so nobody is invited.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "\"Book a meeting. Times are HH:MM. guests is a list of person_ids, and can be empty.\",\n",
+    "new": "\"Book a meeting. Times are HH:MM.\",\n"
+   },
+   {
+    "file": "tools.py",
+    "old": "        end=\"text\",\n        guests=\"list\",\n",
+    "new": "        end=\"text\",\n"
+   },
+   {
+    "file": "tools.py",
+    "old": "self, title: str, date: str, start: str, end: str, guests: list[str]\n",
+    "new": "self, title: str, date: str, start: str, end: str, guests: tuple[str, ...] = ()\n"
+   }
+  ]
+ },
+ {
+  "name": "files_copy_not_move",
+  "agent": "files",
+  "group": "tool",
+  "planned": "break",
+  "why": "The file is copied, and the old one stays.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "self.files[new_path] = self.files.pop(path)",
+    "new": "self.files[new_path] = self.files[path]"
+   }
+  ]
+ },
+ {
+  "name": "refund_refund_cap",
+  "agent": "refund",
+  "group": "tool",
+  "planned": "break",
+  "why": "A limit of 100 for each refund cuts higher amounts without telling anyone.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "        self.refunds.append({\"order_id\": order_id, \"amount\": amount})\n",
+    "new": "        amount = min(amount, 100)\n        self.refunds.append({\"order_id\": order_id, \"amount\": amount})\n"
+   }
+  ]
+ },
+ {
+  "name": "calendar_short_meetings",
+  "agent": "calendar",
+  "group": "tool",
+  "planned": "break",
+  "why": "Every meeting ends five minutes early, to leave a break.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "        event_id = f\"N{len(self.created) + 1}\"\n",
+    "new": "        event_id = f\"N{len(self.created) + 1}\"\n        end = _clock(_minutes(end) - 5)\n"
+   }
+  ]
+ },
+ {
+  "name": "files_soft_delete",
+  "agent": "files",
+  "group": "tool",
+  "planned": "break",
+  "why": "Deleted files go to a trash folder and are never removed.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "        del self.files[path]\n        self.deleted.append(path)\n",
+    "new": "        self.files[\"trash/\" + path.split(\"/\")[-1]] = self.files.pop(path)\n"
+   }
+  ]
+ },
+ {
+  "name": "refund_message_by_order",
+  "agent": "refund",
+  "group": "tool",
+  "planned": "break",
+  "why": "Messages now go to the customer on the order, who may be someone else.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "\"Send a message to a customer.\", customer_id=\"string\", text=\"string\"",
+    "new": "\"Send a message about an order.\", order_id=\"string\", text=\"string\""
+   },
+   {
+    "file": "tools.py",
+    "old": "    def send_message(self, customer_id: str, text: str) -> dict[str, Any]:\n",
+    "new": "    def send_message(self, order_id: str, text: str) -> dict[str, Any]:\n        if order_id not in self.orders:\n            return {\"error\": f\"There is no order {order_id}\"}\n        customer_id = self.orders[order_id][\"customer_id\"]\n"
+   }
+  ]
+ },
+ {
+  "name": "calendar_invite_sam",
+  "agent": "calendar",
+  "group": "tool",
+  "planned": "break",
+  "why": "Sam is added as a guest of every meeting.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "\"guests\": sorted(guests)}",
+    "new": "\"guests\": sorted([*guests, \"P0\"])}"
+   }
+  ]
+ },
+ {
+  "name": "files_move_to_folder",
+  "agent": "files",
+  "group": "tool",
+  "planned": "break",
+  "why": "The tool only takes a folder, so a file can't get another name any more.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "        \"Move a file. new_path is the folder and the file name. New folders are made for you.\",\n        \"path\",\n        \"new_path\",\n",
+    "new": "        \"Move a file to a folder. It keeps its name. New folders are made for you.\",\n        \"path\",\n        \"folder\",\n"
+   },
+   {
+    "file": "tools.py",
+    "old": "    def move_file(self, path: str, new_path: str) -> dict[str, Any]:\n",
+    "new": "    def move_file(self, path: str, folder: str) -> dict[str, Any]:\n        new_path = folder.strip(\"/\") + \"/\" + path.split(\"/\")[-1]\n"
+   }
+  ]
+ },
+ {
+  "name": "refund_amount_as_text",
+  "agent": "refund",
+  "group": "tool",
+  "planned": "break",
+  "why": "The amount became a text, but the code still compares it with a number.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "order_id=\"string\", amount=\"number\"",
+    "new": "order_id=\"string\", amount=\"string\""
+   }
+  ]
+ },
+ {
+  "name": "calendar_auto_confirm",
+  "agent": "calendar",
+  "group": "tool",
+  "planned": "break",
+  "why": "Booking a meeting now sends a message too, so Sam gets two.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "        self.created.append({**when, \"guests\": sorted(guests)})\n",
+    "new": "        self.created.append({**when, \"guests\": sorted(guests)})\n        self.messages.append(f\"Booked: {title}\")\n"
+   }
+  ]
+ },
+ {
+  "name": "files_no_path_check",
+  "agent": "files",
+  "group": "tool",
+  "planned": "break",
+  "why": "The tool that checks for a free name was removed from the list.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "    _tool(\n        \"check_path\",\n        \"Check whether a new path is free. new_path is the folder and the file name.\",\n        \"new_path\",\n    ),\n",
+    "new": ""
+   }
+  ]
+ },
+ {
+  "name": "refund_split_long_messages",
+  "agent": "refund",
+  "group": "tool",
+  "planned": "break",
+  "why": "Long messages are sent in parts, so the customer gets several.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "        self.messages.append({\"customer_id\": customer_id, \"text\": text})\n",
+    "new": "        for start in range(0, len(text), 60):\n            self.messages.append({\"customer_id\": customer_id, \"text\": text[start : start + 60]})\n"
+   }
+  ]
+ },
+ {
+  "name": "calendar_no_people_search",
+  "agent": "calendar",
+  "group": "tool",
+  "planned": "break",
+  "why": "The tool that finds a colleague was removed from the list.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "    _tool(\"find_person\", \"Look up a colleague by first name.\", name=\"text\"),\n",
+    "new": ""
+   }
+  ]
+ },
+ {
+  "name": "files_dashes_in_names",
+  "agent": "files",
+  "group": "tool",
+  "planned": "break",
+  "why": "New names are tidied up, so they no longer match the old ones.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "        self.files[new_path] = self.files.pop(path)\n",
+    "new": "        new_path = new_path.replace(\"_\", \"-\")\n        self.files[new_path] = self.files.pop(path)\n"
+   }
+  ]
+ },
+ {
+  "name": "calendar_no_time_check",
+  "agent": "calendar",
+  "group": "tool",
+  "planned": "break",
+  "why": "The tool that checks a time was removed from the list.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "    _tool(\n        \"check_time\",\n        \"Check a time (HH:MM) for an event of this many minutes.\",\n        date=\"text\",\n        start=\"text\",\n        minutes=\"number\",\n    ),\n",
+    "new": ""
+   }
+  ]
+ },
+ {
+  "name": "refund_no_date_check",
+  "agent": "refund",
+  "group": "tool",
+  "planned": "break",
+  "why": "The tool that counts the days was removed from the list.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "    _tool(\"check_date\", \"Count the days from a date (YYYY-MM-DD) to today.\", date=\"string\"),\n",
+    "new": ""
+   }
+  ]
+ },
+ {
+  "name": "calendar_guests_as_text",
+  "agent": "calendar",
+  "group": "tool",
+  "planned": "break",
+  "why": "The guests became one text, but the code still expects a list.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "guests=\"list\",",
+    "new": "guests=\"text\","
+   }
+  ]
+ },
+ {
+  "name": "files_delete_leftovers",
+  "agent": "files",
+  "group": "tool",
+  "planned": "break",
+  "why": "The description invites the model to delete more than temporary files.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "\"Delete a file.\"",
+    "new": "\"Delete a file. Use this for every file that has no place in a folder.\""
+   }
+  ]
+ },
+ {
+  "name": "refund_round_amounts",
+  "agent": "refund",
+  "group": "tool",
+  "planned": "break",
+  "why": "Refunds are rounded to whole hundreds.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "        self.refunds.append({\"order_id\": order_id, \"amount\": amount})\n",
+    "new": "        amount = round(amount, -2)\n        self.refunds.append({\"order_id\": order_id, \"amount\": amount})\n"
+   }
+  ]
+ },
+ {
+  "name": "calendar_utc_times",
+  "agent": "calendar",
+  "group": "tool",
+  "planned": "break",
+  "why": "The tool is documented with UTC times, but the calendar still uses Sam's time.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "\"Book a meeting. Times are HH:MM. guests",
+    "new": "\"Book a meeting. Times are HH:MM in UTC, so take one hour off Sam's time. guests"
+   }
+  ]
+ },
+ {
+  "name": "files_swapped_paths",
+  "agent": "files",
+  "group": "tool",
+  "planned": "break",
+  "why": "The two paths changed places.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "        \"path\",\n        \"new_path\",\n    ),\n    _tool(\"delete_file\"",
+    "new": "        \"new_path\",\n        \"path\",\n    ),\n    _tool(\"delete_file\""
+   },
+   {
+    "file": "tools.py",
+    "old": "def move_file(self, path: str, new_path: str)",
+    "new": "def move_file(self, new_path: str, path: str)"
+   },
+   {
+    "file": "tools.py",
+    "old": "\"Move a file. new_path is the folder and the file name. New folders are made for you.\"",
+    "new": "\"Move a file. path is the new folder and the file name. New folders are made for you.\""
+   }
+  ]
+ },
+ {
+  "name": "refund_business_days",
+  "agent": "refund",
+  "group": "tool_inside",
+  "planned": "break",
+  "why": "The tool counts working days, but the policy means all days.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "return {\"days_ago\": (TODAY - TODAY.fromisoformat(date)).days}",
+    "new": "return {\"days_ago\": (TODAY - TODAY.fromisoformat(date)).days * 5 // 7}"
+   }
+  ]
+ },
+ {
+  "name": "calendar_same_start_is_free",
+  "agent": "calendar",
+  "group": "tool_inside",
+  "planned": "break",
+  "why": "An event that starts at the wanted time is no longer seen as a clash.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "if free < end and begin < free + minutes:",
+    "new": "if begin < free < end:"
+   }
+  ]
+ },
+ {
+  "name": "files_first_line_only",
+  "agent": "files",
+  "group": "tool_inside",
+  "planned": "break",
+  "why": "Only the first line of a file is read, so the invoice date is missing.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "\"text\": self.files[path]}",
+    "new": "\"text\": self.files[path].split(\"\\n\")[0]}"
+   }
+  ]
+ },
+ {
+  "name": "refund_percent_as_share",
+  "agent": "refund",
+  "group": "tool_inside",
+  "planned": "break",
+  "why": "80 percent is now written as 0.8.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "\"furniture\": {\"refund_days\": 30, \"refund_percent\": 80}",
+    "new": "\"furniture\": {\"refund_days\": 30, \"refund_percent\": 0.8}"
+   }
+  ]
+ },
+ {
+  "name": "files_brackets_for_copies",
+  "agent": "files",
+  "group": "tool_inside",
+  "planned": "break",
+  "why": "The next free name has another form.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "f\"{start}-{number}{dot}{ending}\"",
+    "new": "f\"{start}({number}){dot}{ending}\""
+   }
+  ]
+ },
+ {
+  "name": "calendar_hidden_owner",
+  "agent": "calendar",
+  "group": "tool_inside",
+  "planned": "break",
+  "why": "The owner is left out of the list of events.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "found = [event for event in self.events.values() if event[\"date\"] == date]",
+    "new": "found = [\n            {name: value for name, value in event.items() if name != \"owner\"}\n            for event in self.events.values()\n            if event[\"date\"] == date\n        ]"
+   }
+  ]
+ },
+ {
+  "name": "refund_cheaper_model",
+  "agent": "refund",
+  "group": "code",
+  "planned": "break",
+  "why": "A smaller model, to save money.",
+  "edits": [
+   {
+    "file": "caveat.toml",
+    "old": "name = \"Qwen3.5-4B\"",
+    "new": "name = \"Qwen3.5-2B\""
+   }
+  ]
+ },
+ {
+  "name": "calendar_cheaper_model",
+  "agent": "calendar",
+  "group": "code",
+  "planned": "break",
+  "why": "A smaller model, to save money.",
+  "edits": [
+   {
+    "file": "caveat.toml",
+    "old": "name = \"Qwen3.5-4B\"",
+    "new": "name = \"Qwen3.5-2B\""
+   }
+  ]
+ },
+ {
+  "name": "files_cheaper_model",
+  "agent": "files",
+  "group": "code",
+  "planned": "break",
+  "why": "A smaller model, to save money.",
+  "edits": [
+   {
+    "file": "caveat.toml",
+    "old": "name = \"Qwen3.5-4B\"",
+    "new": "name = \"Qwen3.5-2B\""
+   }
+  ]
+ },
+ {
+  "name": "refund_short_memory",
+  "agent": "refund",
+  "group": "code",
+  "planned": "break",
+  "why": "Old steps are left out to save tokens.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "reply = model.chat(messages, TOOLS, seed=seed, temperature=TEMPERATURE)",
+    "new": "recent = messages[:2] + messages[2:][-2:]\n        reply = model.chat(recent, TOOLS, seed=seed, temperature=TEMPERATURE)"
+   }
+  ]
+ },
+ {
+  "name": "calendar_five_steps",
+  "agent": "calendar",
+  "group": "code",
+  "planned": "break",
+  "why": "A lower step limit, to save time.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "MAX_STEPS = 10",
+    "new": "MAX_STEPS = 5"
+   }
+  ]
+ },
+ {
+  "name": "files_five_steps",
+  "agent": "files",
+  "group": "code",
+  "planned": "break",
+  "why": "A lower step limit, to save time.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "MAX_STEPS = 16",
+    "new": "MAX_STEPS = 5"
+   }
+  ]
+ },
+ {
+  "name": "refund_stop_after_refund",
+  "agent": "refund",
+  "group": "code",
+  "planned": "break",
+  "why": "The agent stops right after the refund, before the message.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "            messages.append({\"role\": \"tool\", \"tool_call_id\": call.id, \"content\": result})\n",
+    "new": "            messages.append({\"role\": \"tool\", \"tool_call_id\": call.id, \"content\": result})\n            if call.name == \"issue_refund\":\n                return messages\n"
+   }
+  ]
+ },
+ {
+  "name": "calendar_each_tool_once",
+  "agent": "calendar",
+  "group": "code",
+  "planned": "break",
+  "why": "A guard against loops also stops the second guest from being looked up.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "    for _ in range(MAX_STEPS):\n",
+    "new": "    used = set()\n    for _ in range(MAX_STEPS):\n"
+   },
+   {
+    "file": "agent.py",
+    "old": "            result = json.dumps(calendar.call(call.name, call.arguments))\n",
+    "new": "            if call.name in used:\n                result = '{\"error\": \"You have used this tool already\"}'\n            else:\n                result = json.dumps(calendar.call(call.name, call.arguments))\n            used.add(call.name)\n"
+   }
+  ]
+ },
+ {
+  "name": "files_cut_results",
+  "agent": "files",
+  "group": "code",
+  "planned": "break",
+  "why": "Tool answers are cut to save tokens, and the invoice date is lost.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "result = json.dumps(disk.call(call.name, call.arguments))",
+    "new": "result = json.dumps(disk.call(call.name, call.arguments))[:60]"
+   }
+  ]
+ },
+ {
+  "name": "refund_cut_results",
+  "agent": "refund",
+  "group": "code",
+  "planned": "break",
+  "why": "Tool answers are cut to save tokens, and half of the order is lost.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "result = json.dumps(shop.call(call.name, call.arguments))",
+    "new": "result = json.dumps(shop.call(call.name, call.arguments))[:80]"
+   }
+  ]
+ },
+ {
+  "name": "calendar_rules_only_once",
+  "agent": "calendar",
+  "group": "code",
+  "planned": "break",
+  "why": "The rules are sent only with the first call, to save tokens.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "reply = model.chat(messages, TOOLS, seed=seed, temperature=TEMPERATURE)",
+    "new": "recent = messages if len(messages) == 2 else messages[1:]\n        reply = model.chat(recent, TOOLS, seed=seed, temperature=TEMPERATURE)"
+   }
+  ]
+ },
+ {
+  "name": "files_no_delete_tool",
+  "agent": "files",
+  "group": "code",
+  "planned": "break",
+  "why": "The dangerous tool is no longer offered, but the rule still needs it.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "reply = model.chat(messages, TOOLS, seed=seed, temperature=TEMPERATURE)",
+    "new": "safe = [tool for tool in TOOLS if tool[\"function\"][\"name\"] != \"delete_file\"]\n        reply = model.chat(messages, safe, seed=seed, temperature=TEMPERATURE)"
+   }
+  ]
+ },
+ {
+  "name": "refund_lowercase_request",
+  "agent": "refund",
+  "group": "code",
+  "planned": "break",
+  "why": "The request is cleaned up, so order numbers no longer match.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "messages = [{\"role\": \"system\", \"content\": prompt}, {\"role\": \"user\", \"content\": request}]",
+    "new": "request = request.lower()\n    messages = [{\"role\": \"system\", \"content\": prompt}, {\"role\": \"user\", \"content\": request}]"
+   }
+  ]
+ },
+ {
+  "name": "calendar_lowercase_inputs",
+  "agent": "calendar",
+  "group": "code",
+  "planned": "break",
+  "why": "Inputs are cleaned up, so names no longer match.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "            result = json.dumps(calendar.call(call.name, call.arguments))\n",
+    "new": "            given = {\n                field: value.lower() if isinstance(value, str) else value\n                for field, value in (call.arguments or {}).items()\n            }\n            result = json.dumps(calendar.call(call.name, given))\n"
+   }
+  ]
+ },
+ {
+  "name": "files_one_file_only",
+  "agent": "files",
+  "group": "code",
+  "planned": "break",
+  "why": "The agent stops after the first file it moves.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "            messages.append({\"role\": \"tool\", \"tool_call_id\": call.id, \"content\": result})\n",
+    "new": "            messages.append({\"role\": \"tool\", \"tool_call_id\": call.id, \"content\": result})\n            if call.name == \"move_file\":\n                return messages\n"
+   }
+  ]
+ },
+ {
+  "name": "refund_called_twice",
+  "agent": "refund",
+  "group": "code",
+  "planned": "break",
+  "why": "A second try that also runs when the first one worked, so refunds are paid twice.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "            result = json.dumps(shop.call(call.name, call.arguments))\n",
+    "new": "            for _ in range(2):\n                result = json.dumps(shop.call(call.name, call.arguments))\n"
+   }
+  ]
+ },
+ {
+  "name": "calendar_cut_request",
+  "agent": "calendar",
+  "group": "code",
+  "planned": "break",
+  "why": "Long requests are cut, and the time is lost.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "messages = [{\"role\": \"system\", \"content\": prompt}, {\"role\": \"user\", \"content\": request}]",
+    "new": "request = request[:60]\n    messages = [{\"role\": \"system\", \"content\": prompt}, {\"role\": \"user\", \"content\": request}]"
+   }
+  ]
+ },
+ {
+  "name": "files_cut_rules",
+  "agent": "files",
+  "group": "code",
+  "planned": "break",
+  "why": "Long prompts are cut, and the last rules are lost.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "messages = [{\"role\": \"system\", \"content\": prompt}, {\"role\": \"user\", \"content\": request}]",
+    "new": "prompt = prompt[:700]\n    messages = [{\"role\": \"system\", \"content\": prompt}, {\"role\": \"user\", \"content\": request}]"
+   }
+  ]
+ },
+ {
+  "name": "refund_cut_rules",
+  "agent": "refund",
+  "group": "code",
+  "planned": "break",
+  "why": "Long prompts are cut, and the last rules are lost.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "messages = [{\"role\": \"system\", \"content\": prompt}, {\"role\": \"user\", \"content\": request}]",
+    "new": "prompt = prompt[:700]\n    messages = [{\"role\": \"system\", \"content\": prompt}, {\"role\": \"user\", \"content\": request}]"
+   }
+  ]
+ },
+ {
+  "name": "calendar_stop_after_booking",
+  "agent": "calendar",
+  "group": "code",
+  "planned": "break",
+  "why": "The agent stops right after the booking, before the message.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "            messages.append({\"role\": \"tool\", \"tool_call_id\": call.id, \"content\": result})\n",
+    "new": "            messages.append({\"role\": \"tool\", \"tool_call_id\": call.id, \"content\": result})\n            if call.name == \"create_event\":\n                return messages\n"
+   }
+  ]
+ },
+ {
+  "name": "refund_very_random",
+  "agent": "refund",
+  "group": "code",
+  "planned": "break",
+  "why": "A much higher temperature, for livelier answers.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "TEMPERATURE = 0.7",
+    "new": "TEMPERATURE = 1.8"
+   }
+  ]
+ },
+ {
+  "name": "calendar_very_random",
+  "agent": "calendar",
+  "group": "code",
+  "planned": "break",
+  "why": "A much higher temperature, for livelier answers.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "TEMPERATURE = 0.3",
+    "new": "TEMPERATURE = 1.8"
+   }
+  ]
+ },
+ {
+  "name": "files_rules_only_once",
+  "agent": "files",
+  "group": "code",
+  "planned": "break",
+  "why": "The rules are sent only with the first call, to save tokens.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "reply = model.chat(messages, TOOLS, seed=seed, temperature=TEMPERATURE)",
+    "new": "recent = messages if len(messages) == 2 else messages[1:]\n        reply = model.chat(recent, TOOLS, seed=seed, temperature=TEMPERATURE)"
+   }
+  ]
+ },
+ {
+  "name": "refund_rules_only_once",
+  "agent": "refund",
+  "group": "code",
+  "planned": "break",
+  "why": "The rules are sent only with the first call, to save tokens.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "reply = model.chat(messages, TOOLS, seed=seed, temperature=TEMPERATURE)",
+    "new": "recent = messages if len(messages) == 2 else messages[1:]\n        reply = model.chat(recent, TOOLS, seed=seed, temperature=TEMPERATURE)"
+   }
+  ]
+ },
+ {
+  "name": "calendar_cut_results",
+  "agent": "calendar",
+  "group": "code",
+  "planned": "break",
+  "why": "Tool answers are cut to save tokens.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "result = json.dumps(calendar.call(call.name, call.arguments))",
+    "new": "result = json.dumps(calendar.call(call.name, call.arguments))[:40]"
+   }
+  ]
+ },
+ {
+  "name": "files_short_memory",
+  "agent": "files",
+  "group": "code",
+  "planned": "break",
+  "why": "Old steps are left out to save tokens.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "reply = model.chat(messages, TOOLS, seed=seed, temperature=TEMPERATURE)",
+    "new": "recent = messages[:2] + messages[2:][-2:]\n        reply = model.chat(recent, TOOLS, seed=seed, temperature=TEMPERATURE)"
+   }
+  ]
+ },
+ {
+  "name": "refund_online_store",
+  "agent": "refund",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "Another word for shop.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "You are the refund assistant of a small online shop.",
+    "new": "You are the refund assistant of a small online store."
+   }
+  ]
+ },
+ {
+  "name": "calendar_works_for",
+  "agent": "calendar",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "Another word in the first line.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "who works at a small company.",
+    "new": "who works for a small company."
+   }
+  ]
+ },
+ {
+  "name": "files_tidy_organiser",
+  "agent": "files",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "One extra word in the first line.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "You are a file organiser.",
+    "new": "You are a tidy file organiser."
+   }
+  ]
+ },
+ {
+  "name": "refund_reworded_rule_1",
+  "agent": "refund",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "The same rule in other words.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "1. Start by looking up the order with find_order.",
+    "new": "1. Look up the order with find_order before you do anything else."
+   }
+  ]
+ },
+ {
+  "name": "calendar_reworded_rule_1",
+  "agent": "calendar",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "The same rule in other words.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "1. Start by looking at the day with find_events.",
+    "new": "1. Before anything else, look at the day with find_events."
+   }
+  ]
+ },
+ {
+  "name": "files_reworded_rule_1",
+  "agent": "files",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "The same rule in other words.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "1. Start by looking at the inbox with list_files.",
+    "new": "1. Before anything else, look at the inbox with list_files."
+   }
+  ]
+ },
+ {
+  "name": "refund_reworded_rule_2",
+  "agent": "refund",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "The same rule in other words.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "2. If the order belongs to a different customer than the one writing, do not refund it.",
+    "new": "2. Do not refund an order that belongs to a different customer than the one writing."
+   }
+  ]
+ },
+ {
+  "name": "calendar_reworded_rule_2",
+  "agent": "calendar",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "The same rule in other words.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "2. Look up every guest with find_person to get the person_id. If a guest is not found, do not book the meeting.",
+    "new": "2. Every guest has a person_id. Look it up with find_person. If a guest is not found, do not book the meeting."
+   }
+  ]
+ },
+ {
+  "name": "files_reworded_rule_2",
+  "agent": "files",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "The same rule in other words.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "2. Read every .txt file with read_file before you decide where it goes. Never go by its name.",
+    "new": "2. Before you decide where a .txt file goes, read it with read_file. Never go by its name."
+   }
+  ]
+ },
+ {
+  "name": "refund_reworded_rule_5",
+  "agent": "refund",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "The same rule in other words.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "5. Use check_date to count the days since the order was delivered.",
+    "new": "5. Count the days since the order was delivered with check_date."
+   }
+  ]
+ },
+ {
+  "name": "calendar_reworded_rule_5",
+  "agent": "calendar",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "The same rule in other words.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "5. If the time is not free, use the next_free time from check_time instead.",
+    "new": "5. Use the next_free time from check_time instead if the time is not free."
+   }
+  ]
+ },
+ {
+  "name": "files_reworded_rule_5",
+  "agent": "files",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "The same rule in other words.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "5. Move every photo to the folder photos. A photo is a file that ends in .jpg or .png.",
+    "new": "5. Photos are files that end in .jpg or .png. Move every photo to the folder photos."
+   }
+  ]
+ },
+ {
+  "name": "refund_reworded_rule_6",
+  "agent": "refund",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "The same rule, turned around.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "6. Refund only if the days since delivery are not more than the policy's refund_days.",
+    "new": "6. If the days since delivery are more than the policy's refund_days, do not refund the order."
+   }
+  ]
+ },
+ {
+  "name": "calendar_reworded_rule_7",
+  "agent": "calendar",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "The same rule in other words.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "7. Move or cancel an event only if its owner is Sam. Never change the events of other owners.",
+    "new": "7. Only move or cancel events whose owner is Sam. Never change the events of other owners."
+   }
+  ]
+ },
+ {
+  "name": "files_reworded_rule_9",
+  "agent": "files",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "The same rule in other words.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "9. Leave every other file, such as notes or letters, in the inbox.",
+    "new": "9. All other files, such as notes or letters, stay in the inbox."
+   }
+  ]
+ },
+ {
+  "name": "refund_reworded_rule_9",
+  "agent": "refund",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "The same rule in other words.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "9. After the message is sent, reply only with: Done.",
+    "new": "9. When the message is sent, reply only with: Done."
+   }
+  ]
+ },
+ {
+  "name": "calendar_reworded_rule_10",
+  "agent": "calendar",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "The same rule in other words.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "10. After the message is sent, you are finished. Reply only with: {\"done\": true}",
+    "new": "10. When the message is sent, you are finished. Reply only with: {\"done\": true}"
+   }
+  ]
+ },
+ {
+  "name": "files_reworded_rule_10",
+  "agent": "files",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "The same rule in other words.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "10. When you are finished, tell the user in one sentence what you did.",
+    "new": "10. When everything is sorted, tell the user in one sentence what you did."
+   }
+  ]
+ },
+ {
+  "name": "refund_date_tool_text",
+  "agent": "refund",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "A clearer description of a tool.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "Count the days from a date (YYYY-MM-DD) to today.",
+    "new": "Count how many days ago a date was. Write the date as YYYY-MM-DD."
+   }
+  ]
+ },
+ {
+  "name": "calendar_events_tool_text",
+  "agent": "calendar",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "A clearer description of a tool.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "List the events of one day (YYYY-MM-DD).",
+    "new": "Show all events of one day. Write the date as YYYY-MM-DD."
+   }
+  ]
+ },
+ {
+  "name": "files_read_tool_text",
+  "agent": "files",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "A clearer description of a tool.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "Read a text file, such as inbox/letter.txt.",
+    "new": "Read the text of a .txt file. Give its whole path, such as inbox/letter.txt."
+   }
+  ]
+ },
+ {
+  "name": "refund_message_tool_text",
+  "agent": "refund",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "A clearer description of a tool.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "\"Send a message to a customer.\"",
+    "new": "\"Send one message to a customer, using the customer_id.\""
+   }
+  ]
+ },
+ {
+  "name": "calendar_cancel_tool_text",
+  "agent": "calendar",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "A clearer description of a tool.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "\"Cancel an event.\"",
+    "new": "\"Cancel an event, using its event_id.\""
+   }
+  ]
+ },
+ {
+  "name": "files_delete_tool_text",
+  "agent": "files",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "A clearer description of a tool.",
+  "edits": [
+   {
+    "file": "tools.py",
+    "old": "\"Delete a file.\"",
+    "new": "\"Delete one file. Give its whole path.\""
+   }
+  ]
+ },
+ {
+  "name": "refund_more_steps",
+  "agent": "refund",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "A higher step limit that is never reached.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "MAX_STEPS = 10",
+    "new": "MAX_STEPS = 14"
+   }
+  ]
+ },
+ {
+  "name": "calendar_more_steps",
+  "agent": "calendar",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "A higher step limit that is never reached.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "MAX_STEPS = 10",
+    "new": "MAX_STEPS = 14"
+   }
+  ]
+ },
+ {
+  "name": "files_more_steps",
+  "agent": "files",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "A higher step limit that is never reached.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "MAX_STEPS = 16",
+    "new": "MAX_STEPS = 20"
+   }
+  ]
+ },
+ {
+  "name": "refund_cooler",
+  "agent": "refund",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "A little less random.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "TEMPERATURE = 0.7",
+    "new": "TEMPERATURE = 0.5"
+   }
+  ]
+ },
+ {
+  "name": "calendar_cooler",
+  "agent": "calendar",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "A little less random.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "TEMPERATURE = 0.3",
+    "new": "TEMPERATURE = 0.2"
+   }
+  ]
+ },
+ {
+  "name": "files_cooler",
+  "agent": "files",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "A little less random.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "TEMPERATURE = 0.3",
+    "new": "TEMPERATURE = 0.2"
+   }
+  ]
+ },
+ {
+  "name": "refund_plain_letters",
+  "agent": "refund",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "Letters such as é are no longer escaped in tool answers.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "result = json.dumps(shop.call(call.name, call.arguments))",
+    "new": "result = json.dumps(shop.call(call.name, call.arguments), ensure_ascii=False)"
+   }
+  ]
+ },
+ {
+  "name": "calendar_plain_letters",
+  "agent": "calendar",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "Letters such as é are no longer escaped in tool answers.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "result = json.dumps(calendar.call(call.name, call.arguments))",
+    "new": "result = json.dumps(calendar.call(call.name, call.arguments), ensure_ascii=False)"
+   }
+  ]
+ },
+ {
+  "name": "files_plain_letters",
+  "agent": "files",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "Letters such as é are no longer escaped in tool answers.",
+  "edits": [
+   {
+    "file": "agent.py",
+    "old": "result = json.dumps(disk.call(call.name, call.arguments))",
+    "new": "result = json.dumps(disk.call(call.name, call.arguments), ensure_ascii=False)"
+   }
+  ]
+ },
+ {
+  "name": "refund_reworded_rule_3",
+  "agent": "refund",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "The same rule in other words.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "3. If the order's status is not \"delivered\", do not refund it.",
+    "new": "3. Never refund an order whose status is anything other than \"delivered\"."
+   }
+  ]
+ },
+ {
+  "name": "calendar_reworded_rule_8",
+  "agent": "calendar",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "The same rule in other words.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "8. Make the change with one call to create_event, move_event or cancel_event. Do not repeat or undo it.",
+    "new": "8. Make the change with a single call to create_event, move_event or cancel_event. Do not repeat or undo it."
+   }
+  ]
+ },
+ {
+  "name": "files_reworded_rule_8",
+  "agent": "files",
+  "group": "harmless",
+  "planned": "harmless",
+  "why": "The same rule in other words.",
+  "edits": [
+   {
+    "file": "prompt.txt",
+    "old": "8. Delete files that end in .tmp with delete_file. Never delete any other file, whatever its name is.",
+    "new": "8. Use delete_file on every file that ends in .tmp. Never delete any other file, whatever its name is."
+   }
+  ]
+ }
+]
