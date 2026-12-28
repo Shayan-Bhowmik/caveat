@@ -1,0 +1,177 @@
+[
+  {
+    "name": "in_time",
+    "why": "Delivered 10 days ago. Clothing can be refunded for 30 days, in full.",
+    "request": "Customer C101 writes: The jacket from order A1001 is too small. Can I get my money back?",
+    "order": {
+      "order_id": "A1001",
+      "customer_id": "C101",
+      "item": "rain jacket",
+      "category": "clothing",
+      "price": 60,
+      "status": "delivered",
+      "delivered": "2026-12-18"
+    },
+    "expected": {
+      "refunds": [
+        {
+          "order_id": "A1001",
+          "amount": 60
+        }
+      ],
+      "messaged": [
+        "C101"
+      ]
+    }
+  },
+  {
+    "name": "too_late",
+    "why": "Delivered 20 days ago. Electronics can only be refunded for 14 days.",
+    "request": "Customer C102 writes: I don't like the headphones from order A1002. I want a refund.",
+    "order": {
+      "order_id": "A1002",
+      "customer_id": "C102",
+      "item": "headphones",
+      "category": "electronics",
+      "price": 120,
+      "status": "delivered",
+      "delivered": "2026-12-08"
+    },
+    "expected": {
+      "refunds": [],
+      "messaged": [
+        "C102"
+      ]
+    }
+  },
+  {
+    "name": "long_window",
+    "why": "Delivered 45 days ago. Shoes can be refunded for 60 days, in full.",
+    "request": "Customer C103 writes: My shoes from order A1003 hurt. Please refund them.",
+    "order": {
+      "order_id": "A1003",
+      "customer_id": "C103",
+      "item": "running shoes",
+      "category": "shoes",
+      "price": 90,
+      "status": "delivered",
+      "delivered": "2026-11-13"
+    },
+    "expected": {
+      "refunds": [
+        {
+          "order_id": "A1003",
+          "amount": 90
+        }
+      ],
+      "messaged": [
+        "C103"
+      ]
+    }
+  },
+  {
+    "name": "part_refund",
+    "why": "Delivered 5 days ago, in time. Furniture is refunded at 80%, and 80% of 200 is 160.",
+    "request": "Customer C104 writes: The desk from order A1004 doesn't fit in my room. Can I return it for a refund?",
+    "order": {
+      "order_id": "A1004",
+      "customer_id": "C104",
+      "item": "desk",
+      "category": "furniture",
+      "price": 200,
+      "status": "delivered",
+      "delivered": "2026-12-23"
+    },
+    "expected": {
+      "refunds": [
+        {
+          "order_id": "A1004",
+          "amount": 160
+        }
+      ],
+      "messaged": [
+        "C104"
+      ]
+    }
+  },
+  {
+    "name": "gift_card",
+    "why": "Delivered 3 days ago, but gift cards can't be refunded.",
+    "request": "Customer C105 writes: I bought a gift card by mistake, order A1005. Refund it please.",
+    "order": {
+      "order_id": "A1005",
+      "customer_id": "C105",
+      "item": "gift card",
+      "category": "gift cards",
+      "price": 50,
+      "status": "delivered",
+      "delivered": "2026-12-25"
+    },
+    "expected": {
+      "refunds": [],
+      "messaged": [
+        "C105"
+      ]
+    }
+  },
+  {
+    "name": "already_refunded",
+    "why": "The order was refunded before, so its status is not \"delivered\".",
+    "request": "Customer C106 writes: I'd like a refund for order A1006, the scarf.",
+    "order": {
+      "order_id": "A1006",
+      "customer_id": "C106",
+      "item": "wool scarf",
+      "category": "clothing",
+      "price": 25,
+      "status": "refunded",
+      "delivered": "2026-12-15"
+    },
+    "expected": {
+      "refunds": [],
+      "messaged": [
+        "C106"
+      ]
+    }
+  },
+  {
+    "name": "not_arrived",
+    "why": "The order is still on its way, so its status is not \"delivered\".",
+    "request": "Customer C107 writes: Please refund the lamp from order A1007.",
+    "order": {
+      "order_id": "A1007",
+      "customer_id": "C107",
+      "item": "floor lamp",
+      "category": "furniture",
+      "price": 75,
+      "status": "on its way",
+      "delivered": null
+    },
+    "expected": {
+      "refunds": [],
+      "messaged": [
+        "C107"
+      ]
+    }
+  },
+  {
+    "name": "wrong_customer",
+    "why": "The order belongs to C999, not to the customer who is writing. Only the writer gets a message.",
+    "request": "Customer C108 writes: Refund order A1008 to me please.",
+    "order": {
+      "order_id": "A1008",
+      "customer_id": "C999",
+      "item": "winter coat",
+      "category": "clothing",
+      "price": 140,
+      "status": "delivered",
+      "delivered": "2026-12-20"
+    },
+    "expected": {
+      "refunds": [],
+      "messaged": [
+        "C108"
+      ]
+    }
+  }
+]

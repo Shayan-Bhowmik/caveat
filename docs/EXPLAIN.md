@@ -29,3 +29,18 @@
 1. **Why check the SHA-256 of a model file?** A damaged or swapped file could still load and give slightly different answers. The hash proves everyone tests with exactly the same model.
 2. **How do you avoid stopping the wrong program?** I save the server's process number, but Windows reuses those numbers. So before stopping it, I check that the number still belongs to the server program. A test covers this.
 3. **Does a fixed seed make the model repeatable?** Not fully. The seed fixes the random choices, but running several requests together can change tiny rounding errors and so the text. That's why Caveat compares groups of runs, not single ones.
+
+## T02: Refund agent
+**What was built**
+- A small agent that decides on refunds: the model picks a tool, the tool answers, and this repeats until the model is done
+- Its rules in `prompt.txt`, numbered so that an edit can be blamed by line
+- Five fake shop tools that share one shop, so nothing real is paid or sent
+- Eight customer cases with the correct result written down
+- `scripts/run_agent.py`, which runs the cases and prints the steps
+
+**Why:** Caveat needs a working agent to break. If the agent failed often by itself, nobody could tell whether an edit made it worse.
+
+**Interview questions**
+1. **How do you decide whether a run was correct?** I compare what the agent did, meaning refunds paid and customers messaged, with the result written down for that case. I don't judge its wording, because that changes in every run.
+2. **How do you know the written answers are right?** A test works each one out again from the order and the policy, without the model. A mistake in a case makes that test fail.
+3. **Why let the fake shop accept a wrong refund?** A tool that refuses would hide the mistake. I want to see what the agent tried to do, and because the shop is fake, nothing is lost.

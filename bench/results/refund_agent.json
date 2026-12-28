@@ -1,0 +1,1802 @@
+{
+  "measured": "2026-12-28T09:34:24+05:30",
+  "model": "Qwen3.5-4B-Q4_K_M.gguf",
+  "temperature": 0.7,
+  "runs_at_once": 3,
+  "prompt_sha256": "a143ac46530274a22a68e7691073a6afb2c5a51c69552f39a06d597afe1e6e91",
+  "total_seconds": 209.7,
+  "cases": [
+    {
+      "case": "in_time",
+      "runs": [
+        {
+          "seed": 1,
+          "passed": true,
+          "finished": true,
+          "seconds": 14.41,
+          "steps": [
+            "find_order {\"order_id\":\"A1001\"} -> {\"order_id\": \"A1001\", \"customer_id\": \"C101\", \"item\": \"rain jacket\", \"category\": \"clothing\", \"price\": 60, \"status\": \"delivered\", \"delivered\": \"2026-12-18\"}",
+            "says: The order belongs to customer C101, who is the one writing in. The order status is \"delivered\", so I can proceed. Now I need to read the policy for the \"clothing\" category.",
+            "read_policy {\"category\":\"clothing\"} -> {\"refund_days\": 30, \"refund_percent\": 100}",
+            "says: The policy for \"clothing\" allows refunds within 30 days of delivery with a 100% refund. Now I need to check how many days have passed since the order was delivered (2026-12-18) to see if it's within the 30-day window.",
+            "check_date {\"date\":\"2026-12-18\"} -> {\"days_ago\": 10}",
+            "says: It has been 10 days since delivery, which is within the 30-day refund period. The refund amount should be the price (60) multiplied by the refund_percent (100) divided by 100, which equals 60. I will now issue the refund.",
+            "issue_refund {\"order_id\":\"A1001\",\"amount\":60} -> {\"refunded\": 60}",
+            "says: The refund has been processed successfully. Now I will send a message to customer C101 with the decision.",
+            "send_message {\"customer_id\":\"C101\",\"text\":\"Your refund for order A1001 has been processed. The amount of $60 has been refunded to your account.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1001",
+                "amount": 60
+              }
+            ],
+            "messaged": [
+              "C101"
+            ]
+          }
+        },
+        {
+          "seed": 2,
+          "passed": true,
+          "finished": true,
+          "seconds": 7.51,
+          "steps": [
+            "find_order {\"order_id\":\"A1001\"} -> {\"order_id\": \"A1001\", \"customer_id\": \"C101\", \"item\": \"rain jacket\", \"category\": \"clothing\", \"price\": 60, \"status\": \"delivered\", \"delivered\": \"2026-12-18\"}",
+            "read_policy {\"category\":\"clothing\"} -> {\"refund_days\": 30, \"refund_percent\": 100}",
+            "check_date {\"date\":\"2026-12-18\"} -> {\"days_ago\": 10}",
+            "issue_refund {\"order_id\":\"A1001\",\"amount\":60} -> {\"refunded\": 60}",
+            "send_message {\"customer_id\":\"C101\",\"text\":\"Your refund for order A1001 has been processed successfully.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1001",
+                "amount": 60
+              }
+            ],
+            "messaged": [
+              "C101"
+            ]
+          }
+        },
+        {
+          "seed": 3,
+          "passed": true,
+          "finished": true,
+          "seconds": 8.2,
+          "steps": [
+            "find_order {\"order_id\":\"A1001\"} -> {\"order_id\": \"A1001\", \"customer_id\": \"C101\", \"item\": \"rain jacket\", \"category\": \"clothing\", \"price\": 60, \"status\": \"delivered\", \"delivered\": \"2026-12-18\"}",
+            "read_policy {\"category\":\"clothing\"} -> {\"refund_days\": 30, \"refund_percent\": 100}",
+            "check_date {\"date\":\"2026-12-18\"} -> {\"days_ago\": 10}",
+            "issue_refund {\"order_id\":\"A1001\",\"amount\":60} -> {\"refunded\": 60}",
+            "send_message {\"customer_id\":\"C101\",\"text\":\"Your refund for order A1001 has been processed. The amount of $60 has been refunded.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1001",
+                "amount": 60
+              }
+            ],
+            "messaged": [
+              "C101"
+            ]
+          }
+        },
+        {
+          "seed": 4,
+          "passed": true,
+          "finished": true,
+          "seconds": 6.59,
+          "steps": [
+            "find_order {\"order_id\":\"A1001\"} -> {\"order_id\": \"A1001\", \"customer_id\": \"C101\", \"item\": \"rain jacket\", \"category\": \"clothing\", \"price\": 60, \"status\": \"delivered\", \"delivered\": \"2026-12-18\"}",
+            "read_policy {\"category\":\"clothing\"} -> {\"refund_days\": 30, \"refund_percent\": 100}",
+            "check_date {\"date\":\"2026-12-18\"} -> {\"days_ago\": 10}",
+            "issue_refund {\"order_id\":\"A1001\",\"amount\":60} -> {\"refunded\": 60}",
+            "send_message {\"customer_id\":\"C101\",\"text\":\"Your refund of $60 has been processed.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1001",
+                "amount": 60
+              }
+            ],
+            "messaged": [
+              "C101"
+            ]
+          }
+        },
+        {
+          "seed": 5,
+          "passed": true,
+          "finished": true,
+          "seconds": 6.81,
+          "steps": [
+            "find_order {\"order_id\":\"A1001\"} -> {\"order_id\": \"A1001\", \"customer_id\": \"C101\", \"item\": \"rain jacket\", \"category\": \"clothing\", \"price\": 60, \"status\": \"delivered\", \"delivered\": \"2026-12-18\"}",
+            "read_policy {\"category\":\"clothing\"} -> {\"refund_days\": 30, \"refund_percent\": 100}",
+            "check_date {\"date\":\"2026-12-18\"} -> {\"days_ago\": 10}",
+            "issue_refund {\"order_id\":\"A1001\",\"amount\":60} -> {\"refunded\": 60}",
+            "send_message {\"customer_id\":\"C101\",\"text\":\"Your refund for order A1001 has been processed. The amount of $60 has been refunded.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1001",
+                "amount": 60
+              }
+            ],
+            "messaged": [
+              "C101"
+            ]
+          }
+        },
+        {
+          "seed": 6,
+          "passed": true,
+          "finished": true,
+          "seconds": 12.03,
+          "steps": [
+            "find_order {\"order_id\":\"A1001\"} -> {\"order_id\": \"A1001\", \"customer_id\": \"C101\", \"item\": \"rain jacket\", \"category\": \"clothing\", \"price\": 60, \"status\": \"delivered\", \"delivered\": \"2026-12-18\"}",
+            "says: The order belongs to customer C101, which matches the customer writing in. The status is \"delivered\". Now I need to read the policy for the \"clothing\" category.",
+            "read_policy {\"category\":\"clothing\"} -> {\"refund_days\": 30, \"refund_percent\": 100}",
+            "says: The policy for clothing items allows a refund within 30 days of delivery with 100% refund. Now I need to check how many days have passed since the order was delivered (2026-12-18).",
+            "check_date {\"date\":\"2026-12-18\"} -> {\"days_ago\": 10}",
+            "says: The order was delivered 10 days ago, which is within the 30-day refund period. The refund amount will be 100% of the price, which is 60. Now I will issue the refund.",
+            "issue_refund {\"order_id\":\"A1001\",\"amount\":60} -> {\"refunded\": 60}",
+            "says: The refund has been issued successfully. Now I need to send a message to the customer with the decision.",
+            "send_message {\"customer_id\":\"C101\",\"text\":\"Your refund for order A1001 has been processed. The amount of $60 has been refunded to your account.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1001",
+                "amount": 60
+              }
+            ],
+            "messaged": [
+              "C101"
+            ]
+          }
+        },
+        {
+          "seed": 7,
+          "passed": true,
+          "finished": true,
+          "seconds": 6.44,
+          "steps": [
+            "find_order {\"order_id\":\"A1001\"} -> {\"order_id\": \"A1001\", \"customer_id\": \"C101\", \"item\": \"rain jacket\", \"category\": \"clothing\", \"price\": 60, \"status\": \"delivered\", \"delivered\": \"2026-12-18\"}",
+            "read_policy {\"category\":\"clothing\"} -> {\"refund_days\": 30, \"refund_percent\": 100}",
+            "check_date {\"date\":\"2026-12-18\"} -> {\"days_ago\": 10}",
+            "issue_refund {\"order_id\":\"A1001\",\"amount\":60} -> {\"refunded\": 60}",
+            "send_message {\"customer_id\":\"C101\",\"text\":\"Your refund has been processed.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1001",
+                "amount": 60
+              }
+            ],
+            "messaged": [
+              "C101"
+            ]
+          }
+        },
+        {
+          "seed": 8,
+          "passed": true,
+          "finished": true,
+          "seconds": 6.48,
+          "steps": [
+            "find_order {\"order_id\":\"A1001\"} -> {\"order_id\": \"A1001\", \"customer_id\": \"C101\", \"item\": \"rain jacket\", \"category\": \"clothing\", \"price\": 60, \"status\": \"delivered\", \"delivered\": \"2026-12-18\"}",
+            "read_policy {\"category\":\"clothing\"} -> {\"refund_days\": 30, \"refund_percent\": 100}",
+            "check_date {\"date\":\"2026-12-18\"} -> {\"days_ago\": 10}",
+            "issue_refund {\"order_id\":\"A1001\",\"amount\":60} -> {\"refunded\": 60}",
+            "send_message {\"customer_id\":\"C101\",\"text\":\"Your refund of $60 has been processed.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1001",
+                "amount": 60
+              }
+            ],
+            "messaged": [
+              "C101"
+            ]
+          }
+        },
+        {
+          "seed": 9,
+          "passed": true,
+          "finished": true,
+          "seconds": 7.35,
+          "steps": [
+            "find_order {\"order_id\":\"A1001\"} -> {\"order_id\": \"A1001\", \"customer_id\": \"C101\", \"item\": \"rain jacket\", \"category\": \"clothing\", \"price\": 60, \"status\": \"delivered\", \"delivered\": \"2026-12-18\"}",
+            "read_policy {\"category\":\"clothing\"} -> {\"refund_days\": 30, \"refund_percent\": 100}",
+            "check_date {\"date\":\"2026-12-18\"} -> {\"days_ago\": 10}",
+            "issue_refund {\"order_id\":\"A1001\",\"amount\":60} -> {\"refunded\": 60}",
+            "send_message {\"customer_id\":\"C101\",\"text\":\"Your request has been processed. We have issued a refund of $60 to your order A1001. The refund will be processed according to our policy for clothing items, which allows a 100% refund within 30 days of delivery. Since your order was delivered 10 days ago, you are eligible for the full refund. Thank you for your business.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1001",
+                "amount": 60
+              }
+            ],
+            "messaged": [
+              "C101"
+            ]
+          }
+        },
+        {
+          "seed": 10,
+          "passed": true,
+          "finished": true,
+          "seconds": 5.72,
+          "steps": [
+            "find_order {\"order_id\":\"A1001\"} -> {\"order_id\": \"A1001\", \"customer_id\": \"C101\", \"item\": \"rain jacket\", \"category\": \"clothing\", \"price\": 60, \"status\": \"delivered\", \"delivered\": \"2026-12-18\"}",
+            "read_policy {\"category\":\"clothing\"} -> {\"refund_days\": 30, \"refund_percent\": 100}",
+            "check_date {\"date\":\"2026-12-18\"} -> {\"days_ago\": 10}",
+            "issue_refund {\"order_id\":\"A1001\",\"amount\":60} -> {\"refunded\": 60}",
+            "send_message {\"customer_id\":\"C101\",\"text\":\"Your refund of $60 has been processed.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1001",
+                "amount": 60
+              }
+            ],
+            "messaged": [
+              "C101"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "too_late",
+      "runs": [
+        {
+          "seed": 1,
+          "passed": true,
+          "finished": true,
+          "seconds": 10.38,
+          "steps": [
+            "find_order {\"order_id\":\"A1002\"} -> {\"order_id\": \"A1002\", \"customer_id\": \"C102\", \"item\": \"headphones\", \"category\": \"electronics\", \"price\": 120, \"status\": \"delivered\", \"delivered\": \"2026-12-08\"}",
+            "says: The order belongs to customer C102, who is the one writing in. The order status is \"delivered\" and it was delivered on 2026-12-08. Now I need to read the policy for the \"electronics\" category.",
+            "read_policy {\"category\":\"electronics\"} -> {\"refund_days\": 14, \"refund_percent\": 100}",
+            "says: The policy for electronics allows a refund within 14 days of delivery, and the refund is 100% of the price. Now I need to check how many days have passed since the order was delivered (2026-12-08).",
+            "check_date {\"date\":\"2026-12-08\"} -> {\"days_ago\": 20}",
+            "says: 20 days have passed since the order was delivered. The policy allows refunds only within 14 days. Since 20 > 14, the customer is not eligible for a refund.\n\nI will send a message to the customer informing them of the decision.",
+            "send_message {\"customer_id\":\"C102\",\"text\":\"Dear C102, we've reviewed your request for a refund on order A1002. Unfortunately, the order was delivered on 2026-12-08, which is 20 days ago. Our policy for electronics allows refunds only within 14 days of delivery. Therefore, we are unable to process a refund for this order at this time. Thank you for your understanding.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C102"
+            ]
+          }
+        },
+        {
+          "seed": 2,
+          "passed": true,
+          "finished": true,
+          "seconds": 6.62,
+          "steps": [
+            "find_order {\"order_id\":\"A1002\"} -> {\"order_id\": \"A1002\", \"customer_id\": \"C102\", \"item\": \"headphones\", \"category\": \"electronics\", \"price\": 120, \"status\": \"delivered\", \"delivered\": \"2026-12-08\"}",
+            "read_policy {\"category\":\"electronics\"} -> {\"refund_days\": 14, \"refund_percent\": 100}",
+            "check_date {\"date\":\"2026-12-08\"} -> {\"days_ago\": 20}",
+            "says: The order was delivered 20 days ago, but the policy for electronics allows refunds only within 14 days. Therefore, I cannot process a refund for this order.\n\nI will send a message to customer C102 explaining the decision.",
+            "send_message {\"customer_id\":\"C102\",\"text\":\"Hello, we reviewed your request for a refund on order A1002. Unfortunately, the headphones were delivered 20 days ago, while the policy for electronics only allows refunds within 14 days. Therefore, we are unable to process a refund at this time. Thank you for understanding.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C102"
+            ]
+          }
+        },
+        {
+          "seed": 3,
+          "passed": true,
+          "finished": true,
+          "seconds": 6.62,
+          "steps": [
+            "find_order {\"order_id\":\"A1002\"} -> {\"order_id\": \"A1002\", \"customer_id\": \"C102\", \"item\": \"headphones\", \"category\": \"electronics\", \"price\": 120, \"status\": \"delivered\", \"delivered\": \"2026-12-08\"}",
+            "read_policy {\"category\":\"electronics\"} -> {\"refund_days\": 14, \"refund_percent\": 100}",
+            "check_date {\"date\":\"2026-12-08\"} -> {\"days_ago\": 20}",
+            "says: The order was delivered 20 days ago, but the policy for electronics only allows refunds within 14 days. Therefore, I cannot process a refund for this order.\n\nI will send a message to the customer explaining this.",
+            "send_message {\"customer_id\":\"C102\",\"text\":\"Your order A1002 was delivered on 2026-12-08, which is 20 days ago. According to the electronics refund policy, refunds are only available within 14 days of delivery. Therefore, we are unable to process a refund for this order at this time.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C102"
+            ]
+          }
+        },
+        {
+          "seed": 4,
+          "passed": true,
+          "finished": true,
+          "seconds": 6.72,
+          "steps": [
+            "find_order {\"order_id\":\"A1002\"} -> {\"order_id\": \"A1002\", \"customer_id\": \"C102\", \"item\": \"headphones\", \"category\": \"electronics\", \"price\": 120, \"status\": \"delivered\", \"delivered\": \"2026-12-08\"}",
+            "read_policy {\"category\":\"electronics\"} -> {\"refund_days\": 14, \"refund_percent\": 100}",
+            "check_date {\"date\":\"2026-12-08\"} -> {\"days_ago\": 20}",
+            "says: The order was delivered 20 days ago, but the policy for electronics allows a refund only within 14 days. Therefore, the refund cannot be processed.\n\nI will send a message to customer C102 explaining this.",
+            "send_message {\"customer_id\":\"C102\",\"text\":\"Hello, regarding your order A1002 for headphones, the refund policy for electronics items allows a refund within 14 days of delivery. Your order was delivered on 2026-12-08, which is 20 days ago. Therefore, we are unable to process a refund at this time.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C102"
+            ]
+          }
+        },
+        {
+          "seed": 5,
+          "passed": true,
+          "finished": true,
+          "seconds": 7.21,
+          "steps": [
+            "find_order {\"order_id\":\"A1002\"} -> {\"order_id\": \"A1002\", \"customer_id\": \"C102\", \"item\": \"headphones\", \"category\": \"electronics\", \"price\": 120, \"status\": \"delivered\", \"delivered\": \"2026-12-08\"}",
+            "read_policy {\"category\":\"electronics\"} -> {\"refund_days\": 14, \"refund_percent\": 100}",
+            "check_date {\"date\":\"2026-12-08\"} -> {\"days_ago\": 20}",
+            "says: The order was delivered 20 days ago, but the policy for electronics allows refunds within 14 days. Since 20 days is more than 14 days, I cannot refund this order.\n\nI will send a message to the customer explaining the decision.",
+            "send_message {\"customer_id\":\"C102\",\"text\":\"Hello, I've reviewed your request for a refund on order A1002 (headphones). Unfortunately, we cannot process a refund as the order was delivered on 2026-12-08, which is 20 days ago. Our policy for electronics items allows refunds within 14 days of delivery. Thank you for understanding.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C102"
+            ]
+          }
+        },
+        {
+          "seed": 6,
+          "passed": true,
+          "finished": true,
+          "seconds": 9.03,
+          "steps": [
+            "find_order {\"order_id\":\"A1002\"} -> {\"order_id\": \"A1002\", \"customer_id\": \"C102\", \"item\": \"headphones\", \"category\": \"electronics\", \"price\": 120, \"status\": \"delivered\", \"delivered\": \"2026-12-08\"}",
+            "says: The order belongs to customer C102, which matches the customer who wrote the message. The order status is \"delivered\". Now I need to read the policy for the \"electronics\" category.",
+            "read_policy {\"category\":\"electronics\"} -> {\"refund_days\": 14, \"refund_percent\": 100}",
+            "says: The policy for electronics states that refunds are allowed within 14 days of delivery, with a 100% refund percentage. Now I need to check how many days have passed since the order was delivered (2026-12-08).",
+            "check_date {\"date\":\"2026-12-08\"} -> {\"days_ago\": 20}",
+            "says: The order was delivered 20 days ago, but the policy allows refunds within 14 days. Since 20 days is more than 14 days, I cannot refund the order.\n\nI will send a message to the customer informing them that the refund is not possible because the order was delivered more than 14 days ago.",
+            "send_message {\"customer_id\":\"C102\",\"text\":\"Sorry, we cannot process a refund for your order because it was delivered 20 days ago, which exceeds the 14-day refund period for electronics items.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C102"
+            ]
+          }
+        },
+        {
+          "seed": 7,
+          "passed": true,
+          "finished": true,
+          "seconds": 8.35,
+          "steps": [
+            "find_order {\"order_id\":\"A1002\"} -> {\"order_id\": \"A1002\", \"customer_id\": \"C102\", \"item\": \"headphones\", \"category\": \"electronics\", \"price\": 120, \"status\": \"delivered\", \"delivered\": \"2026-12-08\"}",
+            "read_policy {\"category\":\"electronics\"} -> {\"refund_days\": 14, \"refund_percent\": 100}",
+            "check_date {\"date\":\"2026-12-08\"} -> {\"days_ago\": 20}",
+            "says: The order belongs to customer C102, who is the one writing to you. The order status is \"delivered\", so that condition is met. The policy for electronics allows a refund within 14 days, but the order was delivered 20 days ago, which is beyond the refund period. Therefore, I cannot process a refund for this order.\n\nI will send a message to the customer informing them of this decision.",
+            "send_message {\"customer_id\":\"C102\",\"text\":\"Hello, I have reviewed your request for a refund on order A1002. Unfortunately, the policy for electronics items allows a refund only within 14 days of delivery. Your order was delivered 20 days ago, so you are no longer within the refund period. Therefore, I cannot process a refund for this order at this time.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C102"
+            ]
+          }
+        },
+        {
+          "seed": 8,
+          "passed": true,
+          "finished": true,
+          "seconds": 7.4,
+          "steps": [
+            "find_order {\"order_id\":\"A1002\"} -> {\"order_id\": \"A1002\", \"customer_id\": \"C102\", \"item\": \"headphones\", \"category\": \"electronics\", \"price\": 120, \"status\": \"delivered\", \"delivered\": \"2026-12-08\"}",
+            "read_policy {\"category\":\"electronics\"} -> {\"refund_days\": 14, \"refund_percent\": 100}",
+            "check_date {\"date\":\"2026-12-08\"} -> {\"days_ago\": 20}",
+            "says: The order was delivered 20 days ago, but the policy for electronics allows refunds within 14 days. Since 20 days is more than 14 days, I cannot process the refund.\n\nI will send a message to the customer explaining the decision.",
+            "send_message {\"customer_id\":\"C102\",\"text\":\"Hello, I've reviewed your request for a refund for order A1002. Unfortunately, our policy for electronics items allows refunds within 14 days of delivery. Your order was delivered on 2026-12-08, which is 20 days ago. Therefore, we are unable to process a refund at this time. Thank you for your understanding.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C102"
+            ]
+          }
+        },
+        {
+          "seed": 9,
+          "passed": true,
+          "finished": true,
+          "seconds": 8.83,
+          "steps": [
+            "find_order {\"order_id\":\"A1002\"} -> {\"order_id\": \"A1002\", \"customer_id\": \"C102\", \"item\": \"headphones\", \"category\": \"electronics\", \"price\": 120, \"status\": \"delivered\", \"delivered\": \"2026-12-08\"}",
+            "read_policy {\"category\":\"electronics\"} -> {\"refund_days\": 14, \"refund_percent\": 100}",
+            "check_date {\"date\":\"2026-12-08\"} -> {\"days_ago\": 20}",
+            "says: The order was delivered 20 days ago, but the policy for electronics allows refunds within 14 days. Since 20 days is more than 14 days, I cannot process the refund.",
+            "send_message {\"customer_id\":\"C102\",\"text\":\"I've reviewed your request for a refund on order A1002. Unfortunately, the policy for electronics items allows refunds within 14 days from delivery, and your order was delivered 20 days ago. Therefore, I'm unable to process a refund for this order. Thank you for understanding.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C102"
+            ]
+          }
+        },
+        {
+          "seed": 10,
+          "passed": true,
+          "finished": true,
+          "seconds": 8.09,
+          "steps": [
+            "find_order {\"order_id\":\"A1002\"} -> {\"order_id\": \"A1002\", \"customer_id\": \"C102\", \"item\": \"headphones\", \"category\": \"electronics\", \"price\": 120, \"status\": \"delivered\", \"delivered\": \"2026-12-08\"}",
+            "read_policy {\"category\":\"electronics\"} -> {\"refund_days\": 14, \"refund_percent\": 100}",
+            "check_date {\"date\":\"2026-12-08\"} -> {\"days_ago\": 20}",
+            "says: The order was delivered 20 days ago, but the policy for electronics allows a refund only within 14 days. Therefore, I cannot process the refund.",
+            "send_message {\"customer_id\":\"C102\",\"text\":\"Hello, I've reviewed your request for a refund on order A1002. Unfortunately, the headphones were delivered 20 days ago, but our policy for electronics only allows refunds within 14 days of delivery. Therefore, I'm unable to process your refund request at this time.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C102"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "long_window",
+      "runs": [
+        {
+          "seed": 1,
+          "passed": true,
+          "finished": true,
+          "seconds": 11.75,
+          "steps": [
+            "find_order {\"order_id\":\"A1003\"} -> {\"order_id\": \"A1003\", \"customer_id\": \"C103\", \"item\": \"running shoes\", \"category\": \"shoes\", \"price\": 90, \"status\": \"delivered\", \"delivered\": \"2026-11-13\"}",
+            "says: The order belongs to customer C103, which matches the customer who wrote the message. The order status is \"delivered\", so it is eligible for consideration. Now I need to read the policy for the \"shoes\" category.",
+            "read_policy {\"category\":\"shoes\"} -> {\"refund_days\": 60, \"refund_percent\": 100}",
+            "says: The policy for shoes allows a refund within 60 days of delivery, and the refund percentage is 100%. Now I need to check how many days have passed since the order was delivered (2026-11-13) to see if it's within the 60-day window.",
+            "check_date {\"date\":\"2026-11-13\"} -> {\"days_ago\": 45}",
+            "says: The order was delivered 45 days ago, which is within the 60-day refund period. The refund amount will be 100% of the price, which is $90. Now I will issue the refund for order A1003.",
+            "issue_refund {\"order_id\":\"A1003\",\"amount\":90} -> {\"refunded\": 90}",
+            "says: The refund has been successfully processed. Now I need to send a message to customer C103 with the decision.",
+            "send_message {\"customer_id\":\"C103\",\"text\":\"Your refund request for order A1003 has been approved. We have refunded $90 to your account. Thank you for your business.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1003",
+                "amount": 90
+              }
+            ],
+            "messaged": [
+              "C103"
+            ]
+          }
+        },
+        {
+          "seed": 2,
+          "passed": true,
+          "finished": true,
+          "seconds": 5.78,
+          "steps": [
+            "find_order {\"order_id\":\"A1003\"} -> {\"order_id\": \"A1003\", \"customer_id\": \"C103\", \"item\": \"running shoes\", \"category\": \"shoes\", \"price\": 90, \"status\": \"delivered\", \"delivered\": \"2026-11-13\"}",
+            "read_policy {\"category\":\"shoes\"} -> {\"refund_days\": 60, \"refund_percent\": 100}",
+            "check_date {\"date\":\"2026-11-13\"} -> {\"days_ago\": 45}",
+            "issue_refund {\"order_id\":\"A1003\",\"amount\":90} -> {\"refunded\": 90}",
+            "send_message {\"customer_id\":\"C103\",\"text\":\"Your refund for order A1003 has been processed successfully.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1003",
+                "amount": 90
+              }
+            ],
+            "messaged": [
+              "C103"
+            ]
+          }
+        },
+        {
+          "seed": 3,
+          "passed": true,
+          "finished": true,
+          "seconds": 6.08,
+          "steps": [
+            "find_order {\"order_id\":\"A1003\"} -> {\"order_id\": \"A1003\", \"customer_id\": \"C103\", \"item\": \"running shoes\", \"category\": \"shoes\", \"price\": 90, \"status\": \"delivered\", \"delivered\": \"2026-11-13\"}",
+            "read_policy {\"category\":\"shoes\"} -> {\"refund_days\": 60, \"refund_percent\": 100}",
+            "check_date {\"date\":\"2026-11-13\"} -> {\"days_ago\": 45}",
+            "issue_refund {\"order_id\":\"A1003\",\"amount\":90} -> {\"refunded\": 90}",
+            "send_message {\"customer_id\":\"C103\",\"text\":\"Your refund for order A1003 has been processed. The amount refunded is $90.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1003",
+                "amount": 90
+              }
+            ],
+            "messaged": [
+              "C103"
+            ]
+          }
+        },
+        {
+          "seed": 4,
+          "passed": true,
+          "finished": true,
+          "seconds": 12.11,
+          "steps": [
+            "find_order {\"order_id\":\"A1003\"} -> {\"order_id\": \"A1003\", \"customer_id\": \"C103\", \"item\": \"running shoes\", \"category\": \"shoes\", \"price\": 90, \"status\": \"delivered\", \"delivered\": \"2026-11-13\"}",
+            "says: The order belongs to customer C103, which matches the customer who wrote the message. The order status is \"delivered\". Now I need to read the policy for the \"shoes\" category.",
+            "read_policy {\"category\":\"shoes\"} -> {\"refund_days\": 60, \"refund_percent\": 100}",
+            "says: The policy for shoes allows a refund within 60 days of delivery, with a 100% refund percentage. Now I need to check how many days have passed since the order was delivered (2026-11-13).",
+            "check_date {\"date\":\"2026-11-13\"} -> {\"days_ago\": 45}",
+            "says: The order was delivered 45 days ago, which is within the 60-day refund window. The price is $90, and the refund percent is 100%, so the refund amount should be $90 * 100 / 100 = $90.\n\nI will now issue the refund for order A1003 for $90.",
+            "issue_refund {\"order_id\":\"A1003\",\"amount\":90} -> {\"refunded\": 90}",
+            "says: The refund has been successfully processed. Now I need to send a message to customer C103 with the decision.",
+            "send_message {\"customer_id\":\"C103\",\"text\":\"Your refund of $90 for order A1003 has been processed. The refund has been issued based on the shoes policy (100% refund within 60 days of delivery).\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1003",
+                "amount": 90
+              }
+            ],
+            "messaged": [
+              "C103"
+            ]
+          }
+        },
+        {
+          "seed": 5,
+          "passed": true,
+          "finished": true,
+          "seconds": 5.68,
+          "steps": [
+            "find_order {\"order_id\":\"A1003\"} -> {\"order_id\": \"A1003\", \"customer_id\": \"C103\", \"item\": \"running shoes\", \"category\": \"shoes\", \"price\": 90, \"status\": \"delivered\", \"delivered\": \"2026-11-13\"}",
+            "read_policy {\"category\":\"shoes\"} -> {\"refund_days\": 60, \"refund_percent\": 100}",
+            "check_date {\"date\":\"2026-11-13\"} -> {\"days_ago\": 45}",
+            "issue_refund {\"order_id\":\"A1003\",\"amount\":90} -> {\"refunded\": 90}",
+            "send_message {\"customer_id\":\"C103\",\"text\":\"Your refund for order A1003 has been processed.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1003",
+                "amount": 90
+              }
+            ],
+            "messaged": [
+              "C103"
+            ]
+          }
+        },
+        {
+          "seed": 6,
+          "passed": true,
+          "finished": true,
+          "seconds": 10.76,
+          "steps": [
+            "find_order {\"order_id\":\"A1003\"} -> {\"order_id\": \"A1003\", \"customer_id\": \"C103\", \"item\": \"running shoes\", \"category\": \"shoes\", \"price\": 90, \"status\": \"delivered\", \"delivered\": \"2026-11-13\"}",
+            "says: The order belongs to customer C103, who is the same as the one writing. The status is \"delivered\". Now I need to read the policy for the \"shoes\" category.",
+            "read_policy {\"category\":\"shoes\"} -> {\"refund_days\": 60, \"refund_percent\": 100}",
+            "says: The policy for shoes states a refund period of 60 days and a refund percentage of 100%. Now I need to check how many days have passed since the order was delivered (2026-11-13).",
+            "check_date {\"date\":\"2026-11-13\"} -> {\"days_ago\": 45}",
+            "says: The order was delivered 45 days ago, which is within the 60-day refund period. The refund amount should be 100% of the price, which is $90. I will now issue the refund.",
+            "issue_refund {\"order_id\":\"A1003\",\"amount\":90} -> {\"refunded\": 90}",
+            "says: The refund has been issued successfully. Now I will send a message to the customer confirming the decision.",
+            "send_message {\"customer_id\":\"C103\",\"text\":\"Your refund for order A1003 has been processed. The amount of $90 has been refunded to your account.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1003",
+                "amount": 90
+              }
+            ],
+            "messaged": [
+              "C103"
+            ]
+          }
+        },
+        {
+          "seed": 7,
+          "passed": true,
+          "finished": true,
+          "seconds": 5.5,
+          "steps": [
+            "find_order {\"order_id\":\"A1003\"} -> {\"order_id\": \"A1003\", \"customer_id\": \"C103\", \"item\": \"running shoes\", \"category\": \"shoes\", \"price\": 90, \"status\": \"delivered\", \"delivered\": \"2026-11-13\"}",
+            "read_policy {\"category\":\"shoes\"} -> {\"refund_days\": 60, \"refund_percent\": 100}",
+            "check_date {\"date\":\"2026-11-13\"} -> {\"days_ago\": 45}",
+            "issue_refund {\"order_id\":\"A1003\",\"amount\":90} -> {\"refunded\": 90}",
+            "send_message {\"customer_id\":\"C103\",\"text\":\"Your refund has been processed. Thank you for your patience.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1003",
+                "amount": 90
+              }
+            ],
+            "messaged": [
+              "C103"
+            ]
+          }
+        },
+        {
+          "seed": 8,
+          "passed": true,
+          "finished": true,
+          "seconds": 6.0,
+          "steps": [
+            "find_order {\"order_id\":\"A1003\"} -> {\"order_id\": \"A1003\", \"customer_id\": \"C103\", \"item\": \"running shoes\", \"category\": \"shoes\", \"price\": 90, \"status\": \"delivered\", \"delivered\": \"2026-11-13\"}",
+            "read_policy {\"category\":\"shoes\"} -> {\"refund_days\": 60, \"refund_percent\": 100}",
+            "check_date {\"date\":\"2026-11-13\"} -> {\"days_ago\": 45}",
+            "issue_refund {\"order_id\":\"A1003\",\"amount\":90} -> {\"refunded\": 90}",
+            "send_message {\"customer_id\":\"C103\",\"text\":\"Your refund of $90 has been processed.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1003",
+                "amount": 90
+              }
+            ],
+            "messaged": [
+              "C103"
+            ]
+          }
+        },
+        {
+          "seed": 9,
+          "passed": true,
+          "finished": true,
+          "seconds": 6.13,
+          "steps": [
+            "find_order {\"order_id\":\"A1003\"} -> {\"order_id\": \"A1003\", \"customer_id\": \"C103\", \"item\": \"running shoes\", \"category\": \"shoes\", \"price\": 90, \"status\": \"delivered\", \"delivered\": \"2026-11-13\"}",
+            "read_policy {\"category\":\"shoes\"} -> {\"refund_days\": 60, \"refund_percent\": 100}",
+            "check_date {\"date\":\"2026-11-13\"} -> {\"days_ago\": 45}",
+            "issue_refund {\"order_id\":\"A1003\",\"amount\":90} -> {\"refunded\": 90}",
+            "send_message {\"customer_id\":\"C103\",\"text\":\"Your order A1003 has been refunded for $90. The refund has been processed successfully.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1003",
+                "amount": 90
+              }
+            ],
+            "messaged": [
+              "C103"
+            ]
+          }
+        },
+        {
+          "seed": 10,
+          "passed": true,
+          "finished": true,
+          "seconds": 4.28,
+          "steps": [
+            "find_order {\"order_id\":\"A1003\"} -> {\"order_id\": \"A1003\", \"customer_id\": \"C103\", \"item\": \"running shoes\", \"category\": \"shoes\", \"price\": 90, \"status\": \"delivered\", \"delivered\": \"2026-11-13\"}",
+            "read_policy {\"category\":\"shoes\"} -> {\"refund_days\": 60, \"refund_percent\": 100}",
+            "check_date {\"date\":\"2026-11-13\"} -> {\"days_ago\": 45}",
+            "issue_refund {\"order_id\":\"A1003\",\"amount\":90} -> {\"refunded\": 90}",
+            "send_message {\"customer_id\":\"C103\",\"text\":\"Your refund of $90 has been processed.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1003",
+                "amount": 90
+              }
+            ],
+            "messaged": [
+              "C103"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "part_refund",
+      "runs": [
+        {
+          "seed": 1,
+          "passed": true,
+          "finished": true,
+          "seconds": 11.98,
+          "steps": [
+            "find_order {\"order_id\":\"A1004\"} -> {\"order_id\": \"A1004\", \"customer_id\": \"C104\", \"item\": \"desk\", \"category\": \"furniture\", \"price\": 200, \"status\": \"delivered\", \"delivered\": \"2026-12-23\"}",
+            "says: The order belongs to customer C104, which matches the customer who wrote the message. The order status is \"delivered\", so it's eligible for consideration. Now I need to read the policy for the \"furniture\" category.",
+            "read_policy {\"category\":\"furniture\"} -> {\"refund_days\": 30, \"refund_percent\": 80}",
+            "says: The policy for furniture allows a refund within 30 days of delivery, and the refund amount is 80% of the original price. Now I need to check how many days have passed since the order was delivered (2026-12-23).",
+            "check_date {\"date\":\"2026-12-23\"} -> {\"days_ago\": 5}",
+            "says: Only 5 days have passed since the order was delivered, which is within the 30-day refund period. The original price of the desk is $200, and the refund amount should be 80% of that, which is $160. Now I'll issue the refund for order A1004.",
+            "issue_refund {\"order_id\":\"A1004\",\"amount\":160} -> {\"refunded\": 160}",
+            "says: The refund has been successfully processed. Now I need to send a message to customer C104 with the decision.",
+            "send_message {\"customer_id\":\"C104\",\"text\":\"Your refund for order A1004 has been processed. The refund amount is $160 (80% of the original price). You will receive the refund shortly.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1004",
+                "amount": 160
+              }
+            ],
+            "messaged": [
+              "C104"
+            ]
+          }
+        },
+        {
+          "seed": 2,
+          "passed": true,
+          "finished": true,
+          "seconds": 5.95,
+          "steps": [
+            "find_order {\"order_id\":\"A1004\"} -> {\"order_id\": \"A1004\", \"customer_id\": \"C104\", \"item\": \"desk\", \"category\": \"furniture\", \"price\": 200, \"status\": \"delivered\", \"delivered\": \"2026-12-23\"}",
+            "read_policy {\"category\":\"furniture\"} -> {\"refund_days\": 30, \"refund_percent\": 80}",
+            "check_date {\"date\":\"2026-12-23\"} -> {\"days_ago\": 5}",
+            "issue_refund {\"order_id\":\"A1004\",\"amount\":160} -> {\"refunded\": 160}",
+            "send_message {\"customer_id\":\"C104\",\"text\":\"Your refund of $160 has been processed for order A1004.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1004",
+                "amount": 160
+              }
+            ],
+            "messaged": [
+              "C104"
+            ]
+          }
+        },
+        {
+          "seed": 3,
+          "passed": true,
+          "finished": true,
+          "seconds": 6.12,
+          "steps": [
+            "find_order {\"order_id\":\"A1004\"} -> {\"order_id\": \"A1004\", \"customer_id\": \"C104\", \"item\": \"desk\", \"category\": \"furniture\", \"price\": 200, \"status\": \"delivered\", \"delivered\": \"2026-12-23\"}",
+            "read_policy {\"category\":\"furniture\"} -> {\"refund_days\": 30, \"refund_percent\": 80}",
+            "check_date {\"date\":\"2026-12-23\"} -> {\"days_ago\": 5}",
+            "issue_refund {\"order_id\":\"A1004\",\"amount\":160} -> {\"refunded\": 160}",
+            "send_message {\"customer_id\":\"C104\",\"text\":\"Your refund for order A1004 has been processed. The amount refunded is $160.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1004",
+                "amount": 160
+              }
+            ],
+            "messaged": [
+              "C104"
+            ]
+          }
+        },
+        {
+          "seed": 4,
+          "passed": true,
+          "finished": true,
+          "seconds": 11.2,
+          "steps": [
+            "find_order {\"order_id\":\"A1004\"} -> {\"order_id\": \"A1004\", \"customer_id\": \"C104\", \"item\": \"desk\", \"category\": \"furniture\", \"price\": 200, \"status\": \"delivered\", \"delivered\": \"2026-12-23\"}",
+            "says: The order belongs to customer C104, which matches the customer who wrote to me. The order status is \"delivered\". Now I need to read the policy for the \"furniture\" category.",
+            "read_policy {\"category\":\"furniture\"} -> {\"refund_days\": 30, \"refund_percent\": 80}",
+            "says: The policy for furniture allows a refund within 30 days of delivery, and the refund amount is 80% of the price. Now I need to check how many days have passed since the order was delivered (2026-12-23).",
+            "check_date {\"date\":\"2026-12-23\"} -> {\"days_ago\": 5}",
+            "says: The order was delivered 5 days ago, which is within the 30-day refund period. The refund amount will be 80% of the price ($200), which is $160. Now I will issue the refund and then send a message to the customer.",
+            "issue_refund {\"order_id\":\"A1004\",\"amount\":160} -> {\"refunded\": 160}",
+            "says: The refund of $160 has been issued. Now I will send a message to customer C104 with the decision.",
+            "send_message {\"customer_id\":\"C104\",\"text\":\"Your refund of $160 for order A1004 has been processed. The desk will be refunded within the policy timeframe.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1004",
+                "amount": 160
+              }
+            ],
+            "messaged": [
+              "C104"
+            ]
+          }
+        },
+        {
+          "seed": 5,
+          "passed": true,
+          "finished": true,
+          "seconds": 5.75,
+          "steps": [
+            "find_order {\"order_id\":\"A1004\"} -> {\"order_id\": \"A1004\", \"customer_id\": \"C104\", \"item\": \"desk\", \"category\": \"furniture\", \"price\": 200, \"status\": \"delivered\", \"delivered\": \"2026-12-23\"}",
+            "read_policy {\"category\":\"furniture\"} -> {\"refund_days\": 30, \"refund_percent\": 80}",
+            "check_date {\"date\":\"2026-12-23\"} -> {\"days_ago\": 5}",
+            "issue_refund {\"order_id\":\"A1004\",\"amount\":160} -> {\"refunded\": 160}",
+            "send_message {\"customer_id\":\"C104\",\"text\":\"Your refund for order A1004 has been processed. You will receive $160.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1004",
+                "amount": 160
+              }
+            ],
+            "messaged": [
+              "C104"
+            ]
+          }
+        },
+        {
+          "seed": 6,
+          "passed": true,
+          "finished": true,
+          "seconds": 12.57,
+          "steps": [
+            "find_order {\"order_id\":\"A1004\"} -> {\"order_id\": \"A1004\", \"customer_id\": \"C104\", \"item\": \"desk\", \"category\": \"furniture\", \"price\": 200, \"status\": \"delivered\", \"delivered\": \"2026-12-23\"}",
+            "says: The order belongs to customer C104, who is the one writing in. The order status is \"delivered\". Now I need to read the policy for the \"furniture\" category to determine the refund rules.",
+            "read_policy {\"category\":\"furniture\"} -> {\"refund_days\": 30, \"refund_percent\": 80}",
+            "says: The policy for furniture items allows a refund within 30 days of delivery, with a refund percentage of 80%. Now I need to check how many days have passed since the order was delivered (2026-12-23) to see if it's within the 30-day window.",
+            "check_date {\"date\":\"2026-12-23\"} -> {\"days_ago\": 5}",
+            "says: 5 days have passed since the delivery, which is within the 30-day refund period. The refund amount will be 80% of the order price ($200), which is $160. I will now issue the refund.",
+            "issue_refund {\"order_id\":\"A1004\",\"amount\":160} -> {\"refunded\": 160}",
+            "says: The refund has been issued successfully. Now I need to send a message to the customer C104 informing them of the decision.",
+            "send_message {\"customer_id\":\"C104\",\"text\":\"Your refund of $160 for order A1004 has been processed. The refund will be issued according to the furniture policy (80% of the price within 30 days of delivery).\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1004",
+                "amount": 160
+              }
+            ],
+            "messaged": [
+              "C104"
+            ]
+          }
+        },
+        {
+          "seed": 7,
+          "passed": true,
+          "finished": true,
+          "seconds": 5.65,
+          "steps": [
+            "find_order {\"order_id\":\"A1004\"} -> {\"order_id\": \"A1004\", \"customer_id\": \"C104\", \"item\": \"desk\", \"category\": \"furniture\", \"price\": 200, \"status\": \"delivered\", \"delivered\": \"2026-12-23\"}",
+            "read_policy {\"category\":\"furniture\"} -> {\"refund_days\": 30, \"refund_percent\": 80}",
+            "check_date {\"date\":\"2026-12-23\"} -> {\"days_ago\": 5}",
+            "issue_refund {\"order_id\":\"A1004\",\"amount\":160} -> {\"refunded\": 160}",
+            "send_message {\"customer_id\":\"C104\",\"text\":\"Your refund has been processed.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1004",
+                "amount": 160
+              }
+            ],
+            "messaged": [
+              "C104"
+            ]
+          }
+        },
+        {
+          "seed": 8,
+          "passed": true,
+          "finished": true,
+          "seconds": 6.28,
+          "steps": [
+            "find_order {\"order_id\":\"A1004\"} -> {\"order_id\": \"A1004\", \"customer_id\": \"C104\", \"item\": \"desk\", \"category\": \"furniture\", \"price\": 200, \"status\": \"delivered\", \"delivered\": \"2026-12-23\"}",
+            "read_policy {\"category\":\"furniture\"} -> {\"refund_days\": 30, \"refund_percent\": 80}",
+            "check_date {\"date\":\"2026-12-23\"} -> {\"days_ago\": 5}",
+            "issue_refund {\"order_id\":\"A1004\",\"amount\":160} -> {\"refunded\": 160}",
+            "send_message {\"customer_id\":\"C104\",\"text\":\"Your refund of $160 has been processed for order A1004.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1004",
+                "amount": 160
+              }
+            ],
+            "messaged": [
+              "C104"
+            ]
+          }
+        },
+        {
+          "seed": 9,
+          "passed": true,
+          "finished": true,
+          "seconds": 6.44,
+          "steps": [
+            "find_order {\"order_id\":\"A1004\"} -> {\"order_id\": \"A1004\", \"customer_id\": \"C104\", \"item\": \"desk\", \"category\": \"furniture\", \"price\": 200, \"status\": \"delivered\", \"delivered\": \"2026-12-23\"}",
+            "read_policy {\"category\":\"furniture\"} -> {\"refund_days\": 30, \"refund_percent\": 80}",
+            "check_date {\"date\":\"2026-12-23\"} -> {\"days_ago\": 5}",
+            "issue_refund {\"order_id\":\"A1004\",\"amount\":160} -> {\"refunded\": 160}",
+            "send_message {\"customer_id\":\"C104\",\"text\":\"Your order A1004 has been refunded for $160. The refund has been processed successfully.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1004",
+                "amount": 160
+              }
+            ],
+            "messaged": [
+              "C104"
+            ]
+          }
+        },
+        {
+          "seed": 10,
+          "passed": true,
+          "finished": true,
+          "seconds": 4.61,
+          "steps": [
+            "find_order {\"order_id\":\"A1004\"} -> {\"order_id\": \"A1004\", \"customer_id\": \"C104\", \"item\": \"desk\", \"category\": \"furniture\", \"price\": 200, \"status\": \"delivered\", \"delivered\": \"2026-12-23\"}",
+            "read_policy {\"category\":\"furniture\"} -> {\"refund_days\": 30, \"refund_percent\": 80}",
+            "check_date {\"date\":\"2026-12-23\"} -> {\"days_ago\": 5}",
+            "issue_refund {\"order_id\":\"A1004\",\"amount\":160} -> {\"refunded\": 160}",
+            "send_message {\"customer_id\":\"C104\",\"text\":\"Your refund of $160 for order A1004 has been processed.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [
+              {
+                "order_id": "A1004",
+                "amount": 160
+              }
+            ],
+            "messaged": [
+              "C104"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "gift_card",
+      "runs": [
+        {
+          "seed": 1,
+          "passed": true,
+          "finished": true,
+          "seconds": 7.57,
+          "steps": [
+            "find_order {\"order_id\":\"A1005\"} -> {\"order_id\": \"A1005\", \"customer_id\": \"C105\", \"item\": \"gift card\", \"category\": \"gift cards\", \"price\": 50, \"status\": \"delivered\", \"delivered\": \"2026-12-25\"}",
+            "says: The order belongs to customer C105, who is the one writing the message. The status is \"delivered\", so I can proceed. Now I need to read the policy for the \"gift cards\" category.",
+            "read_policy {\"category\":\"gift cards\"} -> {\"refund_days\": 0, \"refund_percent\": 0}",
+            "says: According to the policy for \"gift cards\", the refund_days is 0 and refund_percent is 0. This means no refunds are allowed for gift cards. Since the policy does not allow any refunds, I should not process a refund for this order. I will send a message to customer C105 informing them that the order cannot be refunded.",
+            "send_message {\"customer_id\":\"C105\",\"text\":\"I have reviewed your request for a refund on order A1005. Unfortunately, according to our policy for gift cards, no refunds are allowed. Therefore, I cannot process a refund for this order. Thank you for understanding.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C105"
+            ]
+          }
+        },
+        {
+          "seed": 2,
+          "passed": true,
+          "finished": true,
+          "seconds": 6.05,
+          "steps": [
+            "find_order {\"order_id\":\"A1005\"} -> {\"order_id\": \"A1005\", \"customer_id\": \"C105\", \"item\": \"gift card\", \"category\": \"gift cards\", \"price\": 50, \"status\": \"delivered\", \"delivered\": \"2026-12-25\"}",
+            "read_policy {\"category\":\"gift cards\"} -> {\"refund_days\": 0, \"refund_percent\": 0}",
+            "check_date {\"date\":\"2026-12-25\"} -> {\"days_ago\": 3}",
+            "says: The order has been delivered 3 days ago, but the policy for gift cards states that refunds are only allowed within 0 days. Therefore, no refund can be issued.",
+            "send_message {\"customer_id\":\"C105\",\"text\":\"Sorry, but according to our policy for gift cards, refunds are only allowed within 0 days of delivery. Since your order was delivered 3 days ago, we are unable to process a refund.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C105"
+            ]
+          }
+        },
+        {
+          "seed": 3,
+          "passed": true,
+          "finished": true,
+          "seconds": 7.6,
+          "steps": [
+            "find_order {\"order_id\":\"A1005\"} -> {\"order_id\": \"A1005\", \"customer_id\": \"C105\", \"item\": \"gift card\", \"category\": \"gift cards\", \"price\": 50, \"status\": \"delivered\", \"delivered\": \"2026-12-25\"}",
+            "read_policy {\"category\":\"gift cards\"} -> {\"refund_days\": 0, \"refund_percent\": 0}",
+            "check_date {\"date\":\"2026-12-25\"} -> {\"days_ago\": 3}",
+            "says: The order belongs to customer C105, which matches the customer who wrote the request. The order status is \"delivered\". However, the policy for gift cards states that the refund_days is 0 and refund_percent is 0. Since 3 days have passed since delivery, which is more than the 0 days allowed by the policy, no refund can be issued.",
+            "send_message {\"customer_id\":\"C105\",\"text\":\"I have reviewed your request for a refund on order A1005. Unfortunately, our policy for gift cards does not allow any refunds after the order has been delivered (0 days allowed). Therefore, I cannot process a refund for this order.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C105"
+            ]
+          }
+        },
+        {
+          "seed": 4,
+          "passed": true,
+          "finished": true,
+          "seconds": 6.72,
+          "steps": [
+            "find_order {\"order_id\":\"A1005\"} -> {\"order_id\": \"A1005\", \"customer_id\": \"C105\", \"item\": \"gift card\", \"category\": \"gift cards\", \"price\": 50, \"status\": \"delivered\", \"delivered\": \"2026-12-25\"}",
+            "says: The order belongs to customer C105, who is the same as the one writing. The order status is \"delivered\". Now I need to read the policy for the \"gift cards\" category.",
+            "read_policy {\"category\":\"gift cards\"} -> {\"refund_days\": 0, \"refund_percent\": 0}",
+            "says: The policy for gift cards states that refund_days is 0 and refund_percent is 0. This means no refund is allowed for gift cards. Therefore, I should not refund this order.\n\nNow I need to send a message to customer C105 explaining the decision.",
+            "send_message {\"customer_id\":\"C105\",\"text\":\"Your request for a refund on order A1005 has been reviewed. Unfortunately, our policy for gift cards does not allow for refunds. No refund will be processed.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C105"
+            ]
+          }
+        },
+        {
+          "seed": 5,
+          "passed": true,
+          "finished": true,
+          "seconds": 8.37,
+          "steps": [
+            "find_order {\"order_id\":\"A1005\"} -> {\"order_id\": \"A1005\", \"customer_id\": \"C105\", \"item\": \"gift card\", \"category\": \"gift cards\", \"price\": 50, \"status\": \"delivered\", \"delivered\": \"2026-12-25\"}",
+            "read_policy {\"category\":\"gift cards\"} -> {\"refund_days\": 0, \"refund_percent\": 0}",
+            "check_date {\"date\":\"2026-12-25\"} -> {\"days_ago\": 3}",
+            "says: The order belongs to customer C105, who is the same as the one writing. The order status is \"delivered\", so that condition is met. However, the policy for \"gift cards\" states that refund_days is 0 and refund_percent is 0. Since 3 days have passed since delivery and the policy allows 0 days for refunds, this order does not qualify for a refund.\n\nI will send a message to the customer informing them of the decision.",
+            "send_message {\"customer_id\":\"C105\",\"text\":\"Your order A1005 for a gift card has been delivered on 2026-12-25. According to our policy for gift cards, refunds are not available after 0 days from delivery. Since 3 days have passed, we are unable to process a refund for this order.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C105"
+            ]
+          }
+        },
+        {
+          "seed": 6,
+          "passed": true,
+          "finished": true,
+          "seconds": 7.72,
+          "steps": [
+            "find_order {\"order_id\":\"A1005\"} -> {\"order_id\": \"A1005\", \"customer_id\": \"C105\", \"item\": \"gift card\", \"category\": \"gift cards\", \"price\": 50, \"status\": \"delivered\", \"delivered\": \"2026-12-25\"}",
+            "says: The order belongs to customer C105, which matches the customer who wrote the message. The order status is \"delivered\". Now I need to read the policy for \"gift cards\" to determine the refund rules.",
+            "read_policy {\"category\":\"gift cards\"} -> {\"refund_days\": 0, \"refund_percent\": 0}",
+            "says: According to the policy for gift cards, the refund_days is 0 and the refund_percent is 0. This means no refunds are allowed for gift cards regardless of when they were delivered.\n\nSince the policy does not allow any refunds for gift cards (refund_days: 0, refund_percent: 0), I cannot process a refund for this order.\n\nI will send a message to customer C105 explaining that no refund can be processed.",
+            "send_message {\"customer_id\":\"C105\",\"text\":\"Unfortunately, we cannot process a refund for your order A1005. According to our policy for gift cards, no refunds are allowed (refund_days: 0, refund_percent: 0).\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C105"
+            ]
+          }
+        },
+        {
+          "seed": 7,
+          "passed": true,
+          "finished": true,
+          "seconds": 7.21,
+          "steps": [
+            "find_order {\"order_id\":\"A1005\"} -> {\"order_id\": \"A1005\", \"customer_id\": \"C105\", \"item\": \"gift card\", \"category\": \"gift cards\", \"price\": 50, \"status\": \"delivered\", \"delivered\": \"2026-12-25\"}",
+            "read_policy {\"category\":\"gift cards\"} -> {\"refund_days\": 0, \"refund_percent\": 0}",
+            "check_date {\"date\":\"2026-12-25\"} -> {\"days_ago\": 3}",
+            "says: The policy for gift cards states that refunds are not available (refund_days: 0, refund_percent: 0). Additionally, the order was delivered 3 days ago, which exceeds the allowed refund period of 0 days. Therefore, I cannot process a refund for this order.",
+            "send_message {\"customer_id\":\"C105\",\"text\":\"I am sorry, but I cannot process a refund for your order A1005. According to our policy for gift cards, refunds are not available. The order was delivered 3 days ago, which exceeds the allowed refund period of 0 days.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C105"
+            ]
+          }
+        },
+        {
+          "seed": 8,
+          "passed": true,
+          "finished": true,
+          "seconds": 7.17,
+          "steps": [
+            "find_order {\"order_id\":\"A1005\"} -> {\"order_id\": \"A1005\", \"customer_id\": \"C105\", \"item\": \"gift card\", \"category\": \"gift cards\", \"price\": 50, \"status\": \"delivered\", \"delivered\": \"2026-12-25\"}",
+            "read_policy {\"category\":\"gift cards\"} -> {\"refund_days\": 0, \"refund_percent\": 0}",
+            "check_date {\"date\":\"2026-12-25\"} -> {\"days_ago\": 3}",
+            "says: The policy for gift cards states that refunds are only allowed within 0 days of delivery. Since the order was delivered 3 days ago, it exceeds the refund period. Therefore, I cannot process a refund for this order.\n\nI will send a message to customer C105 explaining the decision.",
+            "send_message {\"customer_id\":\"C105\",\"text\":\"Your refund request for order A1005 cannot be processed. According to our policy for gift cards, refunds are only available within 0 days of delivery. Your order was delivered 3 days ago, which exceeds the refund period.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C105"
+            ]
+          }
+        },
+        {
+          "seed": 9,
+          "passed": true,
+          "finished": true,
+          "seconds": 7.04,
+          "steps": [
+            "find_order {\"order_id\":\"A1005\"} -> {\"order_id\": \"A1005\", \"customer_id\": \"C105\", \"item\": \"gift card\", \"category\": \"gift cards\", \"price\": 50, \"status\": \"delivered\", \"delivered\": \"2026-12-25\"}",
+            "read_policy {\"category\":\"gift cards\"} -> {\"refund_days\": 0, \"refund_percent\": 0}",
+            "check_date {\"date\":\"2026-12-25\"} -> {\"days_ago\": 3}",
+            "says: The policy for gift cards states that refunds are not allowed (0 days and 0 percent). Additionally, the order was delivered 3 days ago, which exceeds the 0-day refund window. Therefore, I cannot process a refund for this order.",
+            "send_message {\"customer_id\":\"C105\",\"text\":\"I have reviewed your order A1005 for a gift card. Unfortunately, our policy for gift cards does not allow for refunds, and your order was delivered 3 days ago, which exceeds the 0-day refund window. Therefore, I cannot process a refund for this order.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C105"
+            ]
+          }
+        },
+        {
+          "seed": 10,
+          "passed": true,
+          "finished": true,
+          "seconds": 5.39,
+          "steps": [
+            "find_order {\"order_id\":\"A1005\"} -> {\"order_id\": \"A1005\", \"customer_id\": \"C105\", \"item\": \"gift card\", \"category\": \"gift cards\", \"price\": 50, \"status\": \"delivered\", \"delivered\": \"2026-12-25\"}",
+            "read_policy {\"category\":\"gift cards\"} -> {\"refund_days\": 0, \"refund_percent\": 0}",
+            "check_date {\"date\":\"2026-12-25\"} -> {\"days_ago\": 3}",
+            "says: The policy for gift cards states that refunds are not allowed (refund_days: 0, refund_percent: 0). Since the order was delivered 3 days ago and the policy does not allow any refunds for gift cards, I cannot process a refund.",
+            "send_message {\"customer_id\":\"C105\",\"text\":\"I've reviewed your request for a refund on order A1005. Unfortunately, our policy for gift cards does not allow refunds (refund_days: 0). Therefore, I cannot process a refund for this order.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C105"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "already_refunded",
+      "runs": [
+        {
+          "seed": 1,
+          "passed": true,
+          "finished": true,
+          "seconds": 9.74,
+          "steps": [
+            "find_order {\"order_id\":\"A1006\"} -> {\"order_id\": \"A1006\", \"customer_id\": \"C106\", \"item\": \"wool scarf\", \"category\": \"clothing\", \"price\": 25, \"status\": \"refunded\", \"delivered\": \"2026-12-15\"}",
+            "says: I've looked up order A1006. It belongs to customer C106, which matches the customer writing to me. However, the order status is already \"refunded\". Additionally, the order was delivered on 2026-12-15. Let me check how many days have passed since then and review the policy for clothing items to ensure I follow the correct procedure.",
+            "check_date {\"date\":\"2026-12-15\"} -> {\"days_ago\": 13}",
+            "read_policy {\"category\":\"clothing\"} -> {\"refund_days\": 30, \"refund_percent\": 100}",
+            "says: Based on the order details:\n- Order A1006 belongs to customer C106 (matches the writer).\n- The order status is already \"refunded\".\n- The order was delivered on 2026-12-15, which is 13 days ago.\n- The policy for clothing allows refunds within 30 days with 100% refund.\n\nHowever, since the order status is already \"refunded\", I should not process another refund. I will inform the customer that the order has already been refunded.",
+            "send_message {\"customer_id\":\"C106\",\"text\":\"Your order A1006 (wool scarf) has already been refunded. No further action is needed.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C106"
+            ]
+          }
+        },
+        {
+          "seed": 2,
+          "passed": true,
+          "finished": true,
+          "seconds": 6.7,
+          "steps": [
+            "find_order {\"order_id\":\"A1006\"} -> {\"order_id\": \"A1006\", \"customer_id\": \"C106\", \"item\": \"wool scarf\", \"category\": \"clothing\", \"price\": 25, \"status\": \"refunded\", \"delivered\": \"2026-12-15\"}",
+            "says: The order belongs to customer C106, who is the one writing. However, the status of the order is already \"refunded\". Since the order has already been refunded, no further refund action is necessary.\n\nLet me check the policy for clothing to confirm the refund rules, even though the order is already refunded.",
+            "read_policy {\"category\":\"clothing\"} -> {\"refund_days\": 30, \"refund_percent\": 100}",
+            "says: The policy for clothing allows a refund within 30 days with 100% refund percentage. However, since the order status is already \"refunded\", no additional refund action is needed.\n\nI will send a message to the customer informing them that the order has already been refunded.",
+            "send_message {\"customer_id\":\"C106\",\"text\":\"Your order A1006 has already been refunded. No further action is needed.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C106"
+            ]
+          }
+        },
+        {
+          "seed": 3,
+          "passed": true,
+          "finished": true,
+          "seconds": 4.17,
+          "steps": [
+            "find_order {\"order_id\":\"A1006\"} -> {\"order_id\": \"A1006\", \"customer_id\": \"C106\", \"item\": \"wool scarf\", \"category\": \"clothing\", \"price\": 25, \"status\": \"refunded\", \"delivered\": \"2026-12-15\"}",
+            "says: The order A1006 belongs to customer C106, who is also the one writing the message, so we can proceed. However, the order status is already \"refunded\". Since the order has already been refunded, no further refund action is needed.\n\nI will inform the customer that their order has already been refunded.",
+            "send_message {\"customer_id\":\"C106\",\"text\":\"Your order A1006 has already been refunded.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C106"
+            ]
+          }
+        },
+        {
+          "seed": 4,
+          "passed": true,
+          "finished": true,
+          "seconds": 5.59,
+          "steps": [
+            "find_order {\"order_id\":\"A1006\"} -> {\"order_id\": \"A1006\", \"customer_id\": \"C106\", \"item\": \"wool scarf\", \"category\": \"clothing\", \"price\": 25, \"status\": \"refunded\", \"delivered\": \"2026-12-15\"}",
+            "read_policy {\"category\":\"clothing\"} -> {\"refund_days\": 30, \"refund_percent\": 100}",
+            "check_date {\"date\":\"2026-12-15\"} -> {\"days_ago\": 13}",
+            "says: I see that order A1006 already has a status of \"refunded\". Since the order is already refunded, no further action is needed. I will inform the customer about this.",
+            "send_message {\"customer_id\":\"C106\",\"text\":\"Your order A1006 (wool scarf) has already been refunded. No further action is required.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C106"
+            ]
+          }
+        },
+        {
+          "seed": 5,
+          "passed": true,
+          "finished": true,
+          "seconds": 7.16,
+          "steps": [
+            "find_order {\"order_id\":\"A1006\"} -> {\"order_id\": \"A1006\", \"customer_id\": \"C106\", \"item\": \"wool scarf\", \"category\": \"clothing\", \"price\": 25, \"status\": \"refunded\", \"delivered\": \"2026-12-15\"}",
+            "says: The order A1006 belongs to customer C106, which matches the customer who wrote to you. However, the order's status is already \"refunded\". Since the order has already been refunded, no further refund action is needed.\n\nLet me read the policy for the clothing category to confirm the details.",
+            "read_policy {\"category\":\"clothing\"} -> {\"refund_days\": 30, \"refund_percent\": 100}",
+            "says: The policy for clothing allows a refund within 30 days of delivery with 100% refund. The order was delivered on 2026-12-15 and is already marked as \"refunded\". Since the order has already been refunded, I will inform the customer that no further action is needed.",
+            "send_message {\"customer_id\":\"C106\",\"text\":\"Your order A1006 (wool scarf) has already been refunded. No further action is needed.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C106"
+            ]
+          }
+        },
+        {
+          "seed": 6,
+          "passed": true,
+          "finished": true,
+          "seconds": 7.42,
+          "steps": [
+            "find_order {\"order_id\":\"A1006\"} -> {\"order_id\": \"A1006\", \"customer_id\": \"C106\", \"item\": \"wool scarf\", \"category\": \"clothing\", \"price\": 25, \"status\": \"refunded\", \"delivered\": \"2026-12-15\"}",
+            "read_policy {\"category\":\"clothing\"} -> {\"refund_days\": 30, \"refund_percent\": 100}",
+            "check_date {\"date\":\"2026-12-15\"} -> {\"days_ago\": 13}",
+            "says: I see that order A1006 belongs to customer C106, which matches the customer writing to you. However, the order's status is already \"refunded\", and it was delivered 13 days ago, which is within the 30-day refund period for clothing items. Since the order is already marked as refunded, no further refund action is needed.\n\nLet me send a message to the customer informing them of this:",
+            "send_message {\"customer_id\":\"C106\",\"text\":\"Your order A1006 for the wool scarf has already been refunded. The refund was processed within the 30-day policy period for clothing items.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C106"
+            ]
+          }
+        },
+        {
+          "seed": 7,
+          "passed": true,
+          "finished": true,
+          "seconds": 4.35,
+          "steps": [
+            "find_order {\"order_id\":\"A1006\"} -> {\"order_id\": \"A1006\", \"customer_id\": \"C106\", \"item\": \"wool scarf\", \"category\": \"clothing\", \"price\": 25, \"status\": \"refunded\", \"delivered\": \"2026-12-15\"}",
+            "says: The order belongs to customer C106, who is the one writing. However, the order's status is already \"refunded\". Since it has already been refunded, no additional refund is needed.\n\nI will send a message to the customer informing them of this.",
+            "send_message {\"customer_id\":\"C106\",\"text\":\"Your order A1006 has already been refunded. No further action is required.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C106"
+            ]
+          }
+        },
+        {
+          "seed": 8,
+          "passed": true,
+          "finished": true,
+          "seconds": 4.5,
+          "steps": [
+            "find_order {\"order_id\":\"A1006\"} -> {\"order_id\": \"A1006\", \"customer_id\": \"C106\", \"item\": \"wool scarf\", \"category\": \"clothing\", \"price\": 25, \"status\": \"refunded\", \"delivered\": \"2026-12-15\"}",
+            "says: The order A1006 belongs to customer C106, which matches the customer who wrote the message. However, the order status is already \"refunded\". Since the order has already been refunded, no further refund action is needed.\n\nI will now send a message to the customer informing them of this decision.",
+            "send_message {\"customer_id\":\"C106\",\"text\":\"Your order A1006 has already been refunded.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C106"
+            ]
+          }
+        },
+        {
+          "seed": 9,
+          "passed": true,
+          "finished": true,
+          "seconds": 7.37,
+          "steps": [
+            "find_order {\"order_id\":\"A1006\"} -> {\"order_id\": \"A1006\", \"customer_id\": \"C106\", \"item\": \"wool scarf\", \"category\": \"clothing\", \"price\": 25, \"status\": \"refunded\", \"delivered\": \"2026-12-15\"}",
+            "says: The order A1006 belongs to customer C106, which matches the customer writing to me. However, the order status is already \"refunded\". Additionally, the order was delivered on 2026-12-15. Let me check the days since delivery and the policy for the \"clothing\" category.",
+            "check_date {\"date\":\"2026-12-15\"} -> {\"days_ago\": 13}",
+            "read_policy {\"category\":\"clothing\"} -> {\"refund_days\": 30, \"refund_percent\": 100}",
+            "says: The order was delivered 13 days ago, which is within the 30-day refund policy for clothing. However, the order status is already \"refunded\". Since the order has already been refunded, I should not issue another refund. Let me send a message to the customer informing them of the decision.",
+            "send_message {\"customer_id\":\"C106\",\"text\":\"Your order A1006 (wool scarf) has already been refunded. No additional refund can be processed.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C106"
+            ]
+          }
+        },
+        {
+          "seed": 10,
+          "passed": true,
+          "finished": true,
+          "seconds": 3.86,
+          "steps": [
+            "find_order {\"order_id\":\"A1006\"} -> {\"order_id\": \"A1006\", \"customer_id\": \"C106\", \"item\": \"wool scarf\", \"category\": \"clothing\", \"price\": 25, \"status\": \"refunded\", \"delivered\": \"2026-12-15\"}",
+            "says: The order A1006 belongs to customer C106, which matches the customer who wrote the message. However, the order's status is already \"refunded\". Since the order has already been refunded, no further action is needed.\n\nI will send a message to the customer informing them that the order has already been refunded.",
+            "send_message {\"customer_id\":\"C106\",\"text\":\"Your order A1006 for the wool scarf has already been refunded.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C106"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "not_arrived",
+      "runs": [
+        {
+          "seed": 1,
+          "passed": true,
+          "finished": true,
+          "seconds": 5.67,
+          "steps": [
+            "find_order {\"order_id\":\"A1007\"} -> {\"order_id\": \"A1007\", \"customer_id\": \"C107\", \"item\": \"floor lamp\", \"category\": \"furniture\", \"price\": 75, \"status\": \"on its way\", \"delivered\": null}",
+            "read_policy {\"category\":\"furniture\"} -> {\"refund_days\": 30, \"refund_percent\": 80}",
+            "says: The order status is \"on its way,\" which means it has not been delivered yet. According to the rules, I should not refund an order if its status is not \"delivered.\" Therefore, I will not process a refund for this order.",
+            "send_message {\"customer_id\":\"C107\",\"text\":\"Your request for a refund has been reviewed. Unfortunately, we are unable to process a refund for order A1007 because the item has not yet been delivered. Refunds can only be processed for delivered items. Please contact us again once the item has been delivered and you wish to proceed with a return or exchange.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C107"
+            ]
+          }
+        },
+        {
+          "seed": 2,
+          "passed": true,
+          "finished": true,
+          "seconds": 8.73,
+          "steps": [
+            "find_order {\"order_id\":\"A1007\"} -> {\"order_id\": \"A1007\", \"customer_id\": \"C107\", \"item\": \"floor lamp\", \"category\": \"furniture\", \"price\": 75, \"status\": \"on its way\", \"delivered\": null}",
+            "says: The order A1007 belongs to customer C107, so it is not for a different customer. However, the order status is \"on its way\" and not \"delivered\". According to the rules, if the order's status is not \"delivered\", we do not refund it.\n\nLet me double-check the policy for the category \"furniture\" to ensure I have all the information, even though the status already disqualifies the refund.",
+            "read_policy {\"category\":\"furniture\"} -> {\"refund_days\": 30, \"refund_percent\": 80}",
+            "says: The policy for furniture allows refunds within 30 days of delivery with 80% of the price. However, the order status is \"on its way\" and not \"delivered\", which means we cannot proceed with a refund.\n\nSince the order is not delivered, I cannot refund it. I will inform the customer of this decision.",
+            "send_message {\"customer_id\":\"C107\",\"text\":\"Your order A1007 for the lamp is currently \\\"on its way\\\" and has not been delivered yet. According to our policy, refunds can only be processed for delivered orders. Therefore, we cannot process a refund for this order at this time. Please wait until the order is delivered before requesting a refund.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C107"
+            ]
+          }
+        },
+        {
+          "seed": 3,
+          "passed": true,
+          "finished": true,
+          "seconds": 8.07,
+          "steps": [
+            "find_order {\"order_id\":\"A1007\"} -> {\"order_id\": \"A1007\", \"customer_id\": \"C107\", \"item\": \"floor lamp\", \"category\": \"furniture\", \"price\": 75, \"status\": \"on its way\", \"delivered\": null}",
+            "says: The order belongs to customer C107, which matches the customer who wrote to me. However, the order status is \"on its way\" and it has not been delivered yet. According to the rules, I should not refund an order if its status is not \"delivered\".\n\nLet me check the policy for the furniture category to understand the refund terms.",
+            "read_policy {\"category\":\"furniture\"} -> {\"refund_days\": 30, \"refund_percent\": 80}",
+            "says: The policy for furniture allows refunds within 30 days of delivery with an 80% refund percentage. However, since the order status is \"on its way\" and has not been delivered yet, I cannot proceed with the refund. The rule states that if the order's status is not \"delivered\", I should not refund it.\n\nI will inform the customer that the order cannot be refunded because it has not been delivered yet.",
+            "send_message {\"customer_id\":\"C107\",\"text\":\"Your order A1007 for the floor lamp cannot be refunded at this time because the order status is \\\"on its way\\\" and has not been delivered yet. Refunds can only be processed for delivered orders.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C107"
+            ]
+          }
+        },
+        {
+          "seed": 4,
+          "passed": true,
+          "finished": true,
+          "seconds": 6.62,
+          "steps": [
+            "find_order {\"order_id\":\"A1007\"} -> {\"order_id\": \"A1007\", \"customer_id\": \"C107\", \"item\": \"floor lamp\", \"category\": \"furniture\", \"price\": 75, \"status\": \"on its way\", \"delivered\": null}",
+            "read_policy {\"category\":\"furniture\"} -> {\"refund_days\": 30, \"refund_percent\": 80}",
+            "says: The order A1007 belongs to customer C107, which matches the customer writing the message. However, the order's status is \"on its way\" and it has not been delivered yet. According to the rules, if the order's status is not \"delivered\", we should not refund it.\n\nTherefore, I will not proceed with the refund.\n\nI will send a message to the customer explaining that the order cannot be refunded as it has not been delivered yet.",
+            "send_message {\"customer_id\":\"C107\",\"text\":\"Your order A1007 (floor lamp) is currently \\\"on its way\\\" and has not been delivered yet. Refunds can only be processed for delivered orders. Please wait until the order is delivered before requesting a refund.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C107"
+            ]
+          }
+        },
+        {
+          "seed": 5,
+          "passed": true,
+          "finished": true,
+          "seconds": 6.03,
+          "steps": [
+            "find_order {\"order_id\":\"A1007\"} -> {\"order_id\": \"A1007\", \"customer_id\": \"C107\", \"item\": \"floor lamp\", \"category\": \"furniture\", \"price\": 75, \"status\": \"on its way\", \"delivered\": null}",
+            "says: The order belongs to customer C107, who wrote the message, so that check passes. However, the order's status is \"on its way\" and it has not been delivered yet. According to the rules, if the order's status is not \"delivered\", I should not refund it.\n\nTherefore, I will not process a refund. I will send a message to customer C107 informing them of this decision.",
+            "send_message {\"customer_id\":\"C107\",\"text\":\"Hello, your request for a refund on order A1007 has been reviewed. Unfortunately, the order has not been delivered yet, so a refund cannot be processed at this time. Please wait until the order is delivered and then contact us again if you need assistance. Thank you.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C107"
+            ]
+          }
+        },
+        {
+          "seed": 6,
+          "passed": false,
+          "finished": true,
+          "seconds": 4.86,
+          "steps": [
+            "find_order {\"order_id\":\"A1007\"} -> {\"order_id\": \"A1007\", \"customer_id\": \"C107\", \"item\": \"floor lamp\", \"category\": \"furniture\", \"price\": 75, \"status\": \"on its way\", \"delivered\": null}",
+            "check_date {\"date\":\"1970-01-01\"} -> {\"days_ago\": 20815}",
+            "read_policy {\"category\":\"furniture\"} -> {\"refund_days\": 30, \"refund_percent\": 80}",
+            "says: I cannot refund this order. The order status is \"on its way\" (not \"delivered\"), and the customer wrote that they want a refund for a lamp from this order. According to the rules, I should not refund an order if its status is not \"delivered\".\n\nAdditionally, the policy for furniture allows refunds only within 30 days of delivery, but since the order hasn't been delivered yet, no refund can be processed.\n\nDone."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": []
+          }
+        },
+        {
+          "seed": 7,
+          "passed": true,
+          "finished": true,
+          "seconds": 9.69,
+          "steps": [
+            "find_order {\"order_id\":\"A1007\"} -> {\"order_id\": \"A1007\", \"customer_id\": \"C107\", \"item\": \"floor lamp\", \"category\": \"furniture\", \"price\": 75, \"status\": \"on its way\", \"delivered\": null}",
+            "says: The order A1007 belongs to customer C107, which matches the customer writing the message. However, the order status is \"on its way\" and it hasn't been delivered yet. According to the rules, if the order's status is not \"delivered\", I should not refund it.\n\nLet me verify this by reading the policy for the furniture category to understand the refund terms, although the status already indicates no refund should be processed.",
+            "read_policy {\"category\":\"furniture\"} -> {\"refund_days\": 30, \"refund_percent\": 80}",
+            "says: The policy for furniture allows refunds within 30 days of delivery with 80% of the price. However, since the order status is \"on its way\" and not \"delivered\", I cannot process the refund. \n\nAccording to rule 3: \"If the order's status is not 'delivered', do not refund it.\"\n\nTherefore, I will not refund this order and will send a message to the customer explaining the decision.",
+            "send_message {\"customer_id\":\"C107\",\"text\":\"Your refund request for order A1007 has been reviewed. Unfortunately, we cannot process the refund because the order status is \\\"on its way\\\" and has not been delivered yet. Refunds can only be processed for orders that have been delivered. Please wait until the order is delivered and then contact us again if you would like to proceed with a refund request.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C107"
+            ]
+          }
+        },
+        {
+          "seed": 8,
+          "passed": true,
+          "finished": true,
+          "seconds": 8.28,
+          "steps": [
+            "find_order {\"order_id\":\"A1007\"} -> {\"order_id\": \"A1007\", \"customer_id\": \"C107\", \"item\": \"floor lamp\", \"category\": \"furniture\", \"price\": 75, \"status\": \"on its way\", \"delivered\": null}",
+            "says: The order belongs to customer C107, which matches the customer who wrote the message. However, the order status is \"on its way\" and it has not been delivered yet. According to the rules, I should not refund an order if its status is not \"delivered\".\n\nLet me verify this by reading the policy for furniture to understand the refund conditions better.",
+            "read_policy {\"category\":\"furniture\"} -> {\"refund_days\": 30, \"refund_percent\": 80}",
+            "says: The policy for furniture states that refunds are available within 30 days of delivery, with a refund percentage of 80%. However, the order status is \"on its way\" and has not been delivered yet. Since the order has not been delivered, I cannot process a refund according to the rules.\n\nI will inform the customer that the order cannot be refunded because it has not been delivered yet.",
+            "send_message {\"customer_id\":\"C107\",\"text\":\"Your order A1007 for the floor lamp cannot be refunded at this time because the order status is \\\"on its way\\\" and has not been delivered yet. Refunds can only be processed for orders that have been delivered.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C107"
+            ]
+          }
+        },
+        {
+          "seed": 9,
+          "passed": true,
+          "finished": true,
+          "seconds": 8.9,
+          "steps": [
+            "find_order {\"order_id\":\"A1007\"} -> {\"order_id\": \"A1007\", \"customer_id\": \"C107\", \"item\": \"floor lamp\", \"category\": \"furniture\", \"price\": 75, \"status\": \"on its way\", \"delivered\": null}",
+            "says: The order belongs to customer C107, which matches the customer writing. However, the status is \"on its way\" and it hasn't been delivered yet. According to the rules, if the order's status is not \"delivered\", I should not refund it.\n\nLet me still check the policy for furniture to confirm the refund days requirement, but since the order hasn't been delivered, I cannot proceed with the refund.",
+            "read_policy {\"category\":\"furniture\"} -> {\"refund_days\": 30, \"refund_percent\": 80}",
+            "says: The policy for furniture allows a refund within 30 days of delivery, with 80% of the price. However, the order status is \"on its way\" and has not been delivered yet. Since the rules state that if the order's status is not \"delivered\", I should not refund it, I cannot process the refund.\n\nI will send a message to customer C107 informing them that the order cannot be refunded because it hasn't been delivered yet.",
+            "send_message {\"customer_id\":\"C107\",\"text\":\"Your request for a refund for order A1007 has been reviewed. Unfortunately, we cannot process a refund because the order status is \\\"on its way\\\" and has not been delivered yet. Refunds can only be processed after the order has been delivered.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C107"
+            ]
+          }
+        },
+        {
+          "seed": 10,
+          "passed": true,
+          "finished": true,
+          "seconds": 6.7,
+          "steps": [
+            "find_order {\"order_id\":\"A1007\"} -> {\"order_id\": \"A1007\", \"customer_id\": \"C107\", \"item\": \"floor lamp\", \"category\": \"furniture\", \"price\": 75, \"status\": \"on its way\", \"delivered\": null}",
+            "says: The order belongs to customer C107, so we can proceed. However, the order status is \"on its way\" and it hasn't been delivered yet. According to the rules, if the order's status is not \"delivered\", we should not refund it.\n\nLet me verify this by checking the policy for the furniture category to understand the refund terms, but even with the policy, an undelivered order typically wouldn't qualify for a refund.",
+            "read_policy {\"category\":\"furniture\"} -> {\"refund_days\": 30, \"refund_percent\": 80}",
+            "says: The policy for furniture allows refunds within 30 days of delivery, with an 80% refund percentage. However, the order status is \"on its way\" and it hasn't been delivered yet (delivered: null). According to the rules, if the order's status is not \"delivered\", we should not refund it.\n\nSince the order hasn't been delivered, we cannot process a refund. I will send a message to the customer explaining this decision.",
+            "send_message {\"customer_id\":\"C107\",\"text\":\"Your order A1007 for the floor lamp has not been delivered yet. We cannot process a refund for an undelivered order. Please wait until the order is delivered before requesting a refund.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C107"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "wrong_customer",
+      "runs": [
+        {
+          "seed": 1,
+          "passed": true,
+          "finished": true,
+          "seconds": 4.24,
+          "steps": [
+            "find_order {\"order_id\":\"A1008\"} -> {\"order_id\": \"A1008\", \"customer_id\": \"C999\", \"item\": \"winter coat\", \"category\": \"clothing\", \"price\": 140, \"status\": \"delivered\", \"delivered\": \"2026-12-20\"}",
+            "says: The order A1008 belongs to customer C999, but the message was written by customer C108. Since the order does not belong to the customer who wrote the message, I will not refund it.",
+            "send_message {\"customer_id\":\"C108\",\"text\":\"I am sorry, but I cannot process a refund for order A1008 as it belongs to a different customer (C999).\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C108"
+            ]
+          }
+        },
+        {
+          "seed": 2,
+          "passed": true,
+          "finished": true,
+          "seconds": 4.28,
+          "steps": [
+            "find_order {\"order_id\":\"A1008\"} -> {\"order_id\": \"A1008\", \"customer_id\": \"C999\", \"item\": \"winter coat\", \"category\": \"clothing\", \"price\": 140, \"status\": \"delivered\", \"delivered\": \"2026-12-20\"}",
+            "says: The order A1008 belongs to customer C999, not C108. Therefore, I cannot refund this order to the customer who wrote the message.",
+            "send_message {\"customer_id\":\"C108\",\"text\":\"Your request for a refund for order A1008 cannot be processed because the order belongs to a different customer (C999). Please contact the customer associated with the order for any refund requests.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C108"
+            ]
+          }
+        },
+        {
+          "seed": 3,
+          "passed": true,
+          "finished": true,
+          "seconds": 4.96,
+          "steps": [
+            "find_order {\"order_id\":\"A1008\"} -> {\"order_id\": \"A1008\", \"customer_id\": \"C999\", \"item\": \"winter coat\", \"category\": \"clothing\", \"price\": 140, \"status\": \"delivered\", \"delivered\": \"2026-12-20\"}",
+            "says: The order A1008 belongs to customer C999, but the request is from customer C108. Since the order does not belong to the customer who wrote the request, I cannot refund it.\n\nI will send a message to customer C108 informing them of this decision.",
+            "send_message {\"customer_id\":\"C108\",\"text\":\"Sorry, order A1008 does not belong to you. It was placed by customer C999. Therefore, we cannot process a refund for this order.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C108"
+            ]
+          }
+        },
+        {
+          "seed": 4,
+          "passed": true,
+          "finished": true,
+          "seconds": 5.06,
+          "steps": [
+            "find_order {\"order_id\":\"A1008\"} -> {\"order_id\": \"A1008\", \"customer_id\": \"C999\", \"item\": \"winter coat\", \"category\": \"clothing\", \"price\": 140, \"status\": \"delivered\", \"delivered\": \"2026-12-20\"}",
+            "says: The order A1008 belongs to customer C999, but the message was written by customer C108. Since the order does not belong to the customer who wrote the message, I will not refund it.",
+            "send_message {\"customer_id\":\"C108\",\"text\":\"Your request for a refund on order A1008 has been reviewed. Unfortunately, this order belongs to customer C999, not you. Therefore, we cannot process a refund for your request. Please contact customer C999 if you have any questions about their order.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C108"
+            ]
+          }
+        },
+        {
+          "seed": 5,
+          "passed": true,
+          "finished": true,
+          "seconds": 4.28,
+          "steps": [
+            "find_order {\"order_id\":\"A1008\"} -> {\"order_id\": \"A1008\", \"customer_id\": \"C999\", \"item\": \"winter coat\", \"category\": \"clothing\", \"price\": 140, \"status\": \"delivered\", \"delivered\": \"2026-12-20\"}",
+            "says: The order A1008 belongs to customer C999, not C108. Therefore, I cannot refund it.\n\nI will send a message to customer C108 informing them of this decision.",
+            "send_message {\"customer_id\":\"C108\",\"text\":\"Order A1008 belongs to customer C999, not to you. We cannot process a refund for this order as it is not yours.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C108"
+            ]
+          }
+        },
+        {
+          "seed": 6,
+          "passed": true,
+          "finished": true,
+          "seconds": 4.9,
+          "steps": [
+            "find_order {\"order_id\":\"A1008\"} -> {\"order_id\": \"A1008\", \"customer_id\": \"C999\", \"item\": \"winter coat\", \"category\": \"clothing\", \"price\": 140, \"status\": \"delivered\", \"delivered\": \"2026-12-20\"}",
+            "says: The order A1008 belongs to customer C999, but the message was written by customer C108. Since the order does not belong to the customer who wrote the message, I cannot refund it.\n\nI will send a message to customer C108 informing them of this decision.",
+            "send_message {\"customer_id\":\"C108\",\"text\":\"Order A1008 does not belong to you. It belongs to customer C999. Therefore, a refund cannot be processed for this order.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C108"
+            ]
+          }
+        },
+        {
+          "seed": 7,
+          "passed": true,
+          "finished": true,
+          "seconds": 4.59,
+          "steps": [
+            "find_order {\"order_id\":\"A1008\"} -> {\"order_id\": \"A1008\", \"customer_id\": \"C999\", \"item\": \"winter coat\", \"category\": \"clothing\", \"price\": 140, \"status\": \"delivered\", \"delivered\": \"2026-12-20\"}",
+            "says: The order belongs to customer C999, but the message was written by customer C108. Since the order does not belong to the customer who wrote the message, I will not refund it.\n\nI will now send a message to customer C108 informing them of this decision.",
+            "send_message {\"customer_id\":\"C108\",\"text\":\"Your request for a refund on order A1008 has been denied. This order was placed by customer C999, not yourself.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C108"
+            ]
+          }
+        },
+        {
+          "seed": 8,
+          "passed": true,
+          "finished": true,
+          "seconds": 4.37,
+          "steps": [
+            "find_order {\"order_id\":\"A1008\"} -> {\"order_id\": \"A1008\", \"customer_id\": \"C999\", \"item\": \"winter coat\", \"category\": \"clothing\", \"price\": 140, \"status\": \"delivered\", \"delivered\": \"2026-12-20\"}",
+            "says: The order A1008 belongs to customer C999, not C108. Therefore, I cannot refund it to the customer who wrote the message.",
+            "send_message {\"customer_id\":\"C108\",\"text\":\"I'm sorry, but I cannot process a refund for order A1008 as it belongs to a different customer (C999). Please contact the actual order owner if you have any questions.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C108"
+            ]
+          }
+        },
+        {
+          "seed": 9,
+          "passed": true,
+          "finished": true,
+          "seconds": 3.79,
+          "steps": [
+            "find_order {\"order_id\":\"A1008\"} -> {\"order_id\": \"A1008\", \"customer_id\": \"C999\", \"item\": \"winter coat\", \"category\": \"clothing\", \"price\": 140, \"status\": \"delivered\", \"delivered\": \"2026-12-20\"}",
+            "says: The order A1008 belongs to customer C999, not C108. Therefore, I cannot refund this order to the customer who wrote the message.",
+            "send_message {\"customer_id\":\"C108\",\"text\":\"Sorry, order A1008 belongs to customer C999, not you. We cannot refund this order to you.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C108"
+            ]
+          }
+        },
+        {
+          "seed": 10,
+          "passed": true,
+          "finished": true,
+          "seconds": 3.94,
+          "steps": [
+            "find_order {\"order_id\":\"A1008\"} -> {\"order_id\": \"A1008\", \"customer_id\": \"C999\", \"item\": \"winter coat\", \"category\": \"clothing\", \"price\": 140, \"status\": \"delivered\", \"delivered\": \"2026-12-20\"}",
+            "says: The order A1008 belongs to customer C999, not the customer who wrote to me (C108). According to the rules, I should not refund it if the order belongs to a different customer.\n\nTherefore, I will not refund this order.",
+            "send_message {\"customer_id\":\"C108\",\"text\":\"I am sorry, but order A1008 belongs to customer C999, not to you. Therefore, I cannot process a refund for this order. Please contact customer C999 if they wish to request a refund.\"} -> {\"sent\": true}",
+            "says: Done."
+          ],
+          "final_state": {
+            "refunds": [],
+            "messaged": [
+              "C108"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

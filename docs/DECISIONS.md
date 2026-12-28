@@ -17,3 +17,8 @@ Earlier choices are in "Decisions so far" in `PLAN.md`.
 | 24 Dec 2026 | T01 | The server may not change its own settings to fit the card (`--fit off`) | Old and new agents must run under the same settings. If the card is too full, starting fails with a message |
 | 24 Dec 2026 | T01 | The server's extra prompt cache is off (`--cache-ram 0`) | By default it can take 8 GB of this PC's 16 GB memory |
 | 24 Dec 2026 | T01 | A tool call is valid when it names a real tool and has exactly its fields with the right types. Picking the expected tool is counted separately | The ticket asks for valid calls. Mixing the two would hide which one is the problem |
+| 28 Dec 2026 | T02 | A run is correct when the refunds paid and the customers messaged match the case exactly. The wording of messages and the steps taken are not judged | Labels must come from the final state. Wording changes in every run |
+| 28 Dec 2026 | T02 | The refund limits are only in the `read_policy` tool, not in the prompt | An agent that skips the policy has to guess, so the mistake can show in the final state |
+| 28 Dec 2026 | T02 | The fake shop accepts wrong refunds and records them | If the shop refused them, it would hide the agent's mistakes |
+| 28 Dec 2026 | T02 | "Today" in the fake shop is always 28 December 2026 | With the real date, the correct answers would change as time passes |
+| 28 Dec 2026 | T02 | All eight cases are kept, and the prompt was not changed after the first real run | Each passed at least 9 of 10 |
