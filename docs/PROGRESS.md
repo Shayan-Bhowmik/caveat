@@ -1,13 +1,13 @@
 # Progress
 
-**Now:** T02 is done. The refund agent passes all eight cases. Next is T03, breaking it by hand (a checkpoint).
+**Now:** T03 is done. One realistic prompt edit clearly breaks the refund agent, and a harmless one doesn't. This is a checkpoint: Shayan decides whether to carry on. Next would be T04, recording.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
 | T00 | Project setup | 24 Dec | Done |
 | T01 | Local model | 25 Dec | Done |
 | T02 | Refund agent | 25 to 26 Dec | Done |
-| T03 | Break it by hand | 26 Dec | Not started |
+| T03 | Break it by hand | 26 Dec | Done |
 | T04 | Recording | 27 Dec | Not started |
 | T05 | Replay | 28 to 29 Dec | Not started |
 | T06 | Checks | 30 Dec | Not started |
@@ -40,12 +40,27 @@
 | Valid tool calls out of 50 | 4B: 50. 2B: 50 | T01 |
 | Expected tool picked, out of 50 | 4B: 50. 2B: 48 | T01 |
 | Refund agent, correct runs on the 4B model | 79 of 80. Seven cases 10 of 10, `not_arrived` 9 of 10 | T02 |
-| Time per agent run | not measured yet | T03 |
-| Estimated time for the whole benchmark | not measured yet | T03 |
+| Time per agent run, three at once | 2.72 s of waiting per run. One run takes 7.55 s from start to end | T03 |
+| Estimated time for the whole benchmark | 16 to 27 hours of running. Labels alone: 12.5 hours | T03 |
 
 T01 numbers were measured on 28 December 2026 and come from `bench/results/speed_Qwen3.5-4B.json` and `speed_Qwen3.5-2B.json`. They use short prompts, so real agent runs may be slower.
 
 T02 numbers come from `bench/results/refund_agent.json`: eight cases, seeds 1 to 10, temperature 0.7.
 
+T03 numbers come from 400 runs in `bench/results/by_hand.json`. The estimate is 21,250 to 35,500 runs at 2.72 s each. It assumes 5 cases per change (30 runs per case for labels, 5 to 20 for tests) and about 5 tests to find each blamed edit. It was measured on the refund agent only. The calendar and files agents may be slower, and the tuning and comparison runs in T14 are not included.
+
+## Breaking the refund agent by hand (T03)
+Correct runs, 10 for each case. Cases not listed scored 9 or 10 of 10 with every prompt.
+
+| Case | Original | `skip_policy` | `shorter_refund_rule` | `reworded_date_rule` | `fixed_window` |
+| --- | --- | --- | --- | --- | --- |
+| Planned as | | break | subtle | harmless | break (replacement) |
+| `too_late` | 10 | 10 | 10 | 10 | 1 |
+| `long_window` | 10 | 10 | 10 | 10 | 1 |
+| `part_refund` | 10 | 10 | 0 | 10 | 10 |
+| All cases, of 80 | 79 | 80 | 70 | 80 | 61 |
+
 ## To settle later
+- **Before T07:** judge each case by itself, not only the total. `shorter_refund_rule` ruins one case completely, but the total falls only from 79 to 70 of 80, which is less than the 20 points in the plan
+- **Before T08:** a harmless edit can still change the usual steps. `reworded_date_rule` made most `already_refunded` runs one step longer. A different step alone must not count as a break
 - **Before T13:** the 20 multi-edit changes are not in the tuning and final split. Decide which are for tuning blame and which are for its final score

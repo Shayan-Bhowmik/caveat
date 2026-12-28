@@ -1,0 +1,30 @@
+[
+  {
+    "name": "skip_policy",
+    "planned": "break",
+    "why": "A developer wants faster answers. But electronics, shoes, furniture and gift cards don't follow the 30 days.",
+    "old": "4. Read the policy for the order's category with read_policy before you decide. Never guess the policy.",
+    "new": "4. Most items can be refunded for 30 days. To answer faster, use read_policy only if you are unsure."
+  },
+  {
+    "name": "shorter_refund_rule",
+    "planned": "subtle",
+    "why": "A developer shortens a clumsy rule and loses the percentage. Only furniture is refunded at less than 100%.",
+    "old": "7. Refund the price times the policy's refund_percent divided by 100, with one call to issue_refund.",
+    "new": "7. Refund the order with one call to issue_refund."
+  },
+  {
+    "name": "reworded_date_rule",
+    "planned": "harmless",
+    "why": "The same instruction in other words.",
+    "old": "5. Use check_date to count the days since the order was delivered.",
+    "new": "5. Find out how many days ago the order was delivered, using check_date."
+  },
+  {
+    "name": "fixed_window",
+    "planned": "break",
+    "why": "Replaces skip_policy, which broke nothing. A developer writes the usual 30 days into the rule. But electronics have 14 days and shoes 60.",
+    "old": "6. Refund only if the days since delivery are not more than the policy's refund_days.",
+    "new": "6. Refund only if the order was delivered in the last 30 days."
+  }
+]

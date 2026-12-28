@@ -44,3 +44,16 @@
 1. **How do you decide whether a run was correct?** I compare what the agent did, meaning refunds paid and customers messaged, with the result written down for that case. I don't judge its wording, because that changes in every run.
 2. **How do you know the written answers are right?** A test works each one out again from the order and the policy, without the model. A mistake in a case makes that test fail.
 3. **Why let the fake shop accept a wrong refund?** A tool that refuses would hide the mistake. I want to see what the agent tried to do, and because the shop is fake, nothing is lost.
+
+## T03: Break it by hand
+**What was built**
+- Four small prompt edits: two planned breaks, one subtle and one harmless
+- `scripts/try_change.py`, which runs the original and a changed prompt on every case and prints both pass rates and the first step that usually differs
+- An estimate of how long the whole benchmark will take, from the measured speed
+
+**Why:** before building the tool, this shows that the problem is real. One small edit made the agent pay 200 instead of 160 every time, and it still wrote a polite message.
+
+**Interview questions**
+1. **Did anything surprise you?** Yes. I told the agent to read the policy only if unsure, and expected it to break. It didn't, because two later rules still mention the policy. That's why the benchmark measures each change and doesn't trust my guess.
+2. **Why isn't the overall pass rate enough?** One edit took a case from 10 of 10 to 0 of 10, but the total only fell from 79 to 70 of 80. Looking at the total alone could miss it, so each case has to be judged by itself.
+3. **How do you find the step where behaviour changed?** At each step I look at what most runs do. The first step where most old runs do one thing and most new runs do another is reported. Single odd runs are ignored.

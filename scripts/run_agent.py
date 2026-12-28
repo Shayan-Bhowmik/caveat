@@ -11,7 +11,9 @@ import hashlib
 import json
 import sys
 import time
+from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 
@@ -28,6 +30,17 @@ RESULT = ROOT / "bench" / "results" / "refund_agent.json"
 NEEDED = 0.9
 
 
+@contextmanager
+def local_model(name: str) -> Iterator[Model]:
+    """Uses the model server if it is running. Otherwise starts one and stops it afterwards."""
+    was_running = server.running(ROOT)
+    try:
+        yield Model(server.start(ROOT, name).url)
+    finally:
+        if not was_running:
+            server.stop(ROOT)
+
+
 def run_case(model: Model, case: dict, seed: int, prompt: str) -> dict:
     shop = Shop([case["order"]])
     started = time.perf_counter()
@@ -39,6 +52,7 @@ def run_case(model: Model, case: dict, seed: int, prompt: str) -> dict:
         "finished": not messages[-1].get("tool_calls") and messages[-1]["role"] == "assistant",
         "seconds": round(time.perf_counter() - started, 2),
         "steps": steps(messages),
+        "actions": actions(messages),
         "final_state": state,
     }
 
@@ -57,6 +71,23 @@ def steps(messages: list[dict]) -> list[str]:
             answer = next(answers)
             lines.append(f"{function['name']} {function['arguments']} -> {answer}")
     return lines
+
+
+def actions(messages: list[dict]) -> list[str]:
+    """The tool calls in a form that can be compared between runs. Ends with "finish"."""
+    found = []
+    for message in messages:
+        for call in message.get("tool_calls") or []:
+            name, arguments = call["function"]["name"], call["function"]["arguments"]
+            try:
+                values = json.loads(arguments)
+                if name == "send_message":
+                    values.pop("text", None)  # The wording differs in every run.
+                arguments = ", ".join(str(values[key]) for key in sorted(values))
+            except (ValueError, TypeError, AttributeError):
+                pass  # Not a JSON object: compare the text as the model wrote it.
+            found.append(f"{name}({arguments})")
+    return [*found, "finish"] if messages[-1]["role"] == "assistant" else found
 
 
 def show(case: dict, runs: list[dict], every_run: bool) -> None:
@@ -90,11 +121,9 @@ def main() -> int:
     name = server.MODELS[1 if options.small else 0]
     prompt = PROMPT.read_text(encoding="utf-8")
 
-    started, was_running, results = time.perf_counter(), None, []
+    started, results = time.perf_counter(), []
     try:
-        was_running = server.running(ROOT)
-        model = Model(server.start(ROOT, name).url)
-        with ThreadPoolExecutor(server.RUNS_AT_ONCE) as pool:
+        with local_model(name) as model, ThreadPoolExecutor(server.RUNS_AT_ONCE) as pool:
             for case in chosen:
                 runs = list(pool.map(lambda seed, c=case: run_case(model, c, seed, prompt), seeds))
                 show(case, runs, every_run=bool(options.case))
@@ -102,9 +131,6 @@ def main() -> int:
     except (server.ServerError, ModelError) as error:
         print(f"Error: {error}")
         return 3
-    finally:
-        if not was_running:
-            server.stop(ROOT)
 
     good = sum(sum(r["passed"] for r in x["runs"]) >= NEEDED * options.runs for x in results)
     print(f"\n{good} of {len(results)} cases are correct in at least 90% of runs")

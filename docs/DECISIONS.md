@@ -22,3 +22,6 @@ Earlier choices are in "Decisions so far" in `PLAN.md`.
 | 28 Dec 2026 | T02 | The fake shop accepts wrong refunds and records them | If the shop refused them, it would hide the agent's mistakes |
 | 28 Dec 2026 | T02 | "Today" in the fake shop is always 28 December 2026 | With the real date, the correct answers would change as time passes |
 | 28 Dec 2026 | T02 | All eight cases are kept, and the prompt was not changed after the first real run | Each passed at least 9 of 10 |
+| 28 Dec 2026 | T03 | `skip_policy` was planned as a break but broke nothing (80 of 80). It stays in the results, and `fixed_window` was added as its replacement | T13 replaces such changes in the same way. The replacement was chosen after seeing the first three results, and it was the only one tried |
+| 28 Dec 2026 | T03 | The "first different step" needs more than half of the runs on each side to agree | Agents vary their steps even when nothing changed |
+| 28 Dec 2026 | T03 | The hand-made changes are not part of the benchmark | Their results are already known |
