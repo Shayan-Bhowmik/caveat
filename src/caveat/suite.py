@@ -6,14 +6,16 @@ What a recording folder holds:
     version/         a copy of the agent's files
     baseline/        replays of that copy
     old_<id>/        the same for an older version from Git: version/ and runs/
-    test_<time>/     one test: version/, runs/ and result.json
+    test_<time>/     one test: version/, runs/ and result.json, and blame.json after caveat blame
+    mix_<id>/        the agent with only some of the edits: version/ and runs/
 """
 
 import hashlib
 import json
 import tempfile
 from collections import Counter
-from contextlib import nullcontext
+from collections.abc import Iterable
+from contextlib import AbstractContextManager, nullcontext
 from dataclasses import asdict, dataclass
 from datetime import datetime
 from itertools import count
@@ -161,42 +163,62 @@ def find_old(folder: Path, recording: Recording, root: Path, reference: str | No
     return Side(open_version(kept / "version", recording.config), kept / "runs")
 
 
-def compare(
-    folder: Path, recording: Recording, old: Side, new: Side, root: Path, against: str
-) -> dict[str, Any]:
-    """Runs both agents as often as needed. Returns the result and saves it as result.json."""
+def missing_seeds(side: Side, names: list[str], most: int) -> dict[str, list[int]]:
+    """The runs that this side still needs, up to this many for each case."""
+    have = load_runs(side.runs)
+    done = {name: {run.start.seed for run in have.get(name, [])} for name in names}
+    wanted = {name: [s for s in range(1, most + 1) if s not in done[name]] for name in names}
+    return {name: seeds for name, seeds in wanted.items() if seeds}
+
+
+def add_runs(
+    folder: Path, settings: Settings, side: Side, seeds: dict[str, list[int]], state: server.Running
+) -> None:
+    """Replays one side against the recording. `settings` are the ones that judge both sides."""
+    run_version(
+        side.version,
+        side.runs,
+        cases=settings.agent.cases,
+        patterns=settings.secrets.patterns,
+        recording=folder.resolve(),
+        seeds=seeds,
+        url=state.url,
+        at_once=state.runs_at_once,
+    )
+
+
+def judging_settings(new: Side) -> Settings:
+    """The rules and expected results of the new version judge both agents."""
     settings = new.version.settings.model_copy(deep=True)
     settings.agent.cases = (new.version.folder / settings.agent.cases).resolve()
     if settings.agent.rules:
         settings.agent.rules = (new.version.folder / settings.agent.rules).resolve()
+    return settings
+
+
+def keep_server(root: Path, versions: Iterable[Version]) -> AbstractContextManager:
+    """With one model, the server stays on the whole time. With two, they take turns."""
+    models = {version.settings.model.name for version in versions}
+    return server.borrowed(root, models.pop()) if len(models) == 1 else nullcontext()
+
+
+def compare(
+    folder: Path, recording: Recording, old: Side, new: Side, root: Path, against: str
+) -> dict[str, Any]:
+    """Runs both agents as often as needed. Returns the result and saves it as result.json."""
+    settings = judging_settings(new)
     cases = load_cases(settings.agent.cases)
     for side in (old, new):
         _check_still_fits(recording, side.version.settings, cases)
     _check_nothing_removed(folder, recording, settings, cases)
-    # The rules and expected results of the new version judge both agents.
     checker = Checker(settings, cases, make_redactor(settings))
     runs: dict[Path, dict[str, list[Run]]] = {}
 
     def add_missing_runs(side: Side, names: list[str], most: int) -> None:
-        have = load_runs(side.runs)
-        seeds = {}
-        for name in names:
-            done = {run.start.seed for run in have.get(name, [])}
-            if missing := [seed for seed in range(1, most + 1) if seed not in done]:
-                seeds[name] = missing
-        if seeds:
+        if seeds := missing_seeds(side, names, most):
             with server.borrowed(root, side.version.settings.model.name) as state:
                 print(f"{'Old' if side is old else 'New'} agent, up to {most} runs per case:")
-                run_version(
-                    side.version,
-                    side.runs,
-                    cases=settings.agent.cases,
-                    patterns=settings.secrets.patterns,
-                    recording=folder.resolve(),
-                    seeds=seeds,
-                    url=state.url,
-                    at_once=state.runs_at_once,
-                )
+                add_runs(folder, settings, side, seeds, state)
 
     def get_runs(names: list[str], most: int) -> dict[str, Pair]:
         for side in (old, new):
@@ -212,10 +234,7 @@ def compare(
             for name in names
         }
 
-    models = {side.version.settings.model.name for side in (old, new)}
-    # With one model, the server stays on for the whole test. With two, they take turns.
-    keep_on = server.borrowed(root, models.pop()) if len(models) == 1 else nullcontext()
-    with keep_on:
+    with keep_server(root, (old.version, new.version)):
         decision = decide(get_runs, [case["name"] for case in cases])
 
     old_runs, new_runs = runs[old.runs], runs[new.runs]
@@ -282,6 +301,16 @@ def new_side(folder: Path, version: Version) -> Side:
     names = (name if number == 1 else f"{name}_{number}" for number in count(1))
     place = next(folder / name for name in names if not (folder / name).exists())
     return Side(version.copy_to(place / "version"), place / "runs")
+
+
+def tested_side(folder: Path, version: Version) -> Side | None:
+    """The last finished test of exactly these files. Its runs can be used again."""
+    for place in sorted(folder.glob("test_*"), reverse=True):
+        if (place / "result.json").is_file():
+            copy = open_version(place / "version", version.config)
+            if copy.files == version.files:
+                return Side(copy, place / "runs")
+    return None
 
 
 def report_lines(result: dict[str, Any], most: int = 3) -> list[str]:

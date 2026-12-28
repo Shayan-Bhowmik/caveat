@@ -141,3 +141,18 @@
 1. **Why not use the blocks that Git shows?** They are too big. Git puts six changed prompt lines next to each other in one block, so blame could only say "one of these six". I compare the lines inside a block and match each old line with its new version.
 2. **How do you know that the mixes are right?** Each edit remembers its place in the old text, so one edit can't move another. Tests make hundreds of random changes and check that all edits give exactly the new version, none give the old one, and a mix has only the chosen edits.
 3. **What if half of a code change can't run?** Then it says nothing about the prompt or the model, so it must not be tested. Caveat loads each mix first and looks for names that don't exist. It can't catch everything: some mistakes only show while the agent runs.
+
+## T10: Blame finder
+**What was built**
+- `caveat blame`: after a Block, it finds the edit that broke the agent and shows the evidence
+- A search that tests half of the edits, keeps the guilty half and repeats
+- Two confirmations: the agent breaks with only that edit, and works with all edits except that one
+- Answers for two guilty edits, and an honest "couldn't tell"
+- A simulation with made-up agents whose guilty edit is known
+
+**Why:** this is the main feature. After changing six lines, "it's broken" leaves a developer with six suspects. Blame leaves one, with proof.
+
+**Interview questions**
+1. **Why halving, and not one test for each edit?** Eight edits need three halvings, not eight tests. Testing each edit alone would also miss two edits that only break the agent together.
+2. **The runs are random. How can you trust the answer?** The search may make a mistake, so its result is only a suspect. Then two strict tests must agree: only that edit breaks the agent, and removing it fixes the agent. In the simulation, a wrong edit was named in at most 0.3% of the changes with a guilty edit.
+3. **When does it fail?** With small breaks. If the pass rate falls by 80 points, it finds the edit in almost every simulated case. If it falls by only 30, it often says "couldn't tell", because 20 runs can't prove such a small difference.

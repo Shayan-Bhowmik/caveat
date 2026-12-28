@@ -17,7 +17,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         prompt = body["messages"][0]["content"]
-        steps = [("read", {}), ("pay", {"amount": 100 if "double" in prompt else 50})]
+        double = "double" in prompt or ("much" in prompt and "more" in prompt)
+        steps = [("read", {}), ("pay", {"amount": 100 if double else 50})]
         if "skip" in prompt:
             steps = steps[1:]
         if "sometimes" in prompt and body["seed"] % 5 == 0:
@@ -35,6 +36,10 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(answer)))
         self.end_headers()
         self.wfile.write(answer)
+
+    def do_GET(self):
+        self.send_response(200)  # /health
+        self.end_headers()
 
     def log_message(self, *arguments):
         pass

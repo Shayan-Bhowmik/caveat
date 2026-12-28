@@ -8,6 +8,7 @@ from typing import Annotated, NoReturn
 
 import typer
 
+from caveat import blame as blaming
 from caveat import doctor as pc
 from caveat import server, starter
 from caveat.lock import AGAIN, changes_since, lock_file, read_lock, write_lock
@@ -26,6 +27,7 @@ from caveat.suite import (
     new_side,
     open_recording,
     report_lines,
+    tested_side,
 )
 from caveat.versions import check_imports, working_version
 from caveat.worker import run_version
@@ -159,6 +161,39 @@ def test(
         _fail(RuntimeError("Stopped. There is no verdict"))
     typer.echo("\n" + "\n".join(report_lines(result)))
     raise typer.Exit(EXIT[result["verdict"]])
+
+
+@app.command()
+def blame(
+    against: Annotated[
+        str | None,
+        typer.Option(help="The same as for the test, if you used it there."),
+    ] = None,
+    config: Config = Path("caveat.toml"),
+    budget: Annotated[
+        int, typer.Option(min=1, help="The most new runs, not counting the test itself.")
+    ] = blaming.BUDGET,
+) -> None:
+    """Find the edit that caused a Block. Exits with 0 if it is found, or 2 if it isn't clear."""
+    root = pc.project_root()
+    try:
+        changed = working_version(config)
+        folder = latest_recording(changed.settings.agent.name)
+        recording = open_recording(folder)
+        old = find_old(folder, recording, root, against)
+        new = tested_side(folder, changed) or new_side(folder, changed)
+        name = against or f"the recording {folder.name}"
+        result = compare(folder, recording, old, new, root, name)
+        if result["verdict"] != "block":
+            typer.echo(f"\nThe verdict is {result['verdict'].upper()}. Blame needs a BLOCK")
+            raise typer.Exit(EXIT[result["verdict"]])
+        found = blaming.blame(folder, old, new, result, root, budget)
+    except PROBLEMS as error:
+        _fail(error)
+    except KeyboardInterrupt:
+        _fail(RuntimeError("Stopped. The finished runs are kept, so the same command carries on"))
+    typer.echo("\n" + "\n".join(blaming.report_lines(found)))
+    raise typer.Exit(2 if found["ending"] == "unknown" else 0)
 
 
 @app.command()

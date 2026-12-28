@@ -3,11 +3,15 @@ import runpy
 import shutil
 import sys
 from collections import Counter
+from dataclasses import asdict
 
+import blame_check
 import practice
 import pytest
 
 from caveat import starter
+from caveat.edits import split
+from caveat.versions import open_version
 
 
 def test_labels_and_tests_never_share_a_seed():
@@ -45,6 +49,21 @@ def test_every_change_fits_the_agent():
         assert change["old"] != change["new"]
     planned = Counter(change["planned"] for change in changes)
     assert all(planned[kind] >= count for kind, count in practice.WANTED.items())
+
+
+def test_the_blame_check_changes_six_lines_with_one_guilty(tmp_path):
+    changes = {c["name"]: c for c in json.loads(practice.CHANGES.read_text(encoding="utf-8"))}
+    original = open_version(practice.ROOT, practice.CONFIG)
+    for name in blame_check.GUILTY:
+        parts = blame_check.six_lines(name, changes)
+        new = blame_check.make_version(original, parts, tmp_path / name)
+        edits = split(original, new).edits
+        assert len(edits) == 6
+        for number, edit in enumerate(edits, 1):
+            answer = {"edits": [asdict(e) for e in edits], "guilty": [number]}
+            assert blame_check.is_right(answer, parts[0]) == (
+                edit.before == parts[0]["old"].strip()
+            )
 
 
 def test_the_whole_script_and_carrying_on(tmp_path, monkeypatch, borrowed, capsys):

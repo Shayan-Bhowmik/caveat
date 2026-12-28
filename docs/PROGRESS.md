@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** T09 is done. Next is T10, the blame finder. Version 0.0.1 is on PyPI as an early alpha.
+**Now:** T10 is done. Next is T11, the report. It needs the approved design in `docs/design/` first. Version 0.0.1 is on PyPI as an early alpha.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
@@ -14,7 +14,7 @@
 | T07 | Verdicts | 31 Dec to 1 Jan | Done |
 | T08 | The full test command | 2 to 3 Jan | Done |
 | T09 | Splitting a change into edits | 4 Jan | Done |
-| T10 | Blame finder | 5 to 8 Jan | Not started |
+| T10 | Blame finder | 5 to 8 Jan | Done |
 | T11 | Report | 9 to 10 Jan | Not started |
 | T12 | Two more agents | 11 to 12 Jan | Not started |
 | T13 | Build the benchmark | 13 to 15 Jan | Not started |
@@ -124,10 +124,36 @@ This is no measure of accuracy. There are only 15 changes on one agent, three we
 
 The first check (`bench/results/practice_same_seeds.json`) gave the same counts, but its labels and tests shared their seeds. The second check made new labels and judged the saved test runs again, so equal verdicts were expected. One unused change, `polite_message`, went from harmless to unclear.
 
+## Blame (T10)
+From `bench/results/blame_simulation.json`, 2,000 made-up blocked changes per line. Eight edits unless another number is given. The "typical" agent passes 95% of its runs, 5% of all runs leave the recording, and a break lowers the 95% to 15%.
+
+| Situation | Right | Wrong edit named | Couldn't tell | New runs |
+| --- | --- | --- | --- | --- |
+| Typical, 16 edits | 97.9% | 0.0% | 2.1% | 55 |
+| Typical, two edits that break it only together | 97.8% | 0.0% | 2.2% | 79 |
+| Typical, two edits that each break it | 96.5% | 0.1% | 3.5% | 100 |
+| One edit, 95% to 25% | 95.2% | 0.0% | 4.8% | 52 |
+| One edit, 95% to 45% | 68.0% | 0.1% | 31.9% | 67 |
+| One edit, 95% to 65% | 21.8% | 0.1% | 78.1% | 84 |
+| Nothing changed, the Block was bad luck | | 1.8% | 98.2% | 97 |
+
+**Main weakness:** the 85% goal is met for clear breaks, but not when the pass rate falls by about 50 points or less in an agent that isn't perfect. Then the answer is mostly "couldn't tell", hardly ever a wrong edit.
+
+Real changes of six lines on the refund agent, from `bench/results/blame_practice.json`. **5 of 5 guilty lines were found.** The ticket asked for at least 4.
+
+| Guilty line | Case | With only this edit | With all edits except this one | New runs |
+| --- | --- | --- | --- | --- |
+| `fixed_window` | `too_late` | 1 of 5 | 5 of 5 | 40 |
+| `shorter_refund_rule` | `part_refund` | 0 of 5 | 5 of 5 | 35 |
+| `refund_late_parcels` | `not_arrived` | 0 of 5 | 5 of 5 | 35 |
+| `two_messages` | `in_time` | 0 of 5 | 5 of 5 | 60 |
+| `restocking_fee` | `in_time` | 0 of 5 | 5 of 5 | 15 |
+
+This is no measure of accuracy. All five are large breaks that `caveat test` had already blocked in T08, and four of the changes have the same five harmless lines. So they share some runs, which is why `restocking_fee` needed only 15 new ones.
+
 ## To settle later
-- **For T10:** a change can have more than eight edits. Adding a rule in the middle of a numbered prompt changes the number of every later rule, and each is an edit. T10 must group them or say "couldn't tell"
-- **For T10:** some mixes load, but crash or stop only while running, for example when a tool is in the code but not yet in `caveat.toml`. If neither the old nor the new agent does that, the mix must count as "can't run", not as broken
-- **For T10:** edits labelled `test` (cases and rules) must stay out of the search. The new version's cases and rules judge every mix
+- **For T14:** the search limits (`FIRST`, `STEPS`, `SURE`) and the budget of 150 runs were chosen with the simulation only. Tune them on the tuning changes and lock them
+- **For T13:** a break that works by leaving the recording is never a Block, so blame can't start for it either
 - **Before T13:** a change that makes the agent go further than before leaves the recording, so it can only be Unsure. `ignore_owner` refunds the wrong customer in every live run, but the old agent never read the policy in that case, so there is no recorded answer. Decide what to do, for example fakes for tools that only read
 - **For T13:** labels and tests must not share seeds
 - **For T15:** all tests of one recording reuse the same old runs, so their results are not independent. The published range must allow for that

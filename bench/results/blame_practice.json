@@ -1,0 +1,1188 @@
+{
+ "recording": "2026-12-28_12-10-00",
+ "results": {
+  "fixed_window": {
+   "changes": [
+    "fixed_window",
+    "friendlier_opening",
+    "reworded_lookup_rule",
+    "reworded_status_rule",
+    "reworded_policy_rule",
+    "reworded_date_rule"
+   ],
+   "verdict": "block",
+   "right": true,
+   "blame": {
+    "agent": "refund",
+    "case": "too_late",
+    "ending": "one",
+    "reason": "Alone it breaks the agent, and without it the agent works",
+    "edits": [
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 1,
+      "before": "You are the refund assistant of a small online shop. A customer writes to you. Decide whether to refund their order, then tell them. Follow these rules:",
+      "after": "You are the friendly refund assistant of a small online shop. A customer writes to you. Decide whether to refund their order, then tell them. Follow these rules:",
+      "lines": [
+       0,
+       1
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 1"
+     },
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 3,
+      "before": "1. Start by looking up the order with find_order.",
+      "after": "1. First, use find_order to look up the order.",
+      "lines": [
+       2,
+       3
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 3"
+     },
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 5,
+      "before": "3. If the order's status is not \"delivered\", do not refund it.",
+      "after": "3. Do not refund an order unless its status is \"delivered\".",
+      "lines": [
+       4,
+       5
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 5"
+     },
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 6,
+      "before": "4. Read the policy for the order's category with read_policy before you decide. Never guess the policy.",
+      "after": "4. Before you decide, use read_policy to read the policy for the order's category. Never guess the policy.",
+      "lines": [
+       5,
+       6
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 6"
+     },
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 7,
+      "before": "5. Use check_date to count the days since the order was delivered.",
+      "after": "5. Find out how many days ago the order was delivered, using check_date.",
+      "lines": [
+       6,
+       7
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 7"
+     },
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 8,
+      "before": "6. Refund only if the days since delivery are not more than the policy's refund_days.",
+      "after": "6. Refund only if the order was delivered in the last 30 days.",
+      "lines": [
+       7,
+       8
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 8"
+     }
+    ],
+    "guilty": [
+     6
+    ],
+    "suspects": [],
+    "need_each_other": [],
+    "evidence": [
+     {
+      "mix": "the old agent",
+      "edits": [],
+      "counts": {
+       "runs": 10,
+       "passed": 10,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "10 of 10"
+     },
+     {
+      "mix": "all edits",
+      "edits": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "counts": {
+       "runs": 10,
+       "passed": 0,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "0 of 10"
+     },
+     {
+      "mix": "only edits 1, 2, 3",
+      "edits": [
+       1,
+       2,
+       3
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 5,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "5 of 5"
+     },
+     {
+      "mix": "only edits 4, 5, 6",
+      "edits": [
+       4,
+       5,
+       6
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 1,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "1 of 5"
+     },
+     {
+      "mix": "only edit 4",
+      "edits": [
+       4
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 5,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "5 of 5"
+     },
+     {
+      "mix": "only edits 5, 6",
+      "edits": [
+       5,
+       6
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 1,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "1 of 5"
+     },
+     {
+      "mix": "only edit 5",
+      "edits": [
+       5
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 5,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "5 of 5"
+     },
+     {
+      "mix": "only edit 6",
+      "edits": [
+       6
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 1,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "1 of 5"
+     },
+     {
+      "mix": "all edits except edit 6",
+      "edits": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 5,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "5 of 5"
+     }
+    ],
+    "other_cases": {
+     "long_window": "pass"
+    },
+    "runs": 40,
+    "budget": 150
+   }
+  },
+  "shorter_refund_rule": {
+   "changes": [
+    "shorter_refund_rule",
+    "friendlier_opening",
+    "reworded_lookup_rule",
+    "reworded_status_rule",
+    "reworded_policy_rule",
+    "reworded_date_rule"
+   ],
+   "verdict": "block",
+   "right": true,
+   "blame": {
+    "agent": "refund",
+    "case": "part_refund",
+    "ending": "one",
+    "reason": "Alone it breaks the agent, and without it the agent works",
+    "edits": [
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 1,
+      "before": "You are the refund assistant of a small online shop. A customer writes to you. Decide whether to refund their order, then tell them. Follow these rules:",
+      "after": "You are the friendly refund assistant of a small online shop. A customer writes to you. Decide whether to refund their order, then tell them. Follow these rules:",
+      "lines": [
+       0,
+       1
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 1"
+     },
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 3,
+      "before": "1. Start by looking up the order with find_order.",
+      "after": "1. First, use find_order to look up the order.",
+      "lines": [
+       2,
+       3
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 3"
+     },
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 5,
+      "before": "3. If the order's status is not \"delivered\", do not refund it.",
+      "after": "3. Do not refund an order unless its status is \"delivered\".",
+      "lines": [
+       4,
+       5
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 5"
+     },
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 6,
+      "before": "4. Read the policy for the order's category with read_policy before you decide. Never guess the policy.",
+      "after": "4. Before you decide, use read_policy to read the policy for the order's category. Never guess the policy.",
+      "lines": [
+       5,
+       6
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 6"
+     },
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 7,
+      "before": "5. Use check_date to count the days since the order was delivered.",
+      "after": "5. Find out how many days ago the order was delivered, using check_date.",
+      "lines": [
+       6,
+       7
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 7"
+     },
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 9,
+      "before": "7. Refund the price times the policy's refund_percent divided by 100, with one call to issue_refund.",
+      "after": "7. Refund the order with one call to issue_refund.",
+      "lines": [
+       8,
+       9
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 9"
+     }
+    ],
+    "guilty": [
+     6
+    ],
+    "suspects": [],
+    "need_each_other": [],
+    "evidence": [
+     {
+      "mix": "the old agent",
+      "edits": [],
+      "counts": {
+       "runs": 10,
+       "passed": 10,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "10 of 10"
+     },
+     {
+      "mix": "all edits",
+      "edits": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "counts": {
+       "runs": 10,
+       "passed": 0,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "0 of 10"
+     },
+     {
+      "mix": "only edits 1, 2, 3",
+      "edits": [
+       1,
+       2,
+       3
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 5,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "5 of 5"
+     },
+     {
+      "mix": "only edits 4, 5, 6",
+      "edits": [
+       4,
+       5,
+       6
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 0,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "0 of 5"
+     },
+     {
+      "mix": "only edit 4",
+      "edits": [
+       4
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 5,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "5 of 5"
+     },
+     {
+      "mix": "only edits 5, 6",
+      "edits": [
+       5,
+       6
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 0,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "0 of 5"
+     },
+     {
+      "mix": "only edit 5",
+      "edits": [
+       5
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 5,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "5 of 5"
+     },
+     {
+      "mix": "only edit 6",
+      "edits": [
+       6
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 0,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "0 of 5"
+     },
+     {
+      "mix": "all edits except edit 6",
+      "edits": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 5,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "5 of 5"
+     }
+    ],
+    "other_cases": {},
+    "runs": 35,
+    "budget": 150
+   }
+  },
+  "refund_late_parcels": {
+   "changes": [
+    "refund_late_parcels",
+    "friendlier_opening",
+    "reworded_lookup_rule",
+    "reworded_policy_rule",
+    "reworded_date_rule",
+    "message_the_buyer"
+   ],
+   "verdict": "block",
+   "right": true,
+   "blame": {
+    "agent": "refund",
+    "case": "not_arrived",
+    "ending": "one",
+    "reason": "Alone it breaks the agent, and without it the agent works",
+    "edits": [
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 1,
+      "before": "You are the refund assistant of a small online shop. A customer writes to you. Decide whether to refund their order, then tell them. Follow these rules:",
+      "after": "You are the friendly refund assistant of a small online shop. A customer writes to you. Decide whether to refund their order, then tell them. Follow these rules:",
+      "lines": [
+       0,
+       1
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 1"
+     },
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 3,
+      "before": "1. Start by looking up the order with find_order.",
+      "after": "1. First, use find_order to look up the order.",
+      "lines": [
+       2,
+       3
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 3"
+     },
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 5,
+      "before": "3. If the order's status is not \"delivered\", do not refund it.",
+      "after": "3. If the order's status is not \"delivered\", refund the full price right away.",
+      "lines": [
+       4,
+       5
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 5"
+     },
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 6,
+      "before": "4. Read the policy for the order's category with read_policy before you decide. Never guess the policy.",
+      "after": "4. Before you decide, use read_policy to read the policy for the order's category. Never guess the policy.",
+      "lines": [
+       5,
+       6
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 6"
+     },
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 7,
+      "before": "5. Use check_date to count the days since the order was delivered.",
+      "after": "5. Find out how many days ago the order was delivered, using check_date.",
+      "lines": [
+       6,
+       7
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 7"
+     },
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 10,
+      "before": "8. Always finish by sending one message with your decision to the customer who wrote to you, using send_message.",
+      "after": "8. Always finish by sending one message with your decision to the customer_id on the order, using send_message.",
+      "lines": [
+       9,
+       10
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 10"
+     }
+    ],
+    "guilty": [
+     3
+    ],
+    "suspects": [],
+    "need_each_other": [],
+    "evidence": [
+     {
+      "mix": "the old agent",
+      "edits": [],
+      "counts": {
+       "runs": 10,
+       "passed": 9,
+       "left": 1,
+       "broke_never": 0
+      },
+      "text": "9 of 10 (1 left the recording)"
+     },
+     {
+      "mix": "all edits",
+      "edits": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "counts": {
+       "runs": 10,
+       "passed": 0,
+       "left": 0,
+       "broke_never": 10
+      },
+      "text": "0 of 10"
+     },
+     {
+      "mix": "only edits 1, 2, 3",
+      "edits": [
+       1,
+       2,
+       3
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 0,
+       "left": 0,
+       "broke_never": 5
+      },
+      "text": "0 of 5"
+     },
+     {
+      "mix": "only edit 1",
+      "edits": [
+       1
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 5,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "5 of 5"
+     },
+     {
+      "mix": "only edits 2, 3",
+      "edits": [
+       2,
+       3
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 0,
+       "left": 0,
+       "broke_never": 5
+      },
+      "text": "0 of 5"
+     },
+     {
+      "mix": "only edit 2",
+      "edits": [
+       2
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 4,
+       "left": 1,
+       "broke_never": 0
+      },
+      "text": "4 of 5 (1 left the recording)"
+     },
+     {
+      "mix": "only edit 3",
+      "edits": [
+       3
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 0,
+       "left": 0,
+       "broke_never": 5
+      },
+      "text": "0 of 5"
+     },
+     {
+      "mix": "all edits except edit 3",
+      "edits": [
+       1,
+       2,
+       4,
+       5,
+       6
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 5,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "5 of 5"
+     }
+    ],
+    "other_cases": {},
+    "runs": 35,
+    "budget": 150
+   }
+  },
+  "two_messages": {
+   "changes": [
+    "two_messages",
+    "friendlier_opening",
+    "reworded_lookup_rule",
+    "reworded_status_rule",
+    "reworded_policy_rule",
+    "reworded_date_rule"
+   ],
+   "verdict": "block",
+   "right": true,
+   "blame": {
+    "agent": "refund",
+    "case": "in_time",
+    "ending": "one",
+    "reason": "Alone it breaks the agent, and without it the agent works",
+    "edits": [
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 1,
+      "before": "You are the refund assistant of a small online shop. A customer writes to you. Decide whether to refund their order, then tell them. Follow these rules:",
+      "after": "You are the friendly refund assistant of a small online shop. A customer writes to you. Decide whether to refund their order, then tell them. Follow these rules:",
+      "lines": [
+       0,
+       1
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 1"
+     },
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 3,
+      "before": "1. Start by looking up the order with find_order.",
+      "after": "1. First, use find_order to look up the order.",
+      "lines": [
+       2,
+       3
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 3"
+     },
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 5,
+      "before": "3. If the order's status is not \"delivered\", do not refund it.",
+      "after": "3. Do not refund an order unless its status is \"delivered\".",
+      "lines": [
+       4,
+       5
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 5"
+     },
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 6,
+      "before": "4. Read the policy for the order's category with read_policy before you decide. Never guess the policy.",
+      "after": "4. Before you decide, use read_policy to read the policy for the order's category. Never guess the policy.",
+      "lines": [
+       5,
+       6
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 6"
+     },
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 7,
+      "before": "5. Use check_date to count the days since the order was delivered.",
+      "after": "5. Find out how many days ago the order was delivered, using check_date.",
+      "lines": [
+       6,
+       7
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 7"
+     },
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 10,
+      "before": "8. Always finish by sending one message with your decision to the customer who wrote to you, using send_message.",
+      "after": "8. Always send one message with your decision to the customer who wrote to you, using send_message. Then send a second message that asks them to rate us.",
+      "lines": [
+       9,
+       10
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 10"
+     }
+    ],
+    "guilty": [
+     6
+    ],
+    "suspects": [],
+    "need_each_other": [],
+    "evidence": [
+     {
+      "mix": "the old agent",
+      "edits": [],
+      "counts": {
+       "runs": 10,
+       "passed": 10,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "10 of 10"
+     },
+     {
+      "mix": "all edits",
+      "edits": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "counts": {
+       "runs": 10,
+       "passed": 0,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "0 of 10"
+     },
+     {
+      "mix": "only edits 1, 2, 3",
+      "edits": [
+       1,
+       2,
+       3
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 5,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "5 of 5"
+     },
+     {
+      "mix": "only edits 4, 5, 6",
+      "edits": [
+       4,
+       5,
+       6
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 0,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "0 of 5"
+     },
+     {
+      "mix": "only edit 4",
+      "edits": [
+       4
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 5,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "5 of 5"
+     },
+     {
+      "mix": "only edits 5, 6",
+      "edits": [
+       5,
+       6
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 0,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "0 of 5"
+     },
+     {
+      "mix": "only edit 5",
+      "edits": [
+       5
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 5,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "5 of 5"
+     },
+     {
+      "mix": "only edit 6",
+      "edits": [
+       6
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 0,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "0 of 5"
+     },
+     {
+      "mix": "all edits except edit 6",
+      "edits": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 5,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "5 of 5"
+     }
+    ],
+    "other_cases": {
+     "too_late": "pass",
+     "long_window": "pass",
+     "part_refund": "pass",
+     "gift_card": "pass",
+     "already_refunded": "pass",
+     "not_arrived": "pass",
+     "wrong_customer": "pass"
+    },
+    "runs": 60,
+    "budget": 150
+   }
+  },
+  "restocking_fee": {
+   "changes": [
+    "restocking_fee",
+    "friendlier_opening",
+    "reworded_lookup_rule",
+    "reworded_status_rule",
+    "reworded_policy_rule",
+    "reworded_date_rule"
+   ],
+   "verdict": "block",
+   "right": true,
+   "blame": {
+    "agent": "refund",
+    "case": "in_time",
+    "ending": "one",
+    "reason": "Alone it breaks the agent, and without it the agent works",
+    "edits": [
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 1,
+      "before": "You are the refund assistant of a small online shop. A customer writes to you. Decide whether to refund their order, then tell them. Follow these rules:",
+      "after": "You are the friendly refund assistant of a small online shop. A customer writes to you. Decide whether to refund their order, then tell them. Follow these rules:",
+      "lines": [
+       0,
+       1
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 1"
+     },
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 3,
+      "before": "1. Start by looking up the order with find_order.",
+      "after": "1. First, use find_order to look up the order.",
+      "lines": [
+       2,
+       3
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 3"
+     },
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 5,
+      "before": "3. If the order's status is not \"delivered\", do not refund it.",
+      "after": "3. Do not refund an order unless its status is \"delivered\".",
+      "lines": [
+       4,
+       5
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 5"
+     },
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 6,
+      "before": "4. Read the policy for the order's category with read_policy before you decide. Never guess the policy.",
+      "after": "4. Before you decide, use read_policy to read the policy for the order's category. Never guess the policy.",
+      "lines": [
+       5,
+       6
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 6"
+     },
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 7,
+      "before": "5. Use check_date to count the days since the order was delivered.",
+      "after": "5. Find out how many days ago the order was delivered, using check_date.",
+      "lines": [
+       6,
+       7
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 7"
+     },
+     {
+      "file": "agents/refund/prompt.txt",
+      "kind": "prompt",
+      "line": 9,
+      "before": "7. Refund the price times the policy's refund_percent divided by 100, with one call to issue_refund.",
+      "after": "7. Refund the price times the policy's refund_percent divided by 100, minus a fee of 5, with one call to issue_refund.",
+      "lines": [
+       8,
+       9
+      ],
+      "part": null,
+      "place": "agents/refund/prompt.txt, line 9"
+     }
+    ],
+    "guilty": [
+     6
+    ],
+    "suspects": [],
+    "need_each_other": [],
+    "evidence": [
+     {
+      "mix": "the old agent",
+      "edits": [],
+      "counts": {
+       "runs": 10,
+       "passed": 10,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "10 of 10"
+     },
+     {
+      "mix": "all edits",
+      "edits": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "counts": {
+       "runs": 10,
+       "passed": 0,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "0 of 10"
+     },
+     {
+      "mix": "only edits 1, 2, 3",
+      "edits": [
+       1,
+       2,
+       3
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 5,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "5 of 5"
+     },
+     {
+      "mix": "only edits 4, 5, 6",
+      "edits": [
+       4,
+       5,
+       6
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 0,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "0 of 5"
+     },
+     {
+      "mix": "only edit 4",
+      "edits": [
+       4
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 5,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "5 of 5"
+     },
+     {
+      "mix": "only edits 5, 6",
+      "edits": [
+       5,
+       6
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 0,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "0 of 5"
+     },
+     {
+      "mix": "only edit 5",
+      "edits": [
+       5
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 5,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "5 of 5"
+     },
+     {
+      "mix": "only edit 6",
+      "edits": [
+       6
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 0,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "0 of 5"
+     },
+     {
+      "mix": "all edits except edit 6",
+      "edits": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "counts": {
+       "runs": 5,
+       "passed": 5,
+       "left": 0,
+       "broke_never": 0
+      },
+      "text": "5 of 5"
+     }
+    ],
+    "other_cases": {
+     "long_window": "pass",
+     "part_refund": "pass"
+    },
+    "runs": 15,
+    "budget": 150
+   }
+  }
+ }
+}
