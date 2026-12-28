@@ -185,6 +185,7 @@ def _program_name(pid: int) -> str | None:
         output = subprocess.run(command, capture_output=True, text=True, check=True).stdout
         rows = [row for row in csv.reader(output.splitlines()) if len(row) > 1]
         return rows[0][0] if rows else None
-    command = ["ps", "-p", str(pid), "-o", "comm="]
-    name = subprocess.run(command, capture_output=True, text=True).stdout.strip()
-    return name or None
+    command = ["ps", "-p", str(pid), "-o", "stat=", "-o", "comm="]
+    status, _, name = subprocess.run(command, capture_output=True, text=True).stdout.partition(" ")
+    # Z is a zombie: it has ended, but stays listed until the program that started it collects it.
+    return None if status.startswith("Z") else name.strip() or None

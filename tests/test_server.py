@@ -42,6 +42,20 @@ def test_starts_answers_and_stops(root, port):
     assert server.stop(root) is None
 
 
+def test_stops_while_the_starter_still_holds_the_process(root, port, monkeypatch):
+    """On Linux the ended server then stays listed as a zombie. That still counts as stopped."""
+    held, popen = [], server.subprocess.Popen
+
+    def holding_popen(*args, **kwargs):
+        held.append(popen(*args, **kwargs))
+        return held[-1]
+
+    monkeypatch.setattr(server.subprocess, "Popen", holding_popen)
+    state = server.start(root, port=port)
+    assert server.stop(root) == state
+    assert server.running(root) is None
+
+
 def test_starting_twice_keeps_the_same_server(root, port):
     first = server.start(root, port=port)
     assert server.start(root, port=port) == first
