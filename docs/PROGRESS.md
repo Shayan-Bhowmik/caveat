@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** T06 is done. Each run is checked against its expected result and a rules file, with a plain reason for every failure. Next is T07, verdicts.
+**Now:** T07 is done. Caveat turns checked runs into Pass, Block or Unsure, with limits tested on made-up agents. Next is T08.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
@@ -11,7 +11,7 @@
 | T04 | Recording | 27 Dec | Done |
 | T05 | Replay | 28 to 29 Dec | Done |
 | T06 | Checks | 30 Dec | Done |
-| T07 | Verdicts | 31 Dec to 1 Jan | Not started |
+| T07 | Verdicts | 31 Dec to 1 Jan | Done |
 | T08 | The full test command | 2 to 3 Jan | Not started |
 | T09 | Splitting a change into edits | 4 Jan | Not started |
 | T10 | Blame finder | 5 to 8 Jan | Not started |
@@ -82,12 +82,26 @@ Replayed runs of 80 that pass every check, from `bench/results/replay_check.json
 | `shorter_refund_rule` | 68 | 11 | 1 | Refunded 200, not 160, at step 4 |
 | `fixed_window` | 58 | 21 | 1 | Refunded too late, or refused a refund that was allowed, at step 4 |
 
+## Verdicts (T07)
+From `bench/results/simulation.json`, 4,000 made-up test suites per line. Suites have eight cases. One case, which always passed before, gets worse.
+
+| Real drop in that case | Block | Unsure | Pass (missed) |
+| --- | --- | --- | --- |
+| 10 points | 0.0% | 9.1% | 90.9% |
+| 20 points | 3.0% | 40.3% | 56.6% |
+| 30 points | 21.3% | 51.8% | 26.9% |
+| 50 points | 85.0% | 11.3% | 3.7% |
+| 80 points | 100.0% | 0.0% | 0.1% |
+
+When nothing changed, the worst of all the situations tried gave 4.08% false blocks. That agent passed only half of its runs.
+
+**Main weakness:** a case can pass after five clean runs, so many drops of 20 or 30 points are missed. Starting at 10 runs catches more, but takes about twice as long. Use the tuning changes in T13 to decide.
+
 ## To settle later
-- **For T07:** when only one or two runs fail, the first different step can be normal variation. In `shorter_refund_rule`, the one failed `not_arrived` run points to step 2, but its real problem was at step 4
+- **For T08:** `decide()` may need 20 runs of the old agent for a case, but recordings so far have 10
+- **For T08:** show the first different step only for a case that is Block. When one or two runs fail, it can be normal variation
 - **Before T13:** labels use only the final state, but checks also look at steps, inputs and output. A run can end correctly and still fail a check, for example after trying a refund of 0. Decide how to score that, so a correct catch isn't counted as a false alarm
-- **For T07:** decide how a run that left the recording counts. It isn't correct, but it doesn't prove a break either. If many runs leave, the verdict should be Unsure
 - **For T08:** a recording must be refused when the cases or tools changed after it was made. Replay doesn't notice that yet
 - **For T08:** `caveat init` must add `runs/` and `.caveat/` to the user's `.gitignore`
-- **Before T07:** judge each case by itself, not only the total. `shorter_refund_rule` ruins one case completely, but the total falls only from 79 to 70 of 80, which is less than the 20 points in the plan
 - **Before T08:** a harmless edit can still change the usual steps. `reworded_date_rule` made most `already_refunded` runs one step longer. A different step alone must not count as a break
 - **Before T13:** the 20 multi-edit changes are not in the tuning and final split. Decide which are for tuning blame and which are for its final score

@@ -98,3 +98,16 @@
 1. **Why not ask an AI whether the run was good?** It could be wrong, and nobody could check why it decided that. Rules give the same answer every time, and each failure has a reason that can be explained.
 2. **What if someone misspells a rule?** The test stops with an error. A rule about a tool that doesn't exist would never apply, so the test would look fine without checking anything.
 3. **How do you find the step that changed, if agents are random?** I compare how common each action is at each step. An action must become much more or much less common, by at least half of the runs. Small shifts and different wording are ignored.
+
+## T07: Verdicts
+**What was built**
+- A verdict for each case and for the whole test: Pass, Block or Unsure, with a reason
+- A step that adds runs only where the answer is unclear: 5, then 10, then 20
+- A simulation that makes up agents with known pass rates and counts how often the verdict is wrong
+
+**Why:** agents are random, so one failed run doesn't prove a break. The verdict has to separate a real drop from bad luck, and say so when it can't.
+
+**Interview questions**
+1. **Why not just use a 5% test?** One 5% test is wrong 5% of the time when nothing changed. With eight cases, each looked at up to three times, those errors add up. So each case gets a much stricter limit, and a simulation checks that a whole suite stays under 5%.
+2. **What does the tool miss?** Small drops. In a suite of eight cases, a 50-point drop in one case is blocked 85% of the time, but a 30-point drop only 21%. Most of the rest are Unsure, and 27% pass. More runs would catch more, but take longer.
+3. **What happens to a run that left the recording?** Nobody knows how it would have ended. To block, I assume it would have passed. To pass, I assume it would have failed. So an unknown result can only lead to Unsure.

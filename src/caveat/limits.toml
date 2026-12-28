@@ -1,0 +1,8 @@
+# The limits behind every verdict. docs/DECISIONS.md (T07) gives the reasons.
+# After any change, run: python scripts/simulate.py
+
+runs = [5, 10, 20]      # start small, and add runs only while a case is unsure
+drop = 0.20             # a smaller drop in the pass rate never blocks
+chance = 0.025          # Fisher's test must be at or below this, divided by the number of cases
+never_repeats = 4       # runs that must break a "never" rule before it blocks
+lowest_old_rate = 0.50  # an old agent that passes less often than this can't show that all is well
