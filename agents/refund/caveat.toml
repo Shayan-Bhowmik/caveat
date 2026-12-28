@@ -1,0 +1,23 @@
+# Settings for testing the refund agent. Run this from the project folder:
+#   caveat record --config agents/refund/caveat.toml
+
+[agent]
+name = "refund"
+run = "agents.refund.record:run"      # file:function that runs one case
+cases = "agents/refund/cases.json"
+
+[model]
+name = "Qwen3.5-4B"
+
+# reads:   only looks things up
+# changes: does something for real. Refused unless you add --allow-changes
+# fake:    has a stand-in, which is always used instead of the real tool
+[tools]
+find_order = "reads"
+read_policy = "reads"
+check_date = "reads"
+issue_refund = "fake"
+send_message = "fake"
+
+[secrets]
+patterns = []                         # extra patterns to remove, such as 'CUST-\d{6}'

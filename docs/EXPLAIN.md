@@ -57,3 +57,17 @@
 1. **Did anything surprise you?** Yes. I told the agent to read the policy only if unsure, and expected it to break. It didn't, because two later rules still mention the policy. That's why the benchmark measures each change and doesn't trust my guess.
 2. **Why isn't the overall pass rate enough?** One edit took a case from 10 of 10 to 0 of 10, but the total only fell from 79 to 70 of 80. Looking at the total alone could miss it, so each case has to be judged by itself.
 3. **How do you find the step where behaviour changed?** At each step I look at what most runs do. The first step where most old runs do one thing and most new runs do another is reported. Single odd runs are ignored.
+
+## T04: Recording
+**What was built**
+- `caveat record`, which runs the agent on every case and saves each run as a file
+- A session that hands the agent a recorded model and recorded tools. Connecting the refund agent took one new file with 8 lines of code, and the agent itself didn't change
+- `caveat.toml`, which says what each tool may do: only read, change something, or use a fake
+- Secret removal, which every run must pass through before it is saved
+
+**Why:** T05 replays these recordings, so an edited agent can be tested without calling the real tools again.
+
+**Interview questions**
+1. **How do you keep secrets out of the files?** One function saves runs, and it always cleans them first. It looks for known shapes, such as API keys, emails and card numbers, and for fields with names like "password". Tests plant made-up secrets in every place that is saved and then search every file. A secret in an unknown shape can still slip through, so users can add their own patterns.
+2. **Why not replace every email with the same word?** Then two customers would look the same, and replay could give one customer's answer to the other. Each secret gets its own code, made with a random key that stays on the PC.
+3. **What if the agent hides an error from the model server?** The session remembers it and stops the recording. Otherwise a server problem would be saved as the agent's behaviour and spoil the comparison.

@@ -1,12 +1,18 @@
 """The caveat command."""
 
 from importlib.metadata import version
+from pathlib import Path
 from typing import Annotated, NoReturn
 
 import typer
 
 from caveat import doctor as pc
 from caveat import server
+from caveat.model import Model, ModelError
+from caveat.record import changes_message
+from caveat.record import record as record_runs
+from caveat.runs import Run
+from caveat.settings import SettingsError, load_settings
 
 app = typer.Typer(help="Find the edit that broke your AI agent.", no_args_is_help=True)
 model_app = typer.Typer(help="Control the local model server.", no_args_is_help=True)
@@ -48,6 +54,38 @@ def _fail(error: Exception) -> NoReturn:
 
 def _describe(state: server.Running) -> str:
     return f"{state.model} at {state.url}, up to {state.runs_at_once} runs at once"
+
+
+def _show_run(run: Run) -> None:
+    crashed = f", CRASHED: {run.end.error}" if run.end.error else ""
+    typer.echo(
+        f"{run.start.case}, seed {run.start.seed}: {len(run.steps)} steps, {run.tokens} tokens, "
+        f"{run.end.seconds:.1f} s{crashed}"
+    )
+
+
+@app.command()
+def record(
+    runs: Annotated[int, typer.Option(min=1, help="Runs for each case.")] = 5,
+    config: Annotated[Path, typer.Option(help="The settings file.")] = Path("caveat.toml"),
+    allow_changes: Annotated[
+        bool, typer.Option("--allow-changes", help='Let tools marked "changes" really run.')
+    ] = False,
+) -> None:
+    """Save runs of the working agent."""
+    root = pc.project_root()
+    try:
+        settings = load_settings(config)
+        real_changes = [name for name, kind in settings.tools.items() if kind == "changes"]
+        if real_changes and not allow_changes:
+            raise SettingsError(changes_message(real_changes))
+        with server.borrowed(root, settings.model.name) as state:
+            folder = record_runs(
+                settings, Model(state.url), runs, state.runs_at_once, allow_changes, _show_run
+            )
+    except (SettingsError, server.ServerError, ModelError, OSError) as error:
+        _fail(error)
+    typer.echo(f"Saved to {folder}")
 
 
 @model_app.command("start")

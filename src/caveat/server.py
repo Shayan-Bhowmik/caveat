@@ -7,6 +7,8 @@ import signal
 import socket
 import subprocess
 import time
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import NamedTuple
 
@@ -171,6 +173,17 @@ def stop(root: Path) -> Running | None:
         time.sleep(0.2)
     _state_file(root).unlink(missing_ok=True)
     return state
+
+
+@contextmanager
+def borrowed(root: Path, model: str) -> Iterator[Running]:
+    """Uses the model server if it is running. Otherwise starts one and stops it afterwards."""
+    was_running = running(root)
+    try:
+        yield start(root, model)
+    finally:
+        if not was_running:
+            stop(root)
 
 
 def _port_in_use(port: int) -> bool:

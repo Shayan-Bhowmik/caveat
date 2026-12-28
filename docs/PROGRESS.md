@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** T03 is done. One realistic prompt edit clearly breaks the refund agent, and a harmless one doesn't. This is a checkpoint: Shayan decides whether to carry on. Next would be T04, recording.
+**Now:** T04 is done. `caveat record` saves runs of the refund agent, without secrets. Next is T05, replay.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
@@ -8,7 +8,7 @@
 | T01 | Local model | 25 Dec | Done |
 | T02 | Refund agent | 25 to 26 Dec | Done |
 | T03 | Break it by hand | 26 Dec | Done |
-| T04 | Recording | 27 Dec | Not started |
+| T04 | Recording | 27 Dec | Done |
 | T05 | Replay | 28 to 29 Dec | Not started |
 | T06 | Checks | 30 Dec | Not started |
 | T07 | Verdicts | 31 Dec to 1 Jan | Not started |
@@ -61,6 +61,9 @@ Correct runs, 10 for each case. Cases not listed scored 9 or 10 of 10 with every
 | All cases, of 80 | 79 | 80 | 70 | 80 | 61 |
 
 ## To settle later
+- **For T05:** clean the inputs of a live call with the same key before comparing them with a recording. Saved runs hold labels such as `[email:3f9a1c2b]`, not the real value
+- **For T05:** `issue_refund` and `send_message` change the fake shop. If their answer comes from a recording, the shop must still be updated, or the final state will be wrong
+- **For T08:** `caveat init` must add `runs/` and `.caveat/` to the user's `.gitignore`
 - **Before T07:** judge each case by itself, not only the total. `shorter_refund_rule` ruins one case completely, but the total falls only from 79 to 70 of 80, which is less than the 20 points in the plan
 - **Before T08:** a harmless edit can still change the usual steps. `reworded_date_rule` made most `already_refunded` runs one step longer. A different step alone must not count as a break
 - **Before T13:** the 20 multi-edit changes are not in the tuning and final split. Decide which are for tuning blame and which are for its final score

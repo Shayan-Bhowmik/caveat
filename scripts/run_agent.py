@@ -32,13 +32,8 @@ NEEDED = 0.9
 
 @contextmanager
 def local_model(name: str) -> Iterator[Model]:
-    """Uses the model server if it is running. Otherwise starts one and stops it afterwards."""
-    was_running = server.running(ROOT)
-    try:
-        yield Model(server.start(ROOT, name).url)
-    finally:
-        if not was_running:
-            server.stop(ROOT)
+    with server.borrowed(ROOT, name) as state:
+        yield Model(state.url)
 
 
 def run_case(model: Model, case: dict, seed: int, prompt: str) -> dict:

@@ -25,3 +25,10 @@ Earlier choices are in "Decisions so far" in `PLAN.md`.
 | 28 Dec 2026 | T03 | `skip_policy` was planned as a break but broke nothing (80 of 80). It stays in the results, and `fixed_window` was added as its replacement | T13 replaces such changes in the same way. The replacement was chosen after seeing the first three results, and it was the only one tried |
 | 28 Dec 2026 | T03 | The "first different step" needs more than half of the runs on each side to agree | Agents vary their steps even when nothing changed |
 | 28 Dec 2026 | T03 | The hand-made changes are not part of the benchmark | Their results are already known |
+| 28 Dec 2026 | T04 | A tool marked `changes` is refused while recording, unless `--allow-changes` is given | Recording runs the real agent. It must not move money or send emails by accident |
+| 28 Dec 2026 | T04 | Every tool offered to the model must be in `caveat.toml`. A name the model made up goes to the fake, never to the real tools | A forgotten tool could change something for real |
+| 28 Dec 2026 | T04 | A secret becomes a label with a code, such as `[email:3f9a1c2b]`. The code uses a random key in `.caveat/redact.key`, which is never committed | With one label for all emails, replay could mix up two customers. Without the key, a guess can't be checked |
+| 28 Dec 2026 | T04 | Card-like numbers are removed only if their check digit is right | Otherwise long order numbers would be removed too |
+| 28 Dec 2026 | T04 | If the model server or the settings fail, the recording stops. If the agent itself crashes, that is saved as a run | Only the second one is the agent's behaviour |
+| 28 Dec 2026 | T04 | One file for each run. The folder ends in `.part` until every run is saved | A recording that was cut off can't be mistaken for a complete one |
+| 28 Dec 2026 | T04 | Pydantic is now a dependency | It is in the planned stack, and it checks the settings and the run files |
