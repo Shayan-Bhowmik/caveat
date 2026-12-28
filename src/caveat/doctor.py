@@ -7,7 +7,8 @@ import subprocess
 from pathlib import Path
 from typing import NamedTuple
 
-MODELS = ("Qwen3.5-4B", "Qwen3.5-2B")
+from caveat.server import MODELS, find_model, find_server
+
 MIN_FREE_GB = 10  # The two models need about 5 GB, plus room for saved runs.
 
 
@@ -58,15 +59,14 @@ def check_disk(root: Path) -> Check:
 
 
 def check_model(root: Path, name: str) -> Check:
-    files = sorted((root / "models").glob(f"*{name}*.gguf"))
-    if not files:
-        return Check(f"Model {name}", False, f"no {name} .gguf file in {root / 'models'}")
-    return Check(f"Model {name}", True, files[0].name)
+    file = find_model(root, name)
+    if file is None:
+        return Check(f"Model {name}", False, "not downloaded. Run: bash scripts/get_model.sh")
+    return Check(f"Model {name}", True, file.name)
 
 
 def check_server(root: Path) -> Check:
-    folder = root / ".tools" / "llama"
-    files = [path for path in folder.rglob("llama-server*") if path.stem == "llama-server"]
-    if not files:
-        return Check("Model server", False, f"llama-server was not found in {folder}")
-    return Check("Model server", True, str(files[0]))
+    file = find_server(root)
+    if file is None:
+        return Check("Model server", False, "not downloaded. Run: bash scripts/get_llama.sh")
+    return Check("Model server", True, str(file))

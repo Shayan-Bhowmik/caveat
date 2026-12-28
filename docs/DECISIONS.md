@@ -11,3 +11,9 @@ Earlier choices are in "Decisions so far" in `PLAN.md`.
 | 24 Dec 2026 | T00 | Clean-up warns about unpushed work but doesn't refuse | The typed confirmation comes after the warning, so the choice stays with Shayan |
 | 24 Dec 2026 | T00 | The footprint stores names only, never the values of environment variables | Values can be secrets |
 | 24 Dec 2026 | T00 | Only Typer is a dependency so far | Pydantic, httpx and SciPy are added by the tickets that use them |
+| 24 Dec 2026 | T01 | llama.cpp is pinned to build `b13368` with CUDA 13.5 | It is the build behind the stable release v1.2.0. This PC's driver supports CUDA 13.5, and the download is smaller than for CUDA 12.4 |
+| 24 Dec 2026 | T01 | Both models come from unsloth on Hugging Face, at a fixed revision in `models.lock.json` | One publisher has both sizes as Q4_K_M, so 4B and 2B are packed the same way. The download must match the SHA-256 that Hugging Face publishes |
+| 24 Dec 2026 | T01 | 8,192 tokens of context per run, three runs at once, on port 8712 | It fits: on 28 December the 4B model peaked at 3,495 MB, under the 4 GB aim. Three at once gave 127.2 tokens a second in total, against 54.0 for one |
+| 24 Dec 2026 | T01 | The server may not change its own settings to fit the card (`--fit off`) | Old and new agents must run under the same settings. If the card is too full, starting fails with a message |
+| 24 Dec 2026 | T01 | The server's extra prompt cache is off (`--cache-ram 0`) | By default it can take 8 GB of this PC's 16 GB memory |
+| 24 Dec 2026 | T01 | A tool call is valid when it names a real tool and has exactly its fields with the right types. Picking the expected tool is counted separately | The ticket asks for valid calls. Mixing the two would hide which one is the problem |

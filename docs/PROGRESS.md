@@ -1,11 +1,11 @@
 # Progress
 
-**Now:** T00 is done and pushed. All 17 tests pass on this PC, and GitHub Actions is green on Windows and Linux. Next is T01, the local model.
+**Now:** T01 is done. Both models run on this PC. Next is T02, the refund agent.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
 | T00 | Project setup | 24 Dec | Done |
-| T01 | Local model | 25 Dec | Not started |
+| T01 | Local model | 25 Dec | Done |
 | T02 | Refund agent | 25 to 26 Dec | Not started |
 | T03 | Break it by hand | 26 Dec | Not started |
 | T04 | Recording | 27 Dec | Not started |
@@ -34,12 +34,15 @@
 ## Speeds measured on this PC
 | What | Result | Measured in |
 | --- | --- | --- |
-| Model speed with 1, 2 and 3 runs at once | not measured yet | T01 |
-| Graphics memory used by the model | not measured yet | T01 |
-| Valid tool calls out of 50 | not measured yet | T01 |
+| 4B model speed with 1, 2 and 3 runs at once | 54.0, 96.8 and 127.2 tokens a second in total | T01 |
+| 2B model speed with 1, 2 and 3 runs at once | 106.3, 179.4 and 238.1 tokens a second in total | T01 |
+| Graphics memory used by the model, at its peak | 4B: 3,495 MB. 2B: 1,745 MB | T01 |
+| Valid tool calls out of 50 | 4B: 50. 2B: 50 | T01 |
+| Expected tool picked, out of 50 | 4B: 50. 2B: 48 | T01 |
 | Time per agent run | not measured yet | T03 |
 | Estimated time for the whole benchmark | not measured yet | T03 |
 
+T01 numbers were measured on 28 December 2026 and come from `bench/results/speed_Qwen3.5-4B.json` and `speed_Qwen3.5-2B.json`. They use short prompts, so real agent runs may be slower.
+
 ## To settle later
 - **Before T13:** the 20 multi-edit changes are not in the tuning and final split. Decide which are for tuning blame and which are for its final score
-- **T01:** on 24 December, other apps were using 1.7 GB of the 6.1 GB graphics memory. Check that three runs at once still fit

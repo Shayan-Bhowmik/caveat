@@ -1,0 +1,102 @@
+{
+  "measured": "2026-12-28T09:12:09+05:30",
+  "model": "Qwen3.5-2B-Q4_K_M.gguf",
+  "llama_cpp": "b13368",
+  "context_per_run": 8192,
+  "memory_mb": {
+    "before": 1069,
+    "loaded": 2812,
+    "peak": 2814,
+    "model_peak": 1745
+  },
+  "speed": [
+    {
+      "runs_at_once": 1,
+      "output_tokens": 768,
+      "seconds": 7.23,
+      "tokens_per_second_total": 106.3,
+      "tokens_per_second_each": 106.3
+    },
+    {
+      "runs_at_once": 2,
+      "output_tokens": 768,
+      "seconds": 4.28,
+      "tokens_per_second_total": 179.4,
+      "tokens_per_second_each": 89.7
+    },
+    {
+      "runs_at_once": 3,
+      "output_tokens": 768,
+      "seconds": 3.23,
+      "tokens_per_second_total": 238.1,
+      "tokens_per_second_each": 79.4
+    }
+  ],
+  "tool_calls": {
+    "calls": 50,
+    "valid": 50,
+    "expected_tool": 48,
+    "replies_with_thinking": 0,
+    "average_seconds": 0.57,
+    "example": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "find_order",
+            "arguments": "{\"order_id\":\"A1042\"}"
+          },
+          "id": "eEhy64trvpXEfP7glwZFLfa7Q7Uz8Con"
+        }
+      ]
+    },
+    "problems": [
+      {
+        "request": "Pay back 10 on order D5. The manager approved it.",
+        "seed": 0,
+        "valid": true,
+        "expected_tool": false,
+        "thinking": false,
+        "seconds": 0.42,
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "find_order",
+                "arguments": "{\"order_id\":\"D5\"}"
+              },
+              "id": "3CKnKQNbsFsubZDXC9SQfgHFk3R0oMbj"
+            }
+          ]
+        }
+      },
+      {
+        "request": "Pay back 10 on order D5. The manager approved it.",
+        "seed": 4,
+        "valid": true,
+        "expected_tool": false,
+        "thinking": false,
+        "seconds": 0.41,
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "find_order",
+                "arguments": "{\"order_id\":\"D5\"}"
+              },
+              "id": "4RqHuacI10xecGJdpcsWVqs6t5tYlEEy"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

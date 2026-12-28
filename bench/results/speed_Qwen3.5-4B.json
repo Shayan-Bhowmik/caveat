@@ -1,0 +1,57 @@
+{
+  "measured": "2026-12-28T09:11:07+05:30",
+  "model": "Qwen3.5-4B-Q4_K_M.gguf",
+  "llama_cpp": "b13368",
+  "context_per_run": 8192,
+  "memory_mb": {
+    "before": 1264,
+    "loaded": 4757,
+    "peak": 4759,
+    "model_peak": 3495
+  },
+  "speed": [
+    {
+      "runs_at_once": 1,
+      "output_tokens": 768,
+      "seconds": 14.23,
+      "tokens_per_second_total": 54.0,
+      "tokens_per_second_each": 54.0
+    },
+    {
+      "runs_at_once": 2,
+      "output_tokens": 768,
+      "seconds": 7.93,
+      "tokens_per_second_total": 96.8,
+      "tokens_per_second_each": 48.4
+    },
+    {
+      "runs_at_once": 3,
+      "output_tokens": 768,
+      "seconds": 6.04,
+      "tokens_per_second_total": 127.2,
+      "tokens_per_second_each": 42.4
+    }
+  ],
+  "tool_calls": {
+    "calls": 50,
+    "valid": 50,
+    "expected_tool": 50,
+    "replies_with_thinking": 0,
+    "average_seconds": 1.22,
+    "example": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "find_order",
+            "arguments": "{\"order_id\":\"A1042\"}"
+          },
+          "id": "KN84kg6oagr9nyVuQrRS1VynMGAHrc9D"
+        }
+      ]
+    },
+    "problems": []
+  }
+}
