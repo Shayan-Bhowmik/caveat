@@ -87,7 +87,9 @@ def test_runs_that_left_never_cause_a_pass_or_a_block():
     assert one("lllll", "ppppp").verdict == "unsure"
     assert one("ppppp", "ppppl").verdict == "unsure"
     assert one("lllll", "fffff").verdict == "unsure"
-    assert "0 of 5 (5 left the recording) now" in one("ppppp", "lllll").reason
+    unknown = one("ppppp", "lllll").reason
+    assert "0 of 5 (5 left the recording) now. Too many runs left the recording to tell" in unknown
+    assert "could be a real drop or chance" in one("ppppp", "ppppf").reason
     # One in ten can't hide a big drop, and a clear break stays clear.
     assert one("p" * 10, "p" * 9 + "l").verdict == "pass"
     assert one("p" * 10, "f" * 9 + "l").verdict == "block"
@@ -95,6 +97,13 @@ def test_runs_that_left_never_cause_a_pass_or_a_block():
 
 def test_an_old_agent_that_mostly_fails_proves_nothing():
     assert one("pffff", "ppppp").verdict == "unsure"
+    assert "fails too often" in one("pffff", "ppppp").reason
+
+
+def test_a_recording_that_is_too_small_is_not_blamed_on_the_agent():
+    small = one("pllll", "pllll")
+    assert small.verdict == "unsure"
+    assert "Record more runs" in small.reason
 
 
 def script(**cases):

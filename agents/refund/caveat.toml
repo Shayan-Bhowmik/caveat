@@ -1,11 +1,12 @@
-# Settings for testing the refund agent. Run this from the project folder:
-#   caveat record --config agents/refund/caveat.toml
+# Settings for testing the refund agent. Run caveat from the project's main folder.
+# If this file is in another folder, add for example: --config agents/refund/caveat.toml
 
 [agent]
 name = "refund"
 run = "agents.refund.record:run"      # file:function that runs one case
 cases = "agents/refund/cases.json"
 rules = "agents/refund/rules.toml"
+files = ["agents/refund"]             # everything the agent is made of
 
 [model]
 name = "Qwen3.5-4B"

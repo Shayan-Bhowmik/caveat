@@ -154,7 +154,11 @@ def _judge_case(
     if new.broke_never:
         return "unsure", f'a "never" rule was broken in {new.broke_never} of {new.runs} runs'
     if old.passed / old.runs < limits.lowest_old_rate:
+        if (old.passed + old.left) / old.runs >= limits.lowest_old_rate:
+            return "unsure", f"{rates}. Too many runs left the recording. Record more runs per case"
         return "unsure", f"{rates}. The old agent fails too often to compare with"
     if _drop(old.passed + old.left, new.passed, old.runs) >= limits.drop:
+        if _drop(old.passed, new_best, old.runs) < limits.drop:  # Only unknown runs are in the way.
+            return "unsure", f"{rates}. Too many runs left the recording to tell"
         return "unsure", f"{rates}. That could be a real drop or chance"
     return "pass", rates

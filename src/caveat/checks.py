@@ -81,6 +81,26 @@ class Rules(Section):
         return names | {rule.before for rule in self.never if rule.before}
 
 
+def missing_rules(old: Rules, new: Rules) -> list[str]:
+    """The old rules that are gone or different. Extra rules are fine."""
+    kept = set(_in_words(new))
+    return [rule for rule in _in_words(old) if rule not in kept]
+
+
+def _in_words(rules: Rules) -> Iterator[str]:
+    yield from (f"must call {rule.call}" for rule in rules.must)
+    for rule in rules.never:
+        ending = f" before {rule.before}" if rule.before else ""
+        ending += f" more than {_times(rule.more_than)}" if rule.more_than else ""
+        yield f"never call {rule.call}{ending}"
+    parts = {"output": rules.output, "limits": rules.limits}
+    for tool, fields in rules.inputs.items():
+        parts |= {f"{tool} {field}": rule for field, rule in fields.items()}
+    for name, part in parts.items():
+        for key, value in part.model_dump(exclude_none=True).items():
+            yield f"{name}: {key} = {value}"
+
+
 @dataclass(frozen=True)
 class Failure:
     check: str

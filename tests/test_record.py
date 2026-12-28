@@ -9,10 +9,11 @@ from types import SimpleNamespace
 import pytest
 from typer.testing import CliRunner
 
-from caveat import cli, server
+from caveat import cli, runs, server
 from caveat.model import ModelError, ScriptedModel, text_reply, tool_reply
 from caveat.record import Session, load_agent, record, run_once
 from caveat.redact import Redactor
+from caveat.replay import replay
 from caveat.runs import RunFileError, load_run, save_run
 from caveat.settings import Settings, SettingsError, load_cases, load_settings
 
@@ -255,7 +256,14 @@ def test_command(project, monkeypatch):
     monkeypatch.setenv("CAVEAT", str(project))
     state = SimpleNamespace(url="http://unused", runs_at_once=2)
     monkeypatch.setattr(server, "borrowed", lambda root, model: nullcontext(state))
-    monkeypatch.setattr(cli, "Model", lambda url: EveryRun(text_reply("ok")))
+    model = EveryRun(text_reply("ok"))
+    monkeypatch.setattr(cli, "Model", lambda url: model)
+
+    def replay_here(version, folder, *, recording, seeds, at_once, **other):
+        """Another process couldn't use the made-up model. tests/test_suite.py covers that part."""
+        replay(version.settings, model, recording, folder, seeds, at_once)
+
+    monkeypatch.setattr(cli, "run_version", replay_here)
     run = CliRunner().invoke
     missing = run(cli.app, ["record"])
     assert missing.exit_code == 3
@@ -329,3 +337,25 @@ def test_refund_agent_records_with_under_10_changed_lines(monkeypatch):
     assert run.end.final_state == case["expected"]
     tools = [(step.name, step.source) for step in run.steps if step.type == "tool"]
     assert tools == [("find_order", "real"), ("issue_refund", "fake"), ("send_message", "fake")]
+
+
+def test_moving_waits_while_windows_refuses(tmp_path, monkeypatch):
+    waited, real = [], Path.replace
+    (tmp_path / "a").write_text("x")
+
+    def busy_twice(self, target):
+        if len(waited) < 2:
+            raise PermissionError("busy")
+        return real(self, target)
+
+    monkeypatch.setattr(Path, "replace", busy_twice)
+    monkeypatch.setattr(runs.time, "sleep", waited.append)
+    runs.move(tmp_path / "a", tmp_path / "b")
+    assert (tmp_path / "b").read_text() == "x"
+    waited.clear()
+    monkeypatch.setattr(
+        Path, "replace", lambda self, target: (_ for _ in ()).throw(PermissionError)
+    )
+    with pytest.raises(PermissionError):
+        runs.move(tmp_path / "b", tmp_path / "a")
+    assert len(waited) == 4

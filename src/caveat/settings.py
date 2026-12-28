@@ -29,6 +29,7 @@ class Agent(Section):
     run: str = Field(pattern=r"^[\w.]+:\w+$")
     cases: Path
     rules: Path | None = None
+    files: list[Path] = []  # What makes up the agent. Default: the folder of caveat.toml.
 
 
 class ModelChoice(Section):

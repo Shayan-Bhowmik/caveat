@@ -82,7 +82,7 @@
 **Why:** an edited agent can be tested again and again without sending emails or paying money, and both versions get the same answers to the same questions.
 
 **Interview questions**
-1. **How do you know that replay never makes something up?** There are only two places an answer can come from: a saved run or the developer's own fake. Without either, the run stops. The real tools are dropped when the session starts, so no code can call them. A test tries many calls and checks where each answer came from.
+1. **How do you know that replay never makes something up?** There are only two places an answer can come from: a saved run or the developer's own fake. Without either, the run stops. The real tools are dropped when the session starts, so a call through the session can't reach them. T08 adds a guard for agents that go around the session. A test tries many calls and checks where each answer came from.
 2. **What if the agent catches the stop signal?** The signal isn't a normal error, so `except Exception` doesn't catch it. Even if the agent catches everything, the session remembers and marks the run.
 3. **Why run the fake when you already have a recorded answer?** The fake is where refunds and messages are kept. If it were skipped, the final state would miss them. It also notices when an earlier step was different, so the recorded answer no longer fits.
 
@@ -111,3 +111,20 @@
 1. **Why not just use a 5% test?** One 5% test is wrong 5% of the time when nothing changed. With eight cases, each looked at up to three times, those errors add up. So each case gets a much stricter limit, and a simulation checks that a whole suite stays under 5%.
 2. **What does the tool miss?** Small drops. In a suite of eight cases, a 50-point drop in one case is blocked 85% of the time, but a 30-point drop only 21%. Most of the rest are Unsure, and 27% pass. More runs would catch more, but take longer.
 3. **What happens to a run that left the recording?** Nobody knows how it would have ended. To block, I assume it would have passed. To pass, I assume it would have failed. So an unknown result can only lead to Unsure.
+
+## T08: The full test command
+**What was built**
+- `caveat test`: runs the old and the new agent against the same recording, and says Pass, Block or Unsure, with the step and the reason
+- `caveat.lock`: the verdict, with a fingerprint of every tested file. `caveat verify` fails if one of them changed later
+- `caveat init`: a starter project with the refund agent
+- A release file for GitHub, which can publish to PyPI without a stored password
+- After a strict review: a guard that stops real actions during a test, and an error if a recorded case or rule was removed
+
+**Why:** the parts from T04 to T07 are only useful when one command joins them. The lock lets GitHub check that a result belongs to the code, without needing a graphics card.
+
+**Interview questions**
+1. **How do you run two versions of the same agent?** Each version gets a copy of its files and its own process. In one process, the second version would get the modules of the first, and the test would compare an agent with itself.
+2. **Can someone cheat with `caveat.lock`?** Yes, it's a text file, so someone could edit it by hand. It catches mistakes, such as forgetting to test again after an edit. It isn't a security check, and the README should say so.
+3. **What can this test not see?** A change inside a tool that only looks things up. Its answers come from the recording, so the new code never runs. Caveat shows a note when code changed, and recording again covers it.
+4. **What if the changed agent calls a real tool directly?** During a test, Python reports network connections, other programs and file changes before they happen, and Caveat stops them. If the agent answers a tool call without the session, the run stops and counts as unknown, which counts against a Pass. This catches mistakes. It isn't a sandbox against someone who tries to get around it.
+5. **What was wrong with your first practice result?** The labels and the tests used the same seeds, so Caveat mostly judged the runs that had decided the label. I kept that result, wrote down why it was too kind, and gave the labels their own seeds.

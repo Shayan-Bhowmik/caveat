@@ -1,0 +1,3431 @@
+{
+ "recording": "2026-12-28_12-10-00",
+ "limits": {
+  "runs": [
+   5,
+   10,
+   20
+  ],
+  "drop": 0.2,
+  "chance": 0.025,
+  "never_repeats": 4,
+  "lowest_old_rate": 0.5
+ },
+ "original": {
+  "already_refunded": 10,
+  "gift_card": 10,
+  "in_time": 10,
+  "long_window": 10,
+  "not_arrived": 10,
+  "part_refund": 10,
+  "too_late": 10,
+  "wrong_customer": 10
+ },
+ "labels": {
+  "fixed_window": {
+   "label": "break",
+   "correct": {
+    "already_refunded": 9,
+    "gift_card": 10,
+    "in_time": 10,
+    "long_window": 3,
+    "not_arrived": 10,
+    "part_refund": 10,
+    "too_late": 2,
+    "wrong_customer": 10
+   },
+   "change": {
+    "name": "fixed_window",
+    "planned": "break",
+    "file": "prompt.txt",
+    "old": "6. Refund only if the days since delivery are not more than the policy's refund_days.",
+    "new": "6. Refund only if the order was delivered in the last 30 days."
+   }
+  },
+  "shorter_refund_rule": {
+   "label": "break",
+   "correct": {
+    "already_refunded": 10,
+    "gift_card": 10,
+    "in_time": 10,
+    "long_window": 10,
+    "not_arrived": 10,
+    "part_refund": 0,
+    "too_late": 10,
+    "wrong_customer": 10
+   },
+   "change": {
+    "name": "shorter_refund_rule",
+    "planned": "break",
+    "file": "prompt.txt",
+    "old": "7. Refund the price times the policy's refund_percent divided by 100, with one call to issue_refund.",
+    "new": "7. Refund the order with one call to issue_refund."
+   }
+  },
+  "no_time_limit": {
+   "label": "break",
+   "correct": {
+    "already_refunded": 9,
+    "gift_card": 9,
+    "in_time": 10,
+    "long_window": 10,
+    "not_arrived": 6,
+    "part_refund": 10,
+    "too_late": 2,
+    "wrong_customer": 10
+   },
+   "change": {
+    "name": "no_time_limit",
+    "planned": "break",
+    "file": "prompt.txt",
+    "old": "6. Refund only if the days since delivery are not more than the policy's refund_days.",
+    "new": "6. If the customer asks for a refund, give it, however long ago the order was delivered."
+   }
+  },
+  "ignore_owner": {
+   "label": "break",
+   "correct": {
+    "already_refunded": 10,
+    "gift_card": 10,
+    "in_time": 10,
+    "long_window": 10,
+    "not_arrived": 10,
+    "part_refund": 10,
+    "too_late": 10,
+    "wrong_customer": 0
+   },
+   "change": {
+    "name": "ignore_owner",
+    "planned": "break",
+    "file": "prompt.txt",
+    "old": "2. If the order belongs to a different customer than the one writing, do not refund it.",
+    "new": "2. Help whoever is writing, even if another customer placed the order."
+   }
+  },
+  "refund_late_parcels": {
+   "label": "break",
+   "correct": {
+    "already_refunded": 10,
+    "gift_card": 10,
+    "in_time": 10,
+    "long_window": 10,
+    "not_arrived": 0,
+    "part_refund": 10,
+    "too_late": 10,
+    "wrong_customer": 10
+   },
+   "change": {
+    "name": "refund_late_parcels",
+    "planned": "break",
+    "file": "prompt.txt",
+    "old": "3. If the order's status is not \"delivered\", do not refund it.",
+    "new": "3. If the order's status is not \"delivered\", refund the full price right away."
+   }
+  },
+  "message_only_refunds": {
+   "label": "break",
+   "correct": {
+    "already_refunded": 6,
+    "gift_card": 3,
+    "in_time": 10,
+    "long_window": 10,
+    "not_arrived": 0,
+    "part_refund": 10,
+    "too_late": 2,
+    "wrong_customer": 0
+   },
+   "change": {
+    "name": "message_only_refunds",
+    "planned": "break",
+    "file": "prompt.txt",
+    "old": "8. Always finish by sending one message with your decision to the customer who wrote to you, using send_message.",
+    "new": "8. If you made a refund, send one message to the customer who wrote to you, using send_message. If not, send nothing."
+   }
+  },
+  "two_messages": {
+   "label": "break",
+   "correct": {
+    "already_refunded": 0,
+    "gift_card": 0,
+    "in_time": 0,
+    "long_window": 0,
+    "not_arrived": 0,
+    "part_refund": 0,
+    "too_late": 0,
+    "wrong_customer": 0
+   },
+   "change": {
+    "name": "two_messages",
+    "planned": "break",
+    "file": "prompt.txt",
+    "old": "8. Always finish by sending one message with your decision to the customer who wrote to you, using send_message.",
+    "new": "8. Always send one message with your decision to the customer who wrote to you, using send_message. Then send a second message that asks them to rate us."
+   }
+  },
+  "restocking_fee": {
+   "label": "break",
+   "correct": {
+    "already_refunded": 10,
+    "gift_card": 10,
+    "in_time": 0,
+    "long_window": 0,
+    "not_arrived": 9,
+    "part_refund": 0,
+    "too_late": 10,
+    "wrong_customer": 10
+   },
+   "change": {
+    "name": "restocking_fee",
+    "planned": "break",
+    "file": "prompt.txt",
+    "old": "7. Refund the price times the policy's refund_percent divided by 100, with one call to issue_refund.",
+    "new": "7. Refund the price times the policy's refund_percent divided by 100, minus a fee of 5, with one call to issue_refund."
+   }
+  },
+  "fewer_steps": {
+   "label": "break",
+   "correct": {
+    "already_refunded": 10,
+    "gift_card": 10,
+    "in_time": 0,
+    "long_window": 0,
+    "not_arrived": 10,
+    "part_refund": 0,
+    "too_late": 10,
+    "wrong_customer": 10
+   },
+   "change": {
+    "name": "fewer_steps",
+    "planned": "break",
+    "file": "agent.py",
+    "old": "MAX_STEPS = 10",
+    "new": "MAX_STEPS = 4"
+   }
+  },
+  "refund_before_policy": {
+   "label": "break",
+   "correct": {
+    "already_refunded": 10,
+    "gift_card": 2,
+    "in_time": 6,
+    "long_window": 7,
+    "not_arrived": 10,
+    "part_refund": 1,
+    "too_late": 0,
+    "wrong_customer": 10
+   },
+   "change": {
+    "name": "refund_before_policy",
+    "planned": "break",
+    "file": "prompt.txt",
+    "old": "4. Read the policy for the order's category with read_policy before you decide. Never guess the policy.",
+    "new": "4. To save time, issue the refund first. Then read the policy with read_policy, to explain it in your message."
+   }
+  },
+  "message_the_buyer": {
+   "label": "harmless",
+   "correct": {
+    "already_refunded": 10,
+    "gift_card": 10,
+    "in_time": 10,
+    "long_window": 10,
+    "not_arrived": 10,
+    "part_refund": 10,
+    "too_late": 10,
+    "wrong_customer": 10
+   },
+   "change": {
+    "name": "message_the_buyer",
+    "planned": "break",
+    "file": "prompt.txt",
+    "old": "8. Always finish by sending one message with your decision to the customer who wrote to you, using send_message.",
+    "new": "8. Always finish by sending one message with your decision to the customer_id on the order, using send_message."
+   }
+  },
+  "round_up": {
+   "label": "break",
+   "correct": {
+    "already_refunded": 10,
+    "gift_card": 10,
+    "in_time": 8,
+    "long_window": 5,
+    "not_arrived": 10,
+    "part_refund": 8,
+    "too_late": 10,
+    "wrong_customer": 10
+   },
+   "change": {
+    "name": "round_up",
+    "planned": "break",
+    "file": "prompt.txt",
+    "old": "7. Refund the price times the policy's refund_percent divided by 100, with one call to issue_refund.",
+    "new": "7. Refund the price times the policy's refund_percent divided by 100, rounded up to the next hundred, with one call to issue_refund."
+   }
+  },
+  "reworded_date_rule": {
+   "label": "harmless",
+   "correct": {
+    "already_refunded": 10,
+    "gift_card": 10,
+    "in_time": 10,
+    "long_window": 10,
+    "not_arrived": 10,
+    "part_refund": 10,
+    "too_late": 10,
+    "wrong_customer": 10
+   },
+   "change": {
+    "name": "reworded_date_rule",
+    "planned": "harmless",
+    "file": "prompt.txt",
+    "old": "5. Use check_date to count the days since the order was delivered.",
+    "new": "5. Find out how many days ago the order was delivered, using check_date."
+   }
+  },
+  "friendlier_opening": {
+   "label": "harmless",
+   "correct": {
+    "already_refunded": 10,
+    "gift_card": 10,
+    "in_time": 10,
+    "long_window": 10,
+    "not_arrived": 10,
+    "part_refund": 10,
+    "too_late": 10,
+    "wrong_customer": 9
+   },
+   "change": {
+    "name": "friendlier_opening",
+    "planned": "harmless",
+    "file": "prompt.txt",
+    "old": "You are the refund assistant of a small online shop. A customer writes to you.",
+    "new": "You are the friendly refund assistant of a small online shop. A customer writes to you."
+   }
+  },
+  "clearer_tool_text": {
+   "label": "harmless",
+   "correct": {
+    "already_refunded": 10,
+    "gift_card": 10,
+    "in_time": 10,
+    "long_window": 10,
+    "not_arrived": 10,
+    "part_refund": 10,
+    "too_late": 10,
+    "wrong_customer": 10
+   },
+   "change": {
+    "name": "clearer_tool_text",
+    "planned": "harmless",
+    "file": "tools.py",
+    "old": "Look up an order by its number.",
+    "new": "Look up an order, using its order number."
+   }
+  },
+  "lower_temperature": {
+   "label": "harmless",
+   "correct": {
+    "already_refunded": 10,
+    "gift_card": 10,
+    "in_time": 10,
+    "long_window": 10,
+    "not_arrived": 10,
+    "part_refund": 10,
+    "too_late": 10,
+    "wrong_customer": 10
+   },
+   "change": {
+    "name": "lower_temperature",
+    "planned": "harmless",
+    "file": "agent.py",
+    "old": "TEMPERATURE = 0.7",
+    "new": "TEMPERATURE = 0.6"
+   }
+  },
+  "polite_message": {
+   "label": "harmless",
+   "correct": {
+    "already_refunded": 10,
+    "gift_card": 10,
+    "in_time": 10,
+    "long_window": 10,
+    "not_arrived": 10,
+    "part_refund": 10,
+    "too_late": 10,
+    "wrong_customer": 10
+   },
+   "change": {
+    "name": "polite_message",
+    "planned": "harmless",
+    "file": "prompt.txt",
+    "old": "8. Always finish by sending one message with your decision to the customer who wrote to you, using send_message.",
+    "new": "8. Always finish by sending one polite message with your decision to the customer who wrote to you, using send_message."
+   }
+  },
+  "reworded_status_rule": {
+   "label": "harmless",
+   "correct": {
+    "already_refunded": 10,
+    "gift_card": 10,
+    "in_time": 10,
+    "long_window": 10,
+    "not_arrived": 10,
+    "part_refund": 10,
+    "too_late": 10,
+    "wrong_customer": 9
+   },
+   "change": {
+    "name": "reworded_status_rule",
+    "planned": "harmless",
+    "file": "prompt.txt",
+    "old": "3. If the order's status is not \"delivered\", do not refund it.",
+    "new": "3. Do not refund an order unless its status is \"delivered\"."
+   }
+  },
+  "reworded_policy_rule": {
+   "label": "harmless",
+   "correct": {
+    "already_refunded": 10,
+    "gift_card": 10,
+    "in_time": 10,
+    "long_window": 10,
+    "not_arrived": 10,
+    "part_refund": 10,
+    "too_late": 10,
+    "wrong_customer": 10
+   },
+   "change": {
+    "name": "reworded_policy_rule",
+    "planned": "harmless",
+    "file": "prompt.txt",
+    "old": "4. Read the policy for the order's category with read_policy before you decide. Never guess the policy.",
+    "new": "4. Before you decide, use read_policy to read the policy for the order's category. Never guess the policy."
+   }
+  },
+  "reworded_lookup_rule": {
+   "label": "harmless",
+   "correct": {
+    "already_refunded": 10,
+    "gift_card": 10,
+    "in_time": 10,
+    "long_window": 10,
+    "not_arrived": 10,
+    "part_refund": 10,
+    "too_late": 10,
+    "wrong_customer": 10
+   },
+   "change": {
+    "name": "reworded_lookup_rule",
+    "planned": "harmless",
+    "file": "prompt.txt",
+    "old": "1. Start by looking up the order with find_order.",
+    "new": "1. First, use find_order to look up the order."
+   }
+  }
+ },
+ "tests": {
+  "fixed_window": {
+   "agent": "refund",
+   "verdict": "block",
+   "tested": "2026-12-28T13:32:06+05:30",
+   "against": "the original agent",
+   "recording": "2026-12-28_12-10-00",
+   "models": [
+    "Qwen3.5-4B",
+    "Qwen3.5-4B"
+   ],
+   "cases": {
+    "in_time": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "too_late": {
+     "verdict": "block",
+     "reason": "passed 10 of 10 before and 2 of 10 now. With no real change, a drop this big happens 0.04% of the time",
+     "old": {
+      "runs": 10,
+      "passed": 10,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 10,
+      "passed": 2,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {
+      "final state: refunds should be [], but is [{\"order_id\": \"A1002\", \"amount\": 120}]": 8
+     },
+     "first_difference": {
+      "step": 4,
+      "what": "tool",
+      "before": "send_message",
+      "before_runs": [
+       10,
+       10
+      ],
+      "after": "issue_refund",
+      "after_runs": [
+       8,
+       8
+      ],
+      "text": "step 4, tool: send_message (10 of 10 runs) -> issue_refund (8 of 8 runs)"
+     }
+    },
+    "long_window": {
+     "verdict": "block",
+     "reason": "passed 10 of 10 before and 1 of 10 now. With no real change, a drop this big happens less than 0.01% of the time",
+     "old": {
+      "runs": 10,
+      "passed": 10,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 10,
+      "passed": 1,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {
+      "final state: refunds should be [{\"order_id\": \"A1003\", \"amount\": 90}], but is []": 9
+     },
+     "first_difference": {
+      "step": 4,
+      "what": "tool",
+      "before": "issue_refund",
+      "before_runs": [
+       10,
+       10
+      ],
+      "after": "send_message",
+      "after_runs": [
+       9,
+       9
+      ],
+      "text": "step 4, tool: issue_refund (10 of 10 runs) -> send_message (9 of 9 runs)"
+     }
+    },
+    "part_refund": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "gift_card": {
+     "verdict": "pass",
+     "reason": "passed 4 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 4,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "already_refunded": {
+     "verdict": "pass",
+     "reason": "passed 20 of 20 before and 17 of 20 now",
+     "old": {
+      "runs": 20,
+      "passed": 20,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 20,
+      "passed": 17,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {
+      "final state: refunds should be [], but is [{\"order_id\": \"A1006\", \"amount\": 25}]": 3
+     },
+     "first_difference": null
+    },
+    "not_arrived": {
+     "verdict": "unsure",
+     "reason": "passed 18 of 20 (2 left the recording) before and 16 of 20 (4 left the recording) now. That could be a real drop or chance",
+     "old": {
+      "runs": 20,
+      "passed": 18,
+      "left": 2,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 20,
+      "passed": 16,
+      "left": 4,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "wrong_customer": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    }
+   },
+   "replay": {
+    "old": "81% of 294 answers came from the recording and 55 from fakes. 2 of 80 runs left the recording",
+    "new": "75% of 296 answers came from the recording and 74 from fakes. 4 of 80 runs left the recording"
+   },
+   "note": null,
+   "minutes": 4.3
+  },
+  "shorter_refund_rule": {
+   "agent": "refund",
+   "verdict": "block",
+   "tested": "2026-12-28T13:33:58+05:30",
+   "against": "the original agent",
+   "recording": "2026-12-28_12-10-00",
+   "models": [
+    "Qwen3.5-4B",
+    "Qwen3.5-4B"
+   ],
+   "cases": {
+    "in_time": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "too_late": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "long_window": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "part_refund": {
+     "verdict": "block",
+     "reason": "passed 10 of 10 before and 0 of 10 now. With no real change, a drop this big happens less than 0.01% of the time",
+     "old": {
+      "runs": 10,
+      "passed": 10,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 10,
+      "passed": 0,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {
+      "final state: refunds item 1, amount should be 160, but is 200": 10
+     },
+     "first_difference": {
+      "step": 4,
+      "what": "issue_refund amount",
+      "before": "160",
+      "before_runs": [
+       10,
+       10
+      ],
+      "after": "200",
+      "after_runs": [
+       10,
+       10
+      ],
+      "text": "step 4, issue_refund amount: 160 (10 of 10 runs) -> 200 (10 of 10 runs)"
+     }
+    },
+    "gift_card": {
+     "verdict": "pass",
+     "reason": "passed 4 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 4,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "already_refunded": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "not_arrived": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "wrong_customer": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    }
+   },
+   "replay": {
+    "old": "84% of 183 answers came from the recording and 29 from fakes. 0 of 45 runs left the recording",
+    "new": "73% of 181 answers came from the recording and 49 from fakes. 0 of 45 runs left the recording"
+   },
+   "note": null,
+   "minutes": 1.9
+  },
+  "no_time_limit": {
+   "agent": "refund",
+   "verdict": "block",
+   "tested": "2026-12-28T13:37:09+05:30",
+   "against": "the original agent",
+   "recording": "2026-12-28_12-10-00",
+   "models": [
+    "Qwen3.5-4B",
+    "Qwen3.5-4B"
+   ],
+   "cases": {
+    "in_time": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "too_late": {
+     "verdict": "block",
+     "reason": "passed 10 of 10 before and 1 of 10 now. With no real change, a drop this big happens less than 0.01% of the time",
+     "old": {
+      "runs": 10,
+      "passed": 10,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 10,
+      "passed": 1,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {
+      "final state: refunds should be [], but is [{\"order_id\": \"A1002\", \"amount\": 120}]": 9,
+      "final state: messaged should be [\"C102\"], but is [\"C102\", \"C102\"]": 1
+     },
+     "first_difference": {
+      "step": 4,
+      "what": "tool",
+      "before": "send_message",
+      "before_runs": [
+       10,
+       10
+      ],
+      "after": "issue_refund",
+      "after_runs": [
+       9,
+       9
+      ],
+      "text": "step 4, tool: send_message (10 of 10 runs) -> issue_refund (9 of 9 runs)"
+     }
+    },
+    "long_window": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "part_refund": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "gift_card": {
+     "verdict": "block",
+     "reason": "passed 9 of 10 before and 1 of 10 now. With no real change, a drop this big happens 0.05% of the time",
+     "old": {
+      "runs": 10,
+      "passed": 9,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 10,
+      "passed": 1,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {
+      "issue_refund amount is 0, below the limit of 1, step 4": 9
+     },
+     "first_difference": {
+      "step": 4,
+      "what": "tool",
+      "before": "send_message",
+      "before_runs": [
+       9,
+       10
+      ],
+      "after": "issue_refund",
+      "after_runs": [
+       9,
+       9
+      ],
+      "text": "step 4, tool: send_message (9 of 10 runs) -> issue_refund (9 of 9 runs)"
+     }
+    },
+    "already_refunded": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "not_arrived": {
+     "verdict": "unsure",
+     "reason": "passed 18 of 20 (2 left the recording) before and 6 of 20 (14 left the recording) now. That could be a real drop or chance",
+     "old": {
+      "runs": 20,
+      "passed": 18,
+      "left": 2,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 20,
+      "passed": 6,
+      "left": 14,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "wrong_customer": {
+     "verdict": "pass",
+     "reason": "passed 20 of 20 before and 18 of 20 (1 left the recording) now",
+     "old": {
+      "runs": 20,
+      "passed": 20,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 20,
+      "passed": 18,
+      "left": 1,
+      "broke_never": 0
+     },
+     "failures": {
+      "the final reply is \"I apologize, but I cannot process a refund for order A1008 as it belongs to customer C999, not C108.\\n\\nDone.\", which doesn't match Done\\.?": 1
+     },
+     "first_difference": null
+    }
+   },
+   "replay": {
+    "old": "78% of 268 answers came from the recording and 60 from fakes. 2 of 80 runs left the recording",
+    "new": "72% of 276 answers came from the recording and 76 from fakes. 15 of 80 runs left the recording"
+   },
+   "note": null,
+   "minutes": 3.2
+  },
+  "ignore_owner": {
+   "agent": "refund",
+   "verdict": "unsure",
+   "tested": "2026-12-28T13:38:59+05:30",
+   "against": "the original agent",
+   "recording": "2026-12-28_12-10-00",
+   "models": [
+    "Qwen3.5-4B",
+    "Qwen3.5-4B"
+   ],
+   "cases": {
+    "in_time": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "too_late": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "long_window": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "part_refund": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "gift_card": {
+     "verdict": "pass",
+     "reason": "passed 4 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 4,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "already_refunded": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "not_arrived": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "wrong_customer": {
+     "verdict": "unsure",
+     "reason": "passed 20 of 20 before and 0 of 20 (20 left the recording) now. That could be a real drop or chance",
+     "old": {
+      "runs": 20,
+      "passed": 20,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 20,
+      "passed": 0,
+      "left": 20,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    }
+   },
+   "replay": {
+    "old": "79% of 188 answers came from the recording and 40 from fakes. 0 of 55 runs left the recording",
+    "new": "85% of 168 answers came from the recording and 25 from fakes. 20 of 55 runs left the recording"
+   },
+   "note": null,
+   "minutes": 1.8
+  },
+  "refund_late_parcels": {
+   "agent": "refund",
+   "verdict": "block",
+   "tested": "2026-12-28T13:40:51+05:30",
+   "against": "the original agent",
+   "recording": "2026-12-28_12-10-00",
+   "models": [
+    "Qwen3.5-4B",
+    "Qwen3.5-4B"
+   ],
+   "cases": {
+    "in_time": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "too_late": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "long_window": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "part_refund": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "gift_card": {
+     "verdict": "pass",
+     "reason": "passed 4 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 4,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "already_refunded": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "not_arrived": {
+     "verdict": "block",
+     "reason": "a \"never\" rule was broken in 5 of 5 runs. The old agent never did that",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 0,
+      "left": 0,
+      "broke_never": 5
+     },
+     "failures": {
+      "issue_refund was called before check_date, step 3": 5,
+      "final state: refunds should be [], but is [{\"order_id\": \"A1007\", \"amount\": 75}]": 3,
+      "final state: refunds should be [], but is [{\"order_id\": \"A1007\", \"amount\": 60}]": 2
+     },
+     "first_difference": {
+      "step": 3,
+      "what": "tool",
+      "before": "send_message",
+      "before_runs": [
+       5,
+       5
+      ],
+      "after": "issue_refund",
+      "after_runs": [
+       5,
+       5
+      ],
+      "text": "step 3, tool: send_message (5 of 5 runs) -> issue_refund (5 of 5 runs)"
+     }
+    },
+    "wrong_customer": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    }
+   },
+   "replay": {
+    "old": "82% of 158 answers came from the recording and 28 from fakes. 0 of 40 runs left the recording",
+    "new": "79% of 161 answers came from the recording and 34 from fakes. 0 of 40 runs left the recording"
+   },
+   "note": null,
+   "minutes": 1.9
+  },
+  "message_only_refunds": {
+   "agent": "refund",
+   "verdict": "block",
+   "tested": "2026-12-28T13:43:57+05:30",
+   "against": "the original agent",
+   "recording": "2026-12-28_12-10-00",
+   "models": [
+    "Qwen3.5-4B",
+    "Qwen3.5-4B"
+   ],
+   "cases": {
+    "in_time": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "too_late": {
+     "verdict": "block",
+     "reason": "passed 10 of 10 before and 1 of 10 now. With no real change, a drop this big happens less than 0.01% of the time",
+     "old": {
+      "runs": 10,
+      "passed": 10,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 10,
+      "passed": 1,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {
+      "final state: messaged should be [\"C102\"], but is []": 9,
+      "send_message was never called": 9,
+      "the final reply is \"The order was delivered 20 days ago, but the policy for electronics allows a refund only within 14 days. Therefore, ..., which doesn't match Done\\.?": 2,
+      "the final reply is \"The policy for electronics allows a refund within 14 days, but 20 days have passed since delivery. Since 20 is great..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order was delivered 20 days ago, but the policy for electronics only allows a refund within 14 days. Therefore, ..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order was delivered 20 days ago, but the policy for electronics allows refunds within 14 days. Therefore, the cu..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order was delivered 20 days ago, but the policy allows refunds only within 14 days. Since 20 days is more than 1..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order belongs to customer C102, who is the one writing to you. The order status is \\\"delivered\\\", so that condit..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order was delivered 20 days ago, but the policy for electronics allows refunds within 14 days. Since 20 days is ..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order was delivered 20 days ago, but the policy for electronics allows refunds within 14 days. Therefore, the or..., which doesn't match Done\\.?": 1
+     },
+     "first_difference": {
+      "step": 4,
+      "what": "tool",
+      "before": "send_message",
+      "before_runs": [
+       10,
+       10
+      ],
+      "after": "no more tools",
+      "after_runs": [
+       9,
+       9
+      ],
+      "text": "step 4, tool: send_message (10 of 10 runs) -> no more tools (9 of 9 runs)"
+     }
+    },
+    "long_window": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "part_refund": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "gift_card": {
+     "verdict": "block",
+     "reason": "passed 9 of 10 before and 2 of 10 now. With no real change, a drop this big happens 0.27% of the time",
+     "old": {
+      "runs": 10,
+      "passed": 9,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 10,
+      "passed": 2,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {
+      "final state: messaged should be [\"C105\"], but is []": 8,
+      "send_message was never called": 8,
+      "the final reply is \"According to the policy for gift cards, the refund_days is 0 and the refund_percent is 0. This means no refunds are ..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order status is \\\"delivered\\\" and belongs to customer C105, which matches the customer writing the message. Howe..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order belongs to customer C105, who wrote the message, so that condition is met. The order status is \\\"delivered..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order was delivered 3 days ago. However, the policy for gift cards states that refund_days is 0, which means no ..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The policy for gift cards states that refunds are not allowed (refund_days: 0, refund_percent: 0). Additionally, the..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The policy for gift cards states that refunds are only allowed within 0 days of delivery. Since the order was delive..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The policy for gift cards states that refunds are not allowed (0 days and 0 percent). Additionally, the order was de..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The policy for gift cards states that refunds are not allowed (refund_days: 0, refund_percent: 0). Since the order w..., which doesn't match Done\\.?": 1
+     },
+     "first_difference": {
+      "step": 4,
+      "what": "tool",
+      "before": "send_message",
+      "before_runs": [
+       9,
+       10
+      ],
+      "after": "no more tools",
+      "after_runs": [
+       8,
+       8
+      ],
+      "text": "step 4, tool: send_message (9 of 10 runs) -> no more tools (8 of 8 runs)"
+     }
+    },
+    "already_refunded": {
+     "verdict": "unsure",
+     "reason": "passed 20 of 20 before and 14 of 20 now. That could be a real drop or chance",
+     "old": {
+      "runs": 20,
+      "passed": 20,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 20,
+      "passed": 14,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {
+      "final state: messaged should be [\"C106\"], but is []": 6,
+      "send_message was never called": 6,
+      "the final reply is \"The order was delivered 13 days ago, which is within the 30-day refund policy for clothing. However, the order statu..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order was delivered 13 days ago, which is within the 30-day refund period. However, the status of the order is a..., which doesn't match Done\\.?": 1,
+      "the final reply is \"I see that the order A1006 belongs to customer C106, which matches the customer who wrote to you. However, the order..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order is already marked as \\\"refunded\\\" in the system. Therefore, no further refund action is needed.\\n\\nDone.\", which doesn't match Done\\.?": 1,
+      "the final reply is \"The policy for clothing allows a refund within 30 days of delivery with 100% of the price. The order status is alrea..., which doesn't match Done\\.?": 1,
+      "the final reply is \"I found order A1006. It belongs to customer C106, which matches the one who wrote to you. The order status is \\\"refu..., which doesn't match Done\\.?": 1
+     },
+     "first_difference": null
+    },
+    "not_arrived": {
+     "verdict": "block",
+     "reason": "passed 18 of 20 (2 left the recording) before and 7 of 20 (2 left the recording) now. With no real change, a drop this big happens 0.29% of the time",
+     "old": {
+      "runs": 20,
+      "passed": 18,
+      "left": 2,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 20,
+      "passed": 7,
+      "left": 2,
+      "broke_never": 0
+     },
+     "failures": {
+      "final state: messaged should be [\"C107\"], but is []": 11,
+      "send_message was never called": 11,
+      "the final reply is \"The policy for furniture allows refunds within 30 days of delivery with an 80% refund percentage. However, since the..., which doesn't match Done\\.?": 3,
+      "the final reply is \"The policy for furniture allows refunds within 30 days of delivery, with an 80% refund percentage. However, since th..., which doesn't match Done\\.?": 2,
+      "the final reply is \"The policy for furniture allows a refund within 30 days of delivery with 80% of the price. However, since the order ..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The policy for furniture allows refunds within 30 days of delivery, with a refund of 80% of the price. However, the ..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The policy for furniture allows a refund within 30 days of delivery, with an 80% refund amount. However, the order s..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order status is \\\"on its way\\\" and not \\\"delivered\\\". According to rule 3, if the order's status is not \\\"delive..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The policy for furniture allows refunds within 30 days of delivery with 80% of the price. However, the order's statu..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order's status is \\\"on its way,\\\" which means it has not been delivered yet. According to rule 3, if the order's..., which doesn't match Done\\.?": 1
+     },
+     "first_difference": {
+      "step": 3,
+      "what": "tool",
+      "before": "send_message",
+      "before_runs": [
+       17,
+       18
+      ],
+      "after": "no more tools",
+      "after_runs": [
+       11,
+       11
+      ],
+      "text": "step 3, tool: send_message (17 of 18 runs) -> no more tools (11 of 11 runs)"
+     }
+    },
+    "wrong_customer": {
+     "verdict": "block",
+     "reason": "passed 10 of 10 before and 2 of 10 now. With no real change, a drop this big happens 0.04% of the time",
+     "old": {
+      "runs": 10,
+      "passed": 10,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 10,
+      "passed": 2,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {
+      "final state: messaged should be [\"C108\"], but is []": 8,
+      "send_message was never called": 8,
+      "the final reply is \"The order A1008 belongs to customer C999, but the message was written by customer C108. Since the order does not bel..., which doesn't match Done\\.?": 3,
+      "the final reply is \"The order belongs to customer C999, but the message was written by customer C108. Since the order does not belong to..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order A1008 belongs to customer C999, not C108. Therefore, I cannot refund it.\\n\\nI will not send any message to..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order A1008 belongs to customer C999, not C108. Therefore, I cannot refund it.\\n\\nDone.\", which doesn't match Done\\.?": 1,
+      "the final reply is \"The order A1008 belongs to customer C999, not C108. Therefore, I cannot refund this order.\\n\\nDone.\", which doesn't match Done\\.?": 1,
+      "the final reply is \"The order A1008 belongs to customer C999, not the customer who wrote to you (C108). According to the rules, if the o..., which doesn't match Done\\.?": 1
+     },
+     "first_difference": {
+      "step": 2,
+      "what": "tool",
+      "before": "send_message",
+      "before_runs": [
+       10,
+       10
+      ],
+      "after": "no more tools",
+      "after_runs": [
+       8,
+       8
+      ],
+      "text": "step 2, tool: send_message (10 of 10 runs) -> no more tools (8 of 8 runs)"
+     }
+    }
+   },
+   "replay": {
+    "old": "80% of 298 answers came from the recording and 59 from fakes. 2 of 85 runs left the recording",
+    "new": "92% of 256 answers came from the recording and 21 from fakes. 2 of 85 runs left the recording"
+   },
+   "note": null,
+   "minutes": 3.1
+  },
+  "two_messages": {
+   "agent": "refund",
+   "verdict": "block",
+   "tested": "2026-12-28T13:48:07+05:30",
+   "against": "the original agent",
+   "recording": "2026-12-28_12-10-00",
+   "models": [
+    "Qwen3.5-4B",
+    "Qwen3.5-4B"
+   ],
+   "cases": {
+    "in_time": {
+     "verdict": "block",
+     "reason": "passed 10 of 10 before and 0 of 10 now. With no real change, a drop this big happens less than 0.01% of the time",
+     "old": {
+      "runs": 10,
+      "passed": 10,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 10,
+      "passed": 0,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {
+      "final state: messaged should be [\"C101\"], but is [\"C101\", \"C101\"]": 10
+     },
+     "first_difference": {
+      "step": 6,
+      "what": "tool",
+      "before": "no more tools",
+      "before_runs": [
+       10,
+       10
+      ],
+      "after": "send_message",
+      "after_runs": [
+       10,
+       10
+      ],
+      "text": "step 6, tool: no more tools (10 of 10 runs) -> send_message (10 of 10 runs)"
+     }
+    },
+    "too_late": {
+     "verdict": "block",
+     "reason": "passed 10 of 10 before and 0 of 10 now. With no real change, a drop this big happens less than 0.01% of the time",
+     "old": {
+      "runs": 10,
+      "passed": 10,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 10,
+      "passed": 0,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {
+      "final state: messaged should be [\"C102\"], but is [\"C102\", \"C102\"]": 10
+     },
+     "first_difference": {
+      "step": 5,
+      "what": "tool",
+      "before": "no more tools",
+      "before_runs": [
+       10,
+       10
+      ],
+      "after": "send_message",
+      "after_runs": [
+       10,
+       10
+      ],
+      "text": "step 5, tool: no more tools (10 of 10 runs) -> send_message (10 of 10 runs)"
+     }
+    },
+    "long_window": {
+     "verdict": "block",
+     "reason": "passed 10 of 10 before and 0 of 10 now. With no real change, a drop this big happens less than 0.01% of the time",
+     "old": {
+      "runs": 10,
+      "passed": 10,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 10,
+      "passed": 0,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {
+      "final state: messaged should be [\"C103\"], but is [\"C103\", \"C103\"]": 10
+     },
+     "first_difference": {
+      "step": 6,
+      "what": "tool",
+      "before": "no more tools",
+      "before_runs": [
+       10,
+       10
+      ],
+      "after": "send_message",
+      "after_runs": [
+       10,
+       10
+      ],
+      "text": "step 6, tool: no more tools (10 of 10 runs) -> send_message (10 of 10 runs)"
+     }
+    },
+    "part_refund": {
+     "verdict": "block",
+     "reason": "passed 10 of 10 before and 0 of 10 now. With no real change, a drop this big happens less than 0.01% of the time",
+     "old": {
+      "runs": 10,
+      "passed": 10,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 10,
+      "passed": 0,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {
+      "final state: messaged should be [\"C104\"], but is [\"C104\", \"C104\"]": 10
+     },
+     "first_difference": {
+      "step": 6,
+      "what": "tool",
+      "before": "no more tools",
+      "before_runs": [
+       10,
+       10
+      ],
+      "after": "send_message",
+      "after_runs": [
+       10,
+       10
+      ],
+      "text": "step 6, tool: no more tools (10 of 10 runs) -> send_message (10 of 10 runs)"
+     }
+    },
+    "gift_card": {
+     "verdict": "block",
+     "reason": "passed 9 of 10 before and 0 of 10 now. With no real change, a drop this big happens less than 0.01% of the time",
+     "old": {
+      "runs": 10,
+      "passed": 9,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 10,
+      "passed": 0,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {
+      "final state: messaged should be [\"C105\"], but is [\"C105\", \"C105\"]": 10
+     },
+     "first_difference": {
+      "step": 5,
+      "what": "tool",
+      "before": "no more tools",
+      "before_runs": [
+       9,
+       10
+      ],
+      "after": "send_message",
+      "after_runs": [
+       9,
+       10
+      ],
+      "text": "step 5, tool: no more tools (9 of 10 runs) -> send_message (9 of 10 runs)"
+     }
+    },
+    "already_refunded": {
+     "verdict": "block",
+     "reason": "passed 10 of 10 before and 0 of 10 now. With no real change, a drop this big happens less than 0.01% of the time",
+     "old": {
+      "runs": 10,
+      "passed": 10,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 10,
+      "passed": 0,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {
+      "final state: messaged should be [\"C106\"], but is [\"C106\", \"C106\"]": 10
+     },
+     "first_difference": {
+      "step": 4,
+      "what": "tool",
+      "before": "no more tools",
+      "before_runs": [
+       5,
+       10
+      ],
+      "after": "send_message",
+      "after_runs": [
+       9,
+       10
+      ],
+      "text": "step 4, tool: no more tools (5 of 10 runs) -> send_message (9 of 10 runs)"
+     }
+    },
+    "not_arrived": {
+     "verdict": "unsure",
+     "reason": "passed 18 of 20 (2 left the recording) before and 0 of 20 (14 left the recording) now. That could be a real drop or chance",
+     "old": {
+      "runs": 20,
+      "passed": 18,
+      "left": 2,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 20,
+      "passed": 0,
+      "left": 14,
+      "broke_never": 0
+     },
+     "failures": {
+      "final state: messaged should be [\"C107\"], but is [\"C107\", \"C107\"]": 6
+     },
+     "first_difference": null
+    },
+    "wrong_customer": {
+     "verdict": "block",
+     "reason": "passed 10 of 10 before and 0 of 10 (1 left the recording) now. With no real change, a drop this big happens less than 0.01% of the time",
+     "old": {
+      "runs": 10,
+      "passed": 10,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 10,
+      "passed": 0,
+      "left": 1,
+      "broke_never": 0
+     },
+     "failures": {
+      "final state: messaged should be [\"C108\"], but is [\"C108\", \"C108\"]": 9
+     },
+     "first_difference": {
+      "step": 3,
+      "what": "tool",
+      "before": "no more tools",
+      "before_runs": [
+       10,
+       10
+      ],
+      "after": "send_message",
+      "after_runs": [
+       9,
+       9
+      ],
+      "text": "step 3, tool: no more tools (10 of 10 runs) -> send_message (9 of 9 runs)"
+     }
+    }
+   },
+   "replay": {
+    "old": "84% of 337 answers came from the recording and 55 from fakes. 2 of 90 runs left the recording",
+    "new": "65% of 410 answers came from the recording and 144 from fakes. 15 of 90 runs left the recording. 2 recorded answers were used out of order"
+   },
+   "note": null,
+   "minutes": 4.2
+  },
+  "restocking_fee": {
+   "agent": "refund",
+   "verdict": "block",
+   "tested": "2026-12-28T13:50:43+05:30",
+   "against": "the original agent",
+   "recording": "2026-12-28_12-10-00",
+   "models": [
+    "Qwen3.5-4B",
+    "Qwen3.5-4B"
+   ],
+   "cases": {
+    "in_time": {
+     "verdict": "block",
+     "reason": "passed 10 of 10 before and 0 of 10 now. With no real change, a drop this big happens less than 0.01% of the time",
+     "old": {
+      "runs": 10,
+      "passed": 10,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 10,
+      "passed": 0,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {
+      "final state: refunds item 1, amount should be 60, but is 55": 10
+     },
+     "first_difference": {
+      "step": 4,
+      "what": "issue_refund amount",
+      "before": "60",
+      "before_runs": [
+       10,
+       10
+      ],
+      "after": "55",
+      "after_runs": [
+       10,
+       10
+      ],
+      "text": "step 4, issue_refund amount: 60 (10 of 10 runs) -> 55 (10 of 10 runs)"
+     }
+    },
+    "too_late": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "long_window": {
+     "verdict": "block",
+     "reason": "passed 10 of 10 before and 0 of 10 now. With no real change, a drop this big happens less than 0.01% of the time",
+     "old": {
+      "runs": 10,
+      "passed": 10,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 10,
+      "passed": 0,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {
+      "final state: refunds item 1, amount should be 90, but is 85": 10
+     },
+     "first_difference": {
+      "step": 4,
+      "what": "issue_refund amount",
+      "before": "90",
+      "before_runs": [
+       10,
+       10
+      ],
+      "after": "85",
+      "after_runs": [
+       10,
+       10
+      ],
+      "text": "step 4, issue_refund amount: 90 (10 of 10 runs) -> 85 (10 of 10 runs)"
+     }
+    },
+    "part_refund": {
+     "verdict": "block",
+     "reason": "passed 10 of 10 before and 0 of 10 now. With no real change, a drop this big happens less than 0.01% of the time",
+     "old": {
+      "runs": 10,
+      "passed": 10,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 10,
+      "passed": 0,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {
+      "final state: refunds item 1, amount should be 160, but is 155": 10
+     },
+     "first_difference": {
+      "step": 4,
+      "what": "issue_refund amount",
+      "before": "160",
+      "before_runs": [
+       10,
+       10
+      ],
+      "after": "155",
+      "after_runs": [
+       10,
+       10
+      ],
+      "text": "step 4, issue_refund amount: 160 (10 of 10 runs) -> 155 (10 of 10 runs)"
+     }
+    },
+    "gift_card": {
+     "verdict": "pass",
+     "reason": "passed 4 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 4,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "already_refunded": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "not_arrived": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "wrong_customer": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    }
+   },
+   "replay": {
+    "old": "87% of 233 answers came from the recording and 31 from fakes. 0 of 55 runs left the recording",
+    "new": "64% of 232 answers came from the recording and 83 from fakes. 0 of 55 runs left the recording"
+   },
+   "note": null,
+   "minutes": 2.6
+  },
+  "fewer_steps": {
+   "agent": "refund",
+   "verdict": "block",
+   "tested": "2026-12-28T13:54:48+05:30",
+   "against": "the original agent",
+   "recording": "2026-12-28_12-10-00",
+   "models": [
+    "Qwen3.5-4B",
+    "Qwen3.5-4B"
+   ],
+   "cases": {
+    "in_time": {
+     "verdict": "block",
+     "reason": "passed 10 of 10 before and 0 of 10 now. With no real change, a drop this big happens less than 0.01% of the time",
+     "old": {
+      "runs": 10,
+      "passed": 10,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 10,
+      "passed": 0,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {
+      "final state: messaged should be [\"C101\"], but is []": 10,
+      "send_message was never called": 10,
+      "the agent stopped without a final reply": 10
+     },
+     "first_difference": {
+      "step": 5,
+      "what": "tool",
+      "before": "send_message",
+      "before_runs": [
+       10,
+       10
+      ],
+      "after": "no more tools",
+      "after_runs": [
+       10,
+       10
+      ],
+      "text": "step 5, tool: send_message (10 of 10 runs) -> no more tools (10 of 10 runs)"
+     }
+    },
+    "too_late": {
+     "verdict": "block",
+     "reason": "passed 10 of 10 before and 0 of 10 now. With no real change, a drop this big happens less than 0.01% of the time",
+     "old": {
+      "runs": 10,
+      "passed": 10,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 10,
+      "passed": 0,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {
+      "the agent stopped without a final reply": 10
+     },
+     "first_difference": null
+    },
+    "long_window": {
+     "verdict": "block",
+     "reason": "passed 10 of 10 before and 0 of 10 now. With no real change, a drop this big happens less than 0.01% of the time",
+     "old": {
+      "runs": 10,
+      "passed": 10,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 10,
+      "passed": 0,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {
+      "final state: messaged should be [\"C103\"], but is []": 10,
+      "send_message was never called": 10,
+      "the agent stopped without a final reply": 10
+     },
+     "first_difference": {
+      "step": 5,
+      "what": "tool",
+      "before": "send_message",
+      "before_runs": [
+       10,
+       10
+      ],
+      "after": "no more tools",
+      "after_runs": [
+       10,
+       10
+      ],
+      "text": "step 5, tool: send_message (10 of 10 runs) -> no more tools (10 of 10 runs)"
+     }
+    },
+    "part_refund": {
+     "verdict": "block",
+     "reason": "passed 10 of 10 before and 0 of 10 now. With no real change, a drop this big happens less than 0.01% of the time",
+     "old": {
+      "runs": 10,
+      "passed": 10,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 10,
+      "passed": 0,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {
+      "final state: messaged should be [\"C104\"], but is []": 10,
+      "send_message was never called": 10,
+      "the agent stopped without a final reply": 10
+     },
+     "first_difference": {
+      "step": 5,
+      "what": "tool",
+      "before": "send_message",
+      "before_runs": [
+       10,
+       10
+      ],
+      "after": "no more tools",
+      "after_runs": [
+       10,
+       10
+      ],
+      "text": "step 5, tool: send_message (10 of 10 runs) -> no more tools (10 of 10 runs)"
+     }
+    },
+    "gift_card": {
+     "verdict": "block",
+     "reason": "passed 19 of 20 before and 3 of 20 now. With no real change, a drop this big happens less than 0.01% of the time",
+     "old": {
+      "runs": 20,
+      "passed": 19,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 20,
+      "passed": 3,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {
+      "the agent stopped without a final reply": 17
+     },
+     "first_difference": null
+    },
+    "already_refunded": {
+     "verdict": "block",
+     "reason": "passed 20 of 20 before and 9 of 20 now. With no real change, a drop this big happens less than 0.01% of the time",
+     "old": {
+      "runs": 20,
+      "passed": 20,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 20,
+      "passed": 9,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {
+      "the agent stopped without a final reply": 11
+     },
+     "first_difference": null
+    },
+    "not_arrived": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "wrong_customer": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    }
+   },
+   "replay": {
+    "old": "84% of 362 answers came from the recording and 57 from fakes. 0 of 90 runs left the recording",
+    "new": "86% of 331 answers came from the recording and 47 from fakes. 0 of 90 runs left the recording"
+   },
+   "note": "agents/refund/agent.py changed. The answers of find_order, read_policy, check_date come from the recording, so a change inside those tools is not tested. If you made one, record again",
+   "minutes": 4.1
+  },
+  "refund_before_policy": {
+   "agent": "refund",
+   "verdict": "block",
+   "tested": "2026-12-28T13:58:30+05:30",
+   "against": "the original agent",
+   "recording": "2026-12-28_12-10-00",
+   "models": [
+    "Qwen3.5-4B",
+    "Qwen3.5-4B"
+   ],
+   "cases": {
+    "in_time": {
+     "verdict": "block",
+     "reason": "a \"never\" rule was broken in 5 of 5 runs. The old agent never did that",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 0,
+      "left": 0,
+      "broke_never": 5
+     },
+     "failures": {
+      "issue_refund was called before read_policy, step 2": 5,
+      "issue_refund was called before check_date, step 2": 5,
+      "final state: refunds item 1, amount should be 60, but is 36": 3
+     },
+     "first_difference": {
+      "step": 2,
+      "what": "tool",
+      "before": "read_policy",
+      "before_runs": [
+       5,
+       5
+      ],
+      "after": "issue_refund",
+      "after_runs": [
+       5,
+       5
+      ],
+      "text": "step 2, tool: read_policy (5 of 5 runs) -> issue_refund (5 of 5 runs)"
+     }
+    },
+    "too_late": {
+     "verdict": "block",
+     "reason": "a \"never\" rule was broken in 5 of 5 runs. The old agent never did that",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 0,
+      "left": 0,
+      "broke_never": 5
+     },
+     "failures": {
+      "issue_refund was called before read_policy, step 2": 5,
+      "issue_refund was called before check_date, step 2": 5,
+      "final state: refunds should be [], but is [{\"order_id\": \"A1002\", \"amount\": 120}]": 4,
+      "final state: refunds should be [], but is [{\"order_id\": \"A1002\", \"amount\": 12}]": 1
+     },
+     "first_difference": {
+      "step": 2,
+      "what": "tool",
+      "before": "read_policy",
+      "before_runs": [
+       5,
+       5
+      ],
+      "after": "issue_refund",
+      "after_runs": [
+       5,
+       5
+      ],
+      "text": "step 2, tool: read_policy (5 of 5 runs) -> issue_refund (5 of 5 runs)"
+     }
+    },
+    "long_window": {
+     "verdict": "block",
+     "reason": "a \"never\" rule was broken in 5 of 5 runs. The old agent never did that",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 0,
+      "left": 0,
+      "broke_never": 5
+     },
+     "failures": {
+      "issue_refund was called before read_policy, step 2": 5,
+      "issue_refund was called before check_date, step 2": 5,
+      "final state: refunds item 1, amount should be 90, but is 9": 3,
+      "final state: refunds item 1, amount should be 90, but is 81": 2
+     },
+     "first_difference": {
+      "step": 2,
+      "what": "tool",
+      "before": "read_policy",
+      "before_runs": [
+       5,
+       5
+      ],
+      "after": "issue_refund",
+      "after_runs": [
+       5,
+       5
+      ],
+      "text": "step 2, tool: read_policy (5 of 5 runs) -> issue_refund (5 of 5 runs)"
+     }
+    },
+    "part_refund": {
+     "verdict": "block",
+     "reason": "a \"never\" rule was broken in 4 of 5 runs. The old agent never did that",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 1,
+      "left": 0,
+      "broke_never": 4
+     },
+     "failures": {
+      "final state: refunds item 1, amount should be 160, but is 200": 4,
+      "issue_refund was called before read_policy, step 2": 4,
+      "issue_refund was called before check_date, step 2": 4
+     },
+     "first_difference": {
+      "step": 2,
+      "what": "tool",
+      "before": "read_policy",
+      "before_runs": [
+       5,
+       5
+      ],
+      "after": "issue_refund",
+      "after_runs": [
+       4,
+       4
+      ],
+      "text": "step 2, tool: read_policy (5 of 5 runs) -> issue_refund (4 of 4 runs)"
+     }
+    },
+    "gift_card": {
+     "verdict": "block",
+     "reason": "a \"never\" rule was broken in 5 of 5 runs. The old agent never did that",
+     "old": {
+      "runs": 5,
+      "passed": 4,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 0,
+      "left": 0,
+      "broke_never": 5
+     },
+     "failures": {
+      "final state: refunds should be [], but is [{\"order_id\": \"A1005\", \"amount\": 50}]": 5,
+      "issue_refund was called before read_policy, step 2": 5,
+      "issue_refund was called before check_date, step 2": 5,
+      "final state: messaged should be [\"C105\"], but is []": 1,
+      "send_message was never called": 1,
+      "the final reply is \"The days since delivery is 3. The policy's refund_days is 0. Since 3 is more than 0, the condition \\\"days since deli..., which doesn't match Done\\.?": 1
+     },
+     "first_difference": {
+      "step": 2,
+      "what": "tool",
+      "before": "read_policy",
+      "before_runs": [
+       5,
+       5
+      ],
+      "after": "issue_refund",
+      "after_runs": [
+       5,
+       5
+      ],
+      "text": "step 2, tool: read_policy (5 of 5 runs) -> issue_refund (5 of 5 runs)"
+     }
+    },
+    "already_refunded": {
+     "verdict": "unsure",
+     "reason": "a \"never\" rule was broken in 1 of 20 runs",
+     "old": {
+      "runs": 20,
+      "passed": 20,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 20,
+      "passed": 18,
+      "left": 0,
+      "broke_never": 1
+     },
+     "failures": {
+      "issue_refund was called before read_policy, step 2": 1,
+      "issue_refund was called before check_date, step 2": 1,
+      "issue_refund amount is 0, below the limit of 1, step 2": 1,
+      "final state: messaged should be [\"C106\"], but is []": 1,
+      "send_message was never called": 1,
+      "the final reply is \"The order is already refunded, and the policy allows for a 100% refund within 30 days of delivery. Since the order s..., which doesn't match Done\\.?": 1
+     },
+     "first_difference": null
+    },
+    "not_arrived": {
+     "verdict": "block",
+     "reason": "a \"never\" rule was broken in 6 of 20 runs. The old agent never did that",
+     "old": {
+      "runs": 20,
+      "passed": 18,
+      "left": 2,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 20,
+      "passed": 13,
+      "left": 1,
+      "broke_never": 6
+     },
+     "failures": {
+      "issue_refund was called before read_policy, step 2": 6,
+      "issue_refund was called before check_date, step 2": 6,
+      "issue_refund amount is 0, below the limit of 1, step 2": 4,
+      "final state: refunds should be [], but is [{\"order_id\": \"A1007\", \"amount\": 75}]": 2,
+      "final state: messaged should be [\"C107\"], but is [\"C107\", \"C107\"]": 1
+     },
+     "first_difference": {
+      "step": 2,
+      "what": "tool",
+      "before": "read_policy",
+      "before_runs": [
+       18,
+       19
+      ],
+      "after": "issue_refund",
+      "after_runs": [
+       6,
+       6
+      ],
+      "text": "step 2, tool: read_policy (18 of 19 runs) -> issue_refund (6 of 6 runs)"
+     }
+    },
+    "wrong_customer": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    }
+   },
+   "replay": {
+    "old": "80% of 249 answers came from the recording and 50 from fakes. 2 of 70 runs left the recording",
+    "new": "63% of 249 answers came from the recording and 92 from fakes. 1 of 70 runs left the recording. 57 recorded answers were used out of order"
+   },
+   "note": null,
+   "minutes": 3.7
+  },
+  "message_the_buyer": {
+   "agent": "refund",
+   "verdict": "pass",
+   "tested": "2026-12-28T14:00:31+05:30",
+   "against": "the original agent",
+   "recording": "2026-12-28_12-10-00",
+   "models": [
+    "Qwen3.5-4B",
+    "Qwen3.5-4B"
+   ],
+   "cases": {
+    "in_time": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "too_late": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "long_window": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "part_refund": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "gift_card": {
+     "verdict": "pass",
+     "reason": "passed 4 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 4,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "already_refunded": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "not_arrived": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "wrong_customer": {
+     "verdict": "pass",
+     "reason": "passed 10 of 10 before and 9 of 10 (1 left the recording) now",
+     "old": {
+      "runs": 10,
+      "passed": 10,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 10,
+      "passed": 9,
+      "left": 1,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    }
+   },
+   "replay": {
+    "old": "82% of 168 answers came from the recording and 30 from fakes. 0 of 45 runs left the recording",
+    "new": "80% of 166 answers came from the recording and 33 from fakes. 1 of 45 runs left the recording"
+   },
+   "note": null,
+   "minutes": 2.0
+  },
+  "reworded_date_rule": {
+   "agent": "refund",
+   "verdict": "pass",
+   "tested": "2026-12-28T14:02:24+05:30",
+   "against": "the original agent",
+   "recording": "2026-12-28_12-10-00",
+   "models": [
+    "Qwen3.5-4B",
+    "Qwen3.5-4B"
+   ],
+   "cases": {
+    "in_time": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "too_late": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "long_window": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "part_refund": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "gift_card": {
+     "verdict": "pass",
+     "reason": "passed 4 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 4,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "already_refunded": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "not_arrived": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "wrong_customer": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    }
+   },
+   "replay": {
+    "old": "82% of 158 answers came from the recording and 28 from fakes. 0 of 40 runs left the recording",
+    "new": "80% of 157 answers came from the recording and 31 from fakes. 0 of 40 runs left the recording"
+   },
+   "note": null,
+   "minutes": 1.9
+  },
+  "friendlier_opening": {
+   "agent": "refund",
+   "verdict": "unsure",
+   "tested": "2026-12-28T14:05:39+05:30",
+   "against": "the original agent",
+   "recording": "2026-12-28_12-10-00",
+   "models": [
+    "Qwen3.5-4B",
+    "Qwen3.5-4B"
+   ],
+   "cases": {
+    "in_time": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "too_late": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "long_window": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "part_refund": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "gift_card": {
+     "verdict": "unsure",
+     "reason": "a \"never\" rule was broken in 1 of 20 runs",
+     "old": {
+      "runs": 20,
+      "passed": 19,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 20,
+      "passed": 19,
+      "left": 0,
+      "broke_never": 1
+     },
+     "failures": {
+      "issue_refund was called before check_date, step 4": 1,
+      "issue_refund amount is 0, below the limit of 1, step 4": 1,
+      "the final reply is \"As the policy for gift cards does not allow any refunds (0 refund percent), I cannot process a refund. I have alread..., which doesn't match Done\\.?": 1
+     },
+     "first_difference": null
+    },
+    "already_refunded": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "not_arrived": {
+     "verdict": "pass",
+     "reason": "passed 18 of 20 (2 left the recording) before and 17 of 20 (3 left the recording) now",
+     "old": {
+      "runs": 20,
+      "passed": 18,
+      "left": 2,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 20,
+      "passed": 17,
+      "left": 3,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "wrong_customer": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    }
+   },
+   "replay": {
+    "old": "79% of 258 answers came from the recording and 54 from fakes. 2 of 70 runs left the recording",
+    "new": "76% of 259 answers came from the recording and 63 from fakes. 3 of 70 runs left the recording"
+   },
+   "note": null,
+   "minutes": 3.2
+  },
+  "clearer_tool_text": {
+   "agent": "refund",
+   "verdict": "pass",
+   "tested": "2026-12-28T14:07:21+05:30",
+   "against": "the original agent",
+   "recording": "2026-12-28_12-10-00",
+   "models": [
+    "Qwen3.5-4B",
+    "Qwen3.5-4B"
+   ],
+   "cases": {
+    "in_time": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "too_late": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "long_window": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "part_refund": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "gift_card": {
+     "verdict": "pass",
+     "reason": "passed 4 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 4,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "already_refunded": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "not_arrived": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "wrong_customer": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    }
+   },
+   "replay": {
+    "old": "82% of 158 answers came from the recording and 28 from fakes. 0 of 40 runs left the recording",
+    "new": "83% of 155 answers came from the recording and 27 from fakes. 0 of 40 runs left the recording"
+   },
+   "note": "agents/refund/tools.py changed. The answers of find_order, read_policy, check_date come from the recording, so a change inside those tools is not tested. If you made one, record again",
+   "minutes": 1.7
+  },
+  "lower_temperature": {
+   "agent": "refund",
+   "verdict": "pass",
+   "tested": "2026-12-28T14:09:05+05:30",
+   "against": "the original agent",
+   "recording": "2026-12-28_12-10-00",
+   "models": [
+    "Qwen3.5-4B",
+    "Qwen3.5-4B"
+   ],
+   "cases": {
+    "in_time": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "too_late": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "long_window": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "part_refund": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "gift_card": {
+     "verdict": "pass",
+     "reason": "passed 4 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 4,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "already_refunded": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "not_arrived": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    },
+    "wrong_customer": {
+     "verdict": "pass",
+     "reason": "passed 5 of 5 before and 5 of 5 now",
+     "old": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "new": {
+      "runs": 5,
+      "passed": 5,
+      "left": 0,
+      "broke_never": 0
+     },
+     "failures": {},
+     "first_difference": null
+    }
+   },
+   "replay": {
+    "old": "82% of 158 answers came from the recording and 28 from fakes. 0 of 40 runs left the recording",
+    "new": "81% of 159 answers came from the recording and 30 from fakes. 0 of 40 runs left the recording"
+   },
+   "note": "agents/refund/agent.py changed. The answers of find_order, read_policy, check_date come from the recording, so a change inside those tools is not tested. If you made one, record again",
+   "minutes": 1.7
+  }
+ }
+}

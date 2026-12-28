@@ -14,10 +14,11 @@ from typing import Any, NoReturn
 
 from caveat.model import ModelError, Reply
 from caveat.redact import Redactor, load_key
-from caveat.runs import End, ModelStep, Run, Start, Step, ToolStep, save_run
+from caveat.runs import End, ModelStep, Run, Start, Step, ToolStep, move, save_run
 from caveat.settings import Settings, SettingsError, load_cases
 
 ToolCaller = Callable[[str, Any], Any]  # Takes a tool's name and its arguments.
+Seeds = Sequence[int] | dict[str, list[int]]  # The same for every case, or a list for each.
 
 
 class LeftRecording(BaseException):
@@ -45,10 +46,16 @@ class Session:
         """Say how to read what the agent did. It is read at the end, even after a crash."""
         self._final_state = function
 
-    def read_final_state(self) -> Any:
+    def read_final_state(self, crash: str | None = None) -> Any:
         if self._final_state is None:
-            raise SettingsError("The agent's run function must call session.final_state_from(...)")
+            before = f". It crashed before that: {crash}" if crash else ""
+            raise SettingsError(
+                f"The agent's run function must call session.final_state_from(...){before}"
+            )
         return copy_json(self._final_state(), "The final state")
+
+    def check_answers(self, messages: list[dict[str, Any]]) -> None:
+        """A replay looks here for tool answers that didn't come from session.tools()."""
 
     def leave(self, reason: str) -> NoReturn:
         self.left = self.left or reason
@@ -131,6 +138,7 @@ class RecordedModel:
                 tools=copy_json(list(tools), "The list of tools"),
                 settings=copy_json(settings, "The model settings"),
             )
+            self._session.check_answers(step.messages)
             with self._session.recording(step):
                 reply = self._model.chat(messages, tools, **settings)
             step.reply = copy_json(reply.message, "The model's reply")
@@ -207,7 +215,7 @@ def run_once(agent: Callable, session: Session, settings: Settings, case: dict) 
     if session.problem:
         raise session.problem  # The model or the settings failed, so this is not a real run.
     end = End(
-        final_state=session.read_final_state(),
+        final_state=session.read_final_state(crash),
         error=crash,
         left_recording=session.left,
         seconds=seconds,
@@ -218,13 +226,13 @@ def run_once(agent: Callable, session: Session, settings: Settings, case: dict) 
 def run_all(
     settings: Settings,
     make_session: Callable[[dict, int], Session],
-    seeds: Sequence[int],
+    seeds: Seeds,
     at_once: int,
     folder: Path,
     redactor: Redactor,
     show: Callable[[Run], None],
 ) -> Path:
-    """Runs every case with every seed and saves the runs in this folder."""
+    """Runs the cases with these seeds and saves the runs in this folder."""
     agent, cases = load_agent(settings), load_cases(settings.agent.cases)
     if any(redactor.clean(case["name"]) != case["name"] for case in cases):
         raise SettingsError("A case name looks like a secret, and file names show it. Change it")
@@ -236,14 +244,18 @@ def run_all(
         return save_run(run, unfinished / f"{case['name']}-{seed}.jsonl", redactor)
 
     with ThreadPoolExecutor(at_once) as pool:
-        jobs = [pool.submit(job, case, seed) for case in cases for seed in seeds]
+        jobs = [
+            pool.submit(job, case, seed)
+            for case in cases
+            for seed in (seeds.get(case["name"], []) if isinstance(seeds, dict) else seeds)
+        ]
         try:
             for done in as_completed(jobs):
                 show(done.result())
         except BaseException:
             pool.shutdown(cancel_futures=True)
             raise
-    unfinished.rename(folder)  # Only a complete set of runs gets its final name.
+    move(unfinished, folder)  # Only a complete set of runs gets its final name.
     return folder
 
 

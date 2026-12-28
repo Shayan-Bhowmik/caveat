@@ -1,5 +1,7 @@
 """The caveat command."""
 
+import sys
+import traceback
 from importlib.metadata import version
 from pathlib import Path
 from typing import Annotated, NoReturn
@@ -7,13 +9,32 @@ from typing import Annotated, NoReturn
 import typer
 
 from caveat import doctor as pc
-from caveat import server
+from caveat import server, starter
+from caveat.lock import AGAIN, changes_since, lock_file, read_lock, write_lock
 from caveat.model import Model, ModelError
-from caveat.record import changes_message
+from caveat.record import changes_message, load_agent
 from caveat.record import record as record_runs
-from caveat.replay import load_runs, replay, score
+from caveat.replay import latest_recording, load_runs, score
 from caveat.runs import Run, RunFileError
-from caveat.settings import SettingsError, load_settings
+from caveat.settings import SettingsError
+from caveat.suite import (
+    check_copy_works,
+    compare,
+    describe_recording,
+    find_old,
+    model_identity,
+    new_side,
+    open_recording,
+    report_lines,
+)
+from caveat.versions import check_imports, working_version
+from caveat.worker import run_version
+
+EXIT = {"pass": 0, "block": 1, "unsure": 2}  # 3 is an error.
+# A mistyped option normally exits with 2, which would look like Unsure. This is UsageError.
+typer.BadParameter.__base__.exit_code = 3
+PROBLEMS = (SettingsError, server.ServerError, ModelError, RunFileError, OSError)
+Config = Annotated[Path, typer.Option(help="The settings file.")]
 
 app = typer.Typer(help="Find the edit that broke your AI agent.", no_args_is_help=True)
 model_app = typer.Typer(help="Control the local model server.", no_args_is_help=True)
@@ -70,7 +91,7 @@ def _show_run(run: Run) -> None:
 @app.command()
 def record(
     runs: Annotated[int, typer.Option(min=1, help="Runs for each case.")] = 5,
-    config: Annotated[Path, typer.Option(help="The settings file.")] = Path("caveat.toml"),
+    config: Config = Path("caveat.toml"),
     allow_changes: Annotated[
         bool, typer.Option("--allow-changes", help='Let tools marked "changes" really run.')
     ] = False,
@@ -78,21 +99,101 @@ def record(
     """Save runs of the working agent, then replay it to get a fair baseline."""
     root = pc.project_root()
     try:
-        settings = load_settings(config)
+        agent = working_version(config)
+        settings = agent.settings
         real_changes = [name for name, kind in settings.tools.items() if kind == "changes"]
         if real_changes and not allow_changes:
             raise SettingsError(changes_message(real_changes))
+        check_imports(Path.cwd(), agent, load_agent(settings))
         with server.borrowed(root, settings.model.name) as state:
             model, seeds, at_once = Model(state.url), range(1, runs + 1), state.runs_at_once
             typer.echo("Recording the agent ...")
             folder = record_runs(settings, model, seeds, at_once, allow_changes, _show_run)
+            check_imports(Path.cwd(), agent)
             typer.echo(f"Saved to {folder}\n\nReplaying the same agent ...")
+            copy, live = agent.copy_to(folder / "version"), load_runs(folder)
             baseline = folder / "baseline"
-            replay(settings, model, folder, baseline, seeds, at_once, _show_run)
-            replayed = [run for case in load_runs(baseline).values() for run in case]
-    except (SettingsError, server.ServerError, ModelError, RunFileError, OSError) as error:
+            # In the copy, like every later test. Otherwise the two sides could find other files.
+            run_version(
+                copy,
+                baseline,
+                cases=(copy.folder / settings.agent.cases).resolve(),
+                patterns=settings.secrets.patterns,
+                recording=folder.resolve(),
+                seeds={name: list(seeds) for name in live},
+                url=state.url,
+                at_once=at_once,
+            )
+            replayed = load_runs(baseline)
+            check_copy_works(live, replayed)
+            describe_recording(folder, agent, root)
+    except PROBLEMS as error:
         _fail(error)
-    typer.echo(f"Saved to {baseline}\n\nReplay score: {score(replayed)}")
+    result = score(run for runs in replayed.values() for run in runs)
+    typer.echo(f"Saved to {baseline}\n\nReplay score: {result}")
+
+
+@app.command()
+def test(
+    against: Annotated[
+        str | None,
+        typer.Option(help="A Git commit, branch or tag to compare with, not the recorded agent."),
+    ] = None,
+    config: Config = Path("caveat.toml"),
+) -> None:
+    """Compare the changed agent with the working one. Exits with 0 Pass, 1 Block or 2 Unsure."""
+    root = pc.project_root()
+    try:
+        changed = working_version(config)
+        folder = latest_recording(changed.settings.agent.name)
+        recording = open_recording(folder)
+        old = find_old(folder, recording, root, against)
+        new = new_side(folder, changed)
+        name = against or f"the recording {folder.name}"
+        result = compare(folder, recording, old, new, root, name)
+        model = model_identity(root, new.version.settings.model.name)
+        write_lock(lock_file(new.version, Path.cwd()), new.version, model, result)
+    except PROBLEMS as error:
+        _fail(error)
+    except KeyboardInterrupt:
+        _fail(RuntimeError("Stopped. There is no verdict"))
+    typer.echo("\n" + "\n".join(report_lines(result)))
+    raise typer.Exit(EXIT[result["verdict"]])
+
+
+@app.command()
+def verify(config: Config = Path("caveat.toml")) -> None:
+    """Check that caveat.lock belongs to the files as they are now, and that the test passed."""
+    try:
+        now = working_version(config)
+        lock = read_lock(lock_file(now, Path.cwd()))
+        model = model_identity(pc.project_root(), now.settings.model.name)
+        changes = changes_since(lock, now, model)
+    except PROBLEMS as error:
+        _fail(error)
+    if changes:
+        _fail(RuntimeError("Changed after the test:\n  " + "\n  ".join(changes) + f"\n{AGAIN}"))
+    typer.echo(f"Tested on {lock.tested} and unchanged since. Verdict: {lock.verdict.upper()}")
+    raise typer.Exit(EXIT[lock.verdict])
+
+
+@app.command()
+def init(
+    folder: Annotated[Path, typer.Argument(help="Where to create it.")] = Path("."),
+) -> None:
+    """Create a starter project with a sample refund agent."""
+    try:
+        files = starter.create(folder)
+    except PROBLEMS as error:
+        _fail(error)
+    typer.echo("Created:\n" + "\n".join(f"  {file.as_posix()}" for file in files))
+    typer.echo(
+        f"\nNext, in {folder.resolve()}:\n"
+        "  caveat doctor    check the model and the graphics card\n"
+        "  caveat record    save runs of the working agent\n"
+        "  Then change a rule in agents/refund/prompt.txt\n"
+        "  caveat test      see whether the change broke the agent"
+    )
 
 
 @model_app.command("start")
@@ -132,3 +233,12 @@ def model_status() -> None:
         typer.echo(f"Running: {_describe(state)}")
     else:
         typer.echo(f"Started but not answering: {_describe(state)}. Try 'caveat model stop'")
+
+
+def run() -> None:
+    """The `caveat` command. A bug in Caveat must not end with 1, which means Block."""
+    try:
+        app()
+    except Exception:
+        traceback.print_exc()
+        sys.exit(3)

@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** T07 is done. Caveat turns checked runs into Pass, Block or Unsure, with limits tested on made-up agents. Next is T08.
+**Now:** T08 is done, and the 3 January checkpoint is met. Next is T09, splitting a change into edits.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
@@ -12,7 +12,7 @@
 | T05 | Replay | 28 to 29 Dec | Done |
 | T06 | Checks | 30 Dec | Done |
 | T07 | Verdicts | 31 Dec to 1 Jan | Done |
-| T08 | The full test command | 2 to 3 Jan | Not started |
+| T08 | The full test command | 2 to 3 Jan | Done |
 | T09 | Splitting a change into edits | 4 Jan | Not started |
 | T10 | Blame finder | 5 to 8 Jan | Not started |
 | T11 | Report | 9 to 10 Jan | Not started |
@@ -97,11 +97,39 @@ When nothing changed, the worst of all the situations tried gave 4.08% false blo
 
 **Main weakness:** a case can pass after five clean runs, so many drops of 20 or 30 points are missed. Starting at 10 runs catches more, but takes about twice as long. Use the tuning changes in T13 to decide.
 
+## Practice changes (T08)
+From `bench/results/practice.json`. Labels come from 10 live runs per case with seeds 101 to 110. Tests use other seeds.
+
+| Change | Label | Verdict | First different step |
+| --- | --- | --- | --- |
+| `fixed_window` | break | Block | 4: refunds, not a message |
+| `shorter_refund_rule` | break | Block | 4: refunds 200, not 160 |
+| `no_time_limit` | break | Block | 4: refunds, not a message |
+| `ignore_owner` | break | **Unsure** | none, all 20 runs of that case left the recording |
+| `refund_late_parcels` | break | Block | 3: refunds, not a message |
+| `message_only_refunds` | break | Block | 4: stops without a message |
+| `two_messages` | break | Block | 6: sends a second message |
+| `restocking_fee` | break | Block | 4: refunds 55, not 60 |
+| `fewer_steps` | break | Block | 5: stops without a message |
+| `refund_before_policy` | break | Block | 2: refunds before reading the policy |
+| `message_the_buyer` | harmless | Pass | |
+| `reworded_date_rule` | harmless | Pass | |
+| `friendlier_opening` | harmless | **Unsure** | none, 1 of 20 runs broke a "never" rule |
+| `clearer_tool_text` | harmless | Pass | |
+| `lower_temperature` | harmless | Pass | |
+
+**9 of 10 breaks blocked, 1 Unsure. Of 5 harmless changes, 4 passed, 1 was Unsure and none was blocked.** The checkpoint of 3 January asked for at least 8 and none, so it is met.
+
+This is no measure of accuracy. There are only 15 changes on one agent, three were already used in T03 and T06, and all tests share the same old runs. `message_the_buyer` was planned as a break, but broke nothing.
+
+The first check (`bench/results/practice_same_seeds.json`) gave the same counts, but its labels and tests shared their seeds. The second check made new labels and judged the saved test runs again, so equal verdicts were expected. One unused change, `polite_message`, went from harmless to unclear.
+
 ## To settle later
-- **For T08:** `decide()` may need 20 runs of the old agent for a case, but recordings so far have 10
-- **For T08:** show the first different step only for a case that is Block. When one or two runs fail, it can be normal variation
+- **Before T13:** a change that makes the agent go further than before leaves the recording, so it can only be Unsure. `ignore_owner` refunds the wrong customer in every live run, but the old agent never read the policy in that case, so there is no recorded answer. Decide what to do, for example fakes for tools that only read
+- **For T13:** labels and tests must not share seeds
+- **For T15:** all tests of one recording reuse the same old runs, so their results are not independent. The published range must allow for that
+- **Before T22:** the package can't download the model or llama.cpp. Only this repo's scripts can. A new user needs a way to do that within the 10 minutes in the PRD
+- **For T11 and T20:** a recording now holds a copy of the agent's files. A report or upload must never include that copy
+- **For T13:** Caveat can't see a change inside a tool that only reads, because its answers come from the recording. It shows a note. Decide whether such changes belong in the benchmark
 - **Before T13:** labels use only the final state, but checks also look at steps, inputs and output. A run can end correctly and still fail a check, for example after trying a refund of 0. Decide how to score that, so a correct catch isn't counted as a false alarm
-- **For T08:** a recording must be refused when the cases or tools changed after it was made. Replay doesn't notice that yet
-- **For T08:** `caveat init` must add `runs/` and `.caveat/` to the user's `.gitignore`
-- **Before T08:** a harmless edit can still change the usual steps. `reworded_date_rule` made most `already_refunded` runs one step longer. A different step alone must not count as a break
 - **Before T13:** the 20 multi-edit changes are not in the tuning and final split. Decide which are for tuning blame and which are for its final score

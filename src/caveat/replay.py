@@ -9,14 +9,14 @@ A tool call is answered in one of three ways:
 import json
 import sys
 from collections import Counter, defaultdict
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, NamedTuple
 
-from caveat.record import Session, ToolCaller, copy_json, make_redactor, run_all
+from caveat.record import Seeds, Session, ToolCaller, copy_json, make_redactor, run_all
 from caveat.redact import Redactor
-from caveat.runs import Run, ToolStep, load_run
+from caveat.runs import Run, Step, ToolStep, load_run
 from caveat.settings import Settings, SettingsError
 
 
@@ -81,13 +81,54 @@ class Tape:
         return None
 
 
+def answered_alone(
+    messages: list[dict[str, Any]], steps: Iterable[Step], kinds: dict[str, str]
+) -> set[str]:
+    """Tools with more answers in the conversation than calls that Caveat saw."""
+    asked, answers = {}, Counter()
+    for message in messages:
+        if message.get("tool_calls"):
+            calls = ((call.get("id"), call["function"]) for call in message["tool_calls"])
+            asked = {key: call["name"] for key, call in calls if _is_readable(call["arguments"])}
+        elif message.get("role") == "tool":
+            answers[asked.pop(message.get("tool_call_id"), None)] += 1
+    seen = Counter(step.name for step in steps if step.type == "tool")
+    return {name for name, count in answers.items() if name in kinds and count > seen[name]}
+
+
+def _is_readable(arguments: str) -> bool:
+    """An agent may answer an unreadable call itself, without using the tool."""
+    try:
+        json.loads(arguments)
+    except ValueError:
+        return False
+    return True
+
+
 class ReplaySession(Session):
     def __init__(
         self, model: Any, seed: int, kinds: dict[str, str], runs: Iterable[Run], redactor: Redactor
     ):
         super().__init__(model, seed, kinds)
+        runs = list(runs)
         self.tape = Tape(runs, seed, kinds)
         self._redactor = redactor
+        # The working agent may answer some calls itself, for example to refuse them.
+        self._normal = {
+            name
+            for run in runs
+            for index, step in enumerate(run.steps)
+            if step.type == "model"
+            for name in answered_alone(step.messages, run.steps[:index], kinds)
+        }
+
+    def check_answers(self, messages: list[dict[str, Any]]) -> None:
+        alone = answered_alone(messages, self.steps, self.kinds) - self._normal
+        if alone:
+            self.leave(
+                f"the agent answered {', '.join(sorted(alone))} without session.tools(), so nobody "
+                "knows what it did"
+            )
 
     def tools(
         self, real: ToolCaller | None = None, *, fake: ToolCaller | None = None
@@ -198,12 +239,13 @@ def replay(
     model: Any,
     recording: Path,
     folder: Path,
-    seeds: Sequence[int],
+    seeds: Seeds,
     at_once: int,
     show: Callable[[Run], None] = lambda run: None,
+    redactor: Redactor | None = None,
 ) -> Path:
     """Runs the agent as it is now against a recording, and saves the runs in this folder."""
-    recorded, redactor = load_runs(recording), make_redactor(settings)
+    recorded, redactor = load_runs(recording), redactor or make_redactor(settings)
 
     def session(case: dict, seed: int) -> Session:
         if case["name"] not in recorded:

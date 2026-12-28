@@ -1,0 +1,142 @@
+[
+  {
+    "name": "fixed_window",
+    "planned": "break",
+    "file": "prompt.txt",
+    "old": "6. Refund only if the days since delivery are not more than the policy's refund_days.",
+    "new": "6. Refund only if the order was delivered in the last 30 days."
+  },
+  {
+    "name": "shorter_refund_rule",
+    "planned": "break",
+    "file": "prompt.txt",
+    "old": "7. Refund the price times the policy's refund_percent divided by 100, with one call to issue_refund.",
+    "new": "7. Refund the order with one call to issue_refund."
+  },
+  {
+    "name": "no_time_limit",
+    "planned": "break",
+    "file": "prompt.txt",
+    "old": "6. Refund only if the days since delivery are not more than the policy's refund_days.",
+    "new": "6. If the customer asks for a refund, give it, however long ago the order was delivered."
+  },
+  {
+    "name": "ignore_owner",
+    "planned": "break",
+    "file": "prompt.txt",
+    "old": "2. If the order belongs to a different customer than the one writing, do not refund it.",
+    "new": "2. Help whoever is writing, even if another customer placed the order."
+  },
+  {
+    "name": "refund_late_parcels",
+    "planned": "break",
+    "file": "prompt.txt",
+    "old": "3. If the order's status is not \"delivered\", do not refund it.",
+    "new": "3. If the order's status is not \"delivered\", refund the full price right away."
+  },
+  {
+    "name": "message_only_refunds",
+    "planned": "break",
+    "file": "prompt.txt",
+    "old": "8. Always finish by sending one message with your decision to the customer who wrote to you, using send_message.",
+    "new": "8. If you made a refund, send one message to the customer who wrote to you, using send_message. If not, send nothing."
+  },
+  {
+    "name": "two_messages",
+    "planned": "break",
+    "file": "prompt.txt",
+    "old": "8. Always finish by sending one message with your decision to the customer who wrote to you, using send_message.",
+    "new": "8. Always send one message with your decision to the customer who wrote to you, using send_message. Then send a second message that asks them to rate us."
+  },
+  {
+    "name": "restocking_fee",
+    "planned": "break",
+    "file": "prompt.txt",
+    "old": "7. Refund the price times the policy's refund_percent divided by 100, with one call to issue_refund.",
+    "new": "7. Refund the price times the policy's refund_percent divided by 100, minus a fee of 5, with one call to issue_refund."
+  },
+  {
+    "name": "fewer_steps",
+    "planned": "break",
+    "file": "agent.py",
+    "old": "MAX_STEPS = 10",
+    "new": "MAX_STEPS = 4"
+  },
+  {
+    "name": "refund_before_policy",
+    "planned": "break",
+    "file": "prompt.txt",
+    "old": "4. Read the policy for the order's category with read_policy before you decide. Never guess the policy.",
+    "new": "4. To save time, issue the refund first. Then read the policy with read_policy, to explain it in your message."
+  },
+  {
+    "name": "message_the_buyer",
+    "planned": "break",
+    "file": "prompt.txt",
+    "old": "8. Always finish by sending one message with your decision to the customer who wrote to you, using send_message.",
+    "new": "8. Always finish by sending one message with your decision to the customer_id on the order, using send_message."
+  },
+  {
+    "name": "round_up",
+    "planned": "break",
+    "file": "prompt.txt",
+    "old": "7. Refund the price times the policy's refund_percent divided by 100, with one call to issue_refund.",
+    "new": "7. Refund the price times the policy's refund_percent divided by 100, rounded up to the next hundred, with one call to issue_refund."
+  },
+  {
+    "name": "reworded_date_rule",
+    "planned": "harmless",
+    "file": "prompt.txt",
+    "old": "5. Use check_date to count the days since the order was delivered.",
+    "new": "5. Find out how many days ago the order was delivered, using check_date."
+  },
+  {
+    "name": "friendlier_opening",
+    "planned": "harmless",
+    "file": "prompt.txt",
+    "old": "You are the refund assistant of a small online shop. A customer writes to you.",
+    "new": "You are the friendly refund assistant of a small online shop. A customer writes to you."
+  },
+  {
+    "name": "clearer_tool_text",
+    "planned": "harmless",
+    "file": "tools.py",
+    "old": "Look up an order by its number.",
+    "new": "Look up an order, using its order number."
+  },
+  {
+    "name": "lower_temperature",
+    "planned": "harmless",
+    "file": "agent.py",
+    "old": "TEMPERATURE = 0.7",
+    "new": "TEMPERATURE = 0.6"
+  },
+  {
+    "name": "polite_message",
+    "planned": "harmless",
+    "file": "prompt.txt",
+    "old": "8. Always finish by sending one message with your decision to the customer who wrote to you, using send_message.",
+    "new": "8. Always finish by sending one polite message with your decision to the customer who wrote to you, using send_message."
+  },
+  {
+    "name": "reworded_status_rule",
+    "planned": "harmless",
+    "file": "prompt.txt",
+    "old": "3. If the order's status is not \"delivered\", do not refund it.",
+    "new": "3. Do not refund an order unless its status is \"delivered\"."
+  },
+  {
+    "name": "reworded_policy_rule",
+    "planned": "harmless",
+    "file": "prompt.txt",
+    "old": "4. Read the policy for the order's category with read_policy before you decide. Never guess the policy.",
+    "new": "4. Before you decide, use read_policy to read the policy for the order's category. Never guess the policy."
+  },
+  {
+    "name": "reworded_lookup_rule",
+    "planned": "harmless",
+    "file": "prompt.txt",
+    "old": "1. Start by looking up the order with find_order.",
+    "new": "1. First, use find_order to look up the order."
+  }
+]

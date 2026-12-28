@@ -17,10 +17,20 @@ dependencies = ["httpx>=0.29,<1", "pydantic>=2.14,<3", "scipy>=1.16,<2", "typer>
 dev = ["pytest==9.2.0", "ruff==0.17.8"]
 
 [project.scripts]
-caveat = "caveat.cli:app"
+caveat = "caveat.cli:run"
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests"]
+include = ["/src", "/tests", "/agents/refund"]
+
+# `caveat init` copies these. They stay out of src so that there is only one refund agent.
+[tool.hatch.build.targets.wheel.force-include]
+"agents/refund/agent.py" = "caveat/starter/agent.py"
+"agents/refund/cases.json" = "caveat/starter/cases.json"
+"agents/refund/caveat.toml" = "caveat/starter/caveat.toml"
+"agents/refund/prompt.txt" = "caveat/starter/prompt.txt"
+"agents/refund/record.py" = "caveat/starter/record.py"
+"agents/refund/rules.toml" = "caveat/starter/rules.toml"
+"agents/refund/tools.py" = "caveat/starter/tools.py"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

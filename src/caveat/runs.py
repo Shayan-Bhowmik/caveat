@@ -5,6 +5,7 @@ call, in order. Last line: how the run ended. A file without that last line is i
 """
 
 import json
+import time
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
@@ -78,6 +79,18 @@ class Run(_Line):
     @property
     def tokens(self) -> int:
         return sum(s.prompt_tokens + s.output_tokens for s in self.steps if s.type == "model")
+
+
+def move(source: Path, target: Path) -> None:
+    """Renames. Windows can refuse for a moment while antivirus looks at new files."""
+    for wait in (0.1, 0.3, 1, 3, None):
+        try:
+            source.replace(target)
+            return
+        except PermissionError:
+            if wait is None:
+                raise
+            time.sleep(wait)
 
 
 def save_run(run: Run, file: Path, redactor: Redactor) -> Run:
