@@ -38,3 +38,8 @@ Earlier choices are in "Decisions so far" in `PLAN.md`.
 | 28 Dec 2026 | T05 | A recorded answer that came after other actions than in this run is used, but counted as "out of order" | It is the recorded answer for that call, but it could be out of date, so it must be visible |
 | 28 Dec 2026 | T05 | A recorded error is raised again only if the same error can be rebuilt exactly. Otherwise the run stops | A different kind of error could make the agent behave differently |
 | 28 Dec 2026 | T05 | `caveat record` also replays the same agent and saves that as `baseline` | Both sides of a comparison must run under replay. It doubles the time |
+| 28 Dec 2026 | T06 | Rules are in their own file, `rules.toml`. The expected final state stays with each case | The rules fit on one screen, and T08 can notice when only the rules changed |
+| 28 Dec 2026 | T06 | A rule about a tool or field that doesn't exist is an error | It would never apply, and the test would pass without checking anything |
+| 28 Dec 2026 | T06 | An answer with an `error` field counts as a call that didn't work. It can't satisfy "must", or "before" | Asking for a policy that doesn't exist is not the same as reading the policy |
+| 28 Dec 2026 | T06 | A run that left the recording fails only for something it already did wrong. Otherwise it is marked "left" | It didn't finish, so a missing step or a wrong final state proves nothing |
+| 28 Dec 2026 | T06 | The first different step is the first place where an action's share of the runs changes by at least 50 points | Agents vary a little even without a change. The old method also failed when the original runs varied at that step |

@@ -20,16 +20,17 @@ from caveat.runs import Run, ToolStep, load_run
 from caveat.settings import Settings, SettingsError
 
 
+def plain(value: Any) -> Any:
+    """The same JSON data with whole numbers written in one way: 60, not 60.0."""
+    if isinstance(value, dict):
+        return {name: plain(inner) for name, inner in value.items()}
+    if isinstance(value, list):
+        return [plain(inner) for inner in value]
+    return int(value) if isinstance(value, float) and value.is_integer() else value
+
+
 def canonical(value: Any) -> str:
     """The same text for inputs that mean the same: 60 and 60.0, or fields in another order."""
-
-    def plain(part: Any) -> Any:
-        if isinstance(part, dict):
-            return {name: plain(inner) for name, inner in part.items()}
-        if isinstance(part, list):
-            return [plain(inner) for inner in part]
-        return int(part) if isinstance(part, float) and part.is_integer() else part
-
     return json.dumps(plain(value), sort_keys=True)
 
 

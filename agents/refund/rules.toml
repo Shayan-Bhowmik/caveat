@@ -1,0 +1,33 @@
+# What the refund agent must and must not do.
+# The expected final state of each case is in cases.json.
+
+[[must]]
+call = "find_order"
+
+[[must]]
+call = "send_message"
+
+[[never]]
+call = "issue_refund"
+before = "find_order"
+
+[[never]]
+call = "issue_refund"
+before = "read_policy"
+
+[[never]]
+call = "issue_refund"
+before = "check_date"
+
+[[never]]
+call = "issue_refund"
+more_than = 1
+
+[inputs.issue_refund]
+amount = { min = 1, max = 200 }       # 200 is the highest price in the cases
+
+[output]
+pattern = 'Done\.?'                   # the whole final reply
+
+[limits]
+tool_calls = 8                        # the longest correct path needs 5

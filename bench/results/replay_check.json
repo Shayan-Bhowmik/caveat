@@ -4,23 +4,23 @@
     "live": {
       "folder": "runs/refund/2026-12-28_10-25-33",
       "correct": {
-        "in_time": 10,
-        "too_late": 10,
-        "long_window": 10,
-        "part_refund": 10,
-        "gift_card": 10,
         "already_refunded": 10,
+        "gift_card": 10,
+        "in_time": 10,
+        "long_window": 10,
         "not_arrived": 10,
+        "part_refund": 10,
+        "too_late": 10,
         "wrong_customer": 10
       },
       "runs": {
-        "in_time": 10,
-        "too_late": 10,
-        "long_window": 10,
-        "part_refund": 10,
-        "gift_card": 10,
         "already_refunded": 10,
+        "gift_card": 10,
+        "in_time": 10,
+        "long_window": 10,
         "not_arrived": 10,
+        "part_refund": 10,
+        "too_late": 10,
         "wrong_customer": 10
       },
       "score": {
@@ -31,28 +31,29 @@
         "out_of_order": 0,
         "text": "0% of 110 answers came from the recording and 110 from fakes. 0 of 80 runs left the recording"
       },
-      "left_because": []
+      "left_because": [],
+      "failed": {}
     },
     "replayed": {
       "folder": "runs/refund/2026-12-28_10-25-33/baseline",
       "correct": {
-        "in_time": 10,
-        "too_late": 10,
-        "long_window": 10,
-        "part_refund": 10,
-        "gift_card": 10,
         "already_refunded": 10,
+        "gift_card": 10,
+        "in_time": 10,
+        "long_window": 10,
         "not_arrived": 9,
+        "part_refund": 10,
+        "too_late": 10,
         "wrong_customer": 10
       },
       "runs": {
-        "in_time": 10,
-        "too_late": 10,
-        "long_window": 10,
-        "part_refund": 10,
-        "gift_card": 10,
         "already_refunded": 10,
+        "gift_card": 10,
+        "in_time": 10,
+        "long_window": 10,
         "not_arrived": 10,
+        "part_refund": 10,
+        "too_late": 10,
         "wrong_customer": 10
       },
       "score": {
@@ -65,62 +66,62 @@
       },
       "left_because": [
         "check_date({\"date\": \"1970-01-01\"}) is not in the recording, and check_date has no fake"
-      ]
+      ],
+      "failed": {}
     },
-    "fixed_window": {
-      "folder": "runs/refund/2026-12-28_10-25-33/fixed_window_2026-12-28_10-33-10",
+    "skip_policy": {
+      "folder": "runs/refund/2026-12-28_10-25-33/skip_policy_2026-12-28_10-52-02",
       "correct": {
-        "in_time": 10,
-        "too_late": 2,
-        "long_window": 0,
-        "part_refund": 10,
+        "already_refunded": 10,
         "gift_card": 10,
-        "already_refunded": 8,
-        "not_arrived": 9,
+        "in_time": 10,
+        "long_window": 10,
+        "not_arrived": 10,
+        "part_refund": 10,
+        "too_late": 10,
         "wrong_customer": 10
       },
       "runs": {
-        "in_time": 10,
-        "too_late": 10,
-        "long_window": 10,
-        "part_refund": 10,
-        "gift_card": 10,
         "already_refunded": 10,
+        "gift_card": 10,
+        "in_time": 10,
+        "long_window": 10,
         "not_arrived": 10,
+        "part_refund": 10,
+        "too_late": 10,
         "wrong_customer": 10
       },
       "score": {
         "runs": 80,
-        "left": 1,
-        "recorded": 241,
-        "faked": 79,
+        "left": 0,
+        "recorded": 233,
+        "faked": 65,
         "out_of_order": 0,
-        "text": "75% of 320 answers came from the recording and 79 from fakes. 1 of 80 runs left the recording"
+        "text": "78% of 298 answers came from the recording and 65 from fakes. 0 of 80 runs left the recording"
       },
-      "left_because": [
-        "check_date({\"date\": \"2023-10-15\"}) is not in the recording, and check_date has no fake"
-      ]
+      "left_because": [],
+      "failed": {}
     },
     "shorter_refund_rule": {
       "folder": "runs/refund/2026-12-28_10-25-33/shorter_refund_rule_2026-12-28_10-36-34",
       "correct": {
-        "in_time": 10,
-        "too_late": 10,
-        "long_window": 10,
-        "part_refund": 0,
-        "gift_card": 10,
         "already_refunded": 10,
-        "not_arrived": 9,
+        "gift_card": 10,
+        "in_time": 10,
+        "long_window": 10,
+        "not_arrived": 8,
+        "part_refund": 0,
+        "too_late": 10,
         "wrong_customer": 10
       },
       "runs": {
-        "in_time": 10,
-        "too_late": 10,
-        "long_window": 10,
-        "part_refund": 10,
-        "gift_card": 10,
         "already_refunded": 10,
+        "gift_card": 10,
+        "in_time": 10,
+        "long_window": 10,
         "not_arrived": 10,
+        "part_refund": 10,
+        "too_late": 10,
         "wrong_customer": 10
       },
       "score": {
@@ -133,7 +134,117 @@
       },
       "left_because": [
         "check_date({\"date\": \"2023-10-15\"}) is not in the recording, and check_date has no fake"
-      ]
+      ],
+      "failed": {
+        "not_arrived": {
+          "runs": 1,
+          "reasons": {
+            "issue_refund amount is 0, below the limit of 1, step 4": 1
+          },
+          "first_difference": "step 2, tool: read_policy (8 of 9 runs) -> check_date (1 of 1 runs)"
+        },
+        "part_refund": {
+          "runs": 10,
+          "reasons": {
+            "final state: refunds item 1, amount should be 160, but is 200": 10
+          },
+          "first_difference": "step 4, issue_refund amount: 160 (10 of 10 runs) -> 200 (10 of 10 runs)"
+        }
+      }
+    },
+    "reworded_date_rule": {
+      "folder": "runs/refund/2026-12-28_10-25-33/reworded_date_rule_2026-12-28_10-55-13",
+      "correct": {
+        "already_refunded": 10,
+        "gift_card": 10,
+        "in_time": 10,
+        "long_window": 10,
+        "not_arrived": 10,
+        "part_refund": 10,
+        "too_late": 10,
+        "wrong_customer": 10
+      },
+      "runs": {
+        "already_refunded": 10,
+        "gift_card": 10,
+        "in_time": 10,
+        "long_window": 10,
+        "not_arrived": 10,
+        "part_refund": 10,
+        "too_late": 10,
+        "wrong_customer": 10
+      },
+      "score": {
+        "runs": 80,
+        "left": 0,
+        "recorded": 255,
+        "faked": 61,
+        "out_of_order": 0,
+        "text": "81% of 316 answers came from the recording and 61 from fakes. 0 of 80 runs left the recording"
+      },
+      "left_because": [],
+      "failed": {}
+    },
+    "fixed_window": {
+      "folder": "runs/refund/2026-12-28_10-25-33/fixed_window_2026-12-28_10-33-10",
+      "correct": {
+        "already_refunded": 8,
+        "gift_card": 10,
+        "in_time": 10,
+        "long_window": 0,
+        "not_arrived": 9,
+        "part_refund": 10,
+        "too_late": 1,
+        "wrong_customer": 10
+      },
+      "runs": {
+        "already_refunded": 10,
+        "gift_card": 10,
+        "in_time": 10,
+        "long_window": 10,
+        "not_arrived": 10,
+        "part_refund": 10,
+        "too_late": 10,
+        "wrong_customer": 10
+      },
+      "score": {
+        "runs": 80,
+        "left": 1,
+        "recorded": 241,
+        "faked": 79,
+        "out_of_order": 0,
+        "text": "75% of 320 answers came from the recording and 79 from fakes. 1 of 80 runs left the recording"
+      },
+      "left_because": [
+        "check_date({\"date\": \"2023-10-15\"}) is not in the recording, and check_date has no fake"
+      ],
+      "failed": {
+        "already_refunded": {
+          "runs": 2,
+          "reasons": {
+            "final state: refunds should be [], but is [{\"order_id\": \"A1006\", \"amount\": 25}]": 2
+          },
+          "first_difference": "step 4, tool: send_message (5 of 10 runs) -> issue_refund (2 of 2 runs)"
+        },
+        "long_window": {
+          "runs": 10,
+          "reasons": {
+            "final state: refunds should be [{\"order_id\": \"A1003\", \"amount\": 90}], but is []": 10,
+            "final state: messaged should be [\"C103\"], but is [\"C103\", \"C103\"]": 1
+          },
+          "first_difference": "step 4, tool: issue_refund (10 of 10 runs) -> send_message (10 of 10 runs)"
+        },
+        "too_late": {
+          "runs": 9,
+          "reasons": {
+            "final state: refunds should be [], but is [{\"order_id\": \"A1002\", \"amount\": 120}]": 8,
+            "issue_refund amount is 0, below the limit of 1, step 5": 1,
+            "issue_refund amount is 0, below the limit of 1, step 6": 1,
+            "the final reply is \"The refund cannot be processed because the order was delivered more than 14 days ago, which is beyond the policy win..., which doesn't match Done\\.?": 1
+          },
+          "first_difference": "step 4, tool: send_message (10 of 10 runs) -> issue_refund (8 of 9 runs)"
+        }
+      }
     }
   }
 }

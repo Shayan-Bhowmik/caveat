@@ -85,3 +85,16 @@
 1. **How do you know that replay never makes something up?** There are only two places an answer can come from: a saved run or the developer's own fake. Without either, the run stops. The real tools are dropped when the session starts, so no code can call them. A test tries many calls and checks where each answer came from.
 2. **What if the agent catches the stop signal?** The signal isn't a normal error, so `except Exception` doesn't catch it. Even if the agent catches everything, the session remembers and marks the run.
 3. **Why run the fake when you already have a recorded answer?** The fake is where refunds and messages are kept. If it were skipped, the final state would miss them. It also notices when an earlier step was different, so the recorded answer no longer fits.
+
+## T06: Checks
+**What was built**
+- A rules file for each agent: what it must do, what it must never do, allowed inputs, the format of the final reply, and limits
+- A check of every run against those rules and the expected final state, with a plain reason for each failure
+- A comparison that finds the first step where two groups of runs do something different
+
+**Why:** "it failed" doesn't help anyone. "The refund amount should be 160, but is 200, first different at step 4" tells a developer where to look.
+
+**Interview questions**
+1. **Why not ask an AI whether the run was good?** It could be wrong, and nobody could check why it decided that. Rules give the same answer every time, and each failure has a reason that can be explained.
+2. **What if someone misspells a rule?** The test stops with an error. A rule about a tool that doesn't exist would never apply, so the test would look fine without checking anything.
+3. **How do you find the step that changed, if agents are random?** I compare how common each action is at each step. An action must become much more or much less common, by at least half of the runs. Small shifts and different wording are ignored.

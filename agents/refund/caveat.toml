@@ -5,6 +5,7 @@
 name = "refund"
 run = "agents.refund.record:run"      # file:function that runs one case
 cases = "agents/refund/cases.json"
+rules = "agents/refund/rules.toml"
 
 [model]
 name = "Qwen3.5-4B"

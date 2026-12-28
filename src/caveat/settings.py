@@ -20,21 +20,22 @@ class SettingsError(Exception):
     """The message says what happened and what to do next."""
 
 
-class _Section(BaseModel):
+class Section(BaseModel):
     model_config = ConfigDict(extra="forbid")  # A misspelled setting must not be ignored.
 
 
-class Agent(_Section):
+class Agent(Section):
     name: str = Field(pattern=r"^[\w-]+$")  # Also a folder name.
     run: str = Field(pattern=r"^[\w.]+:\w+$")
     cases: Path
+    rules: Path | None = None
 
 
-class ModelChoice(_Section):
+class ModelChoice(Section):
     name: Literal[MODELS]
 
 
-class Secrets(_Section):
+class Secrets(Section):
     patterns: list[str] = []
 
     @field_validator("patterns")
@@ -50,7 +51,7 @@ class Secrets(_Section):
         return patterns
 
 
-class Settings(_Section):
+class Settings(Section):
     agent: Agent
     model: ModelChoice = ModelChoice(name=MODELS[0])
     tools: dict[str, ToolKind]
@@ -58,10 +59,14 @@ class Settings(_Section):
 
 
 def load_settings(file: Path) -> Settings:
+    return load_toml(file, Settings)
+
+
+def load_toml[T: BaseModel](file: Path, kind: type[T]) -> T:
     try:
-        return Settings.model_validate(tomllib.loads(file.read_text(encoding="utf-8")))
+        return kind.model_validate(tomllib.loads(file.read_text(encoding="utf-8")))
     except FileNotFoundError as error:
-        raise SettingsError(f"{file} is missing. Create it, or name it with --config") from error
+        raise SettingsError(f"{file} is missing. Create it, or correct its name") from error
     except (tomllib.TOMLDecodeError, UnicodeDecodeError) as error:
         raise SettingsError(f"{file} can't be read: {error}") from error
     except ValidationError as error:

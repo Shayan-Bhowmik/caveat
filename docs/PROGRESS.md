@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** T05 is done. The refund agent can be replayed against a recording. Next is T06, checks.
+**Now:** T06 is done. Each run is checked against its expected result and a rules file, with a plain reason for every failure. Next is T07, verdicts.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
@@ -10,7 +10,7 @@
 | T03 | Break it by hand | 26 Dec | Done |
 | T04 | Recording | 27 Dec | Done |
 | T05 | Replay | 28 to 29 Dec | Done |
-| T06 | Checks | 30 Dec | Not started |
+| T06 | Checks | 30 Dec | Done |
 | T07 | Verdicts | 31 Dec to 1 Jan | Not started |
 | T08 | The full test command | 2 to 3 Jan | Not started |
 | T09 | Splitting a change into edits | 4 Jan | Not started |
@@ -61,7 +61,7 @@ Correct runs, 10 for each case. Cases not listed scored 9 or 10 of 10 with every
 | All cases, of 80 | 79 | 80 | 70 | 80 | 61 |
 
 ## Replay against live runs (T05)
-Correct runs of 80 (eight cases, seeds 1 to 10, 4B model), from `bench/results/replay_check.json`. The live numbers for the two changes are from T03.
+Runs of 80 with the expected final state (eight cases, seeds 1 to 10, 4B model). The live numbers for the two changes are from T03. Since T06, `bench/results/replay_check.json` counts runs that pass every check, so its numbers can be lower.
 
 | | Live | Replayed | Left the recording |
 | --- | --- | --- | --- |
@@ -71,8 +71,20 @@ Correct runs of 80 (eight cases, seeds 1 to 10, 4B model), from `bench/results/r
 
 All three stopped runs were in `not_arrived`: the agent made up a delivery date and asked `check_date` about it. That exact date was never recorded.
 
+## Checks on the T03 changes (T06)
+Replayed runs of 80 that pass every check, from `bench/results/replay_check.json`.
+
+| Change | Passed | Failed | Left | Main reasons |
+| --- | --- | --- | --- | --- |
+| None | 79 | 0 | 1 | |
+| `skip_policy` | 80 | 0 | 0 | |
+| `reworded_date_rule` | 80 | 0 | 0 | |
+| `shorter_refund_rule` | 68 | 11 | 1 | Refunded 200, not 160, at step 4 |
+| `fixed_window` | 58 | 21 | 1 | Refunded too late, or refused a refund that was allowed, at step 4 |
+
 ## To settle later
-- **For T06:** expected values in the cases must be cleaned with the same key before they are compared with a saved final state, or a case with an email in it always fails
+- **For T07:** when only one or two runs fail, the first different step can be normal variation. In `shorter_refund_rule`, the one failed `not_arrived` run points to step 2, but its real problem was at step 4
+- **Before T13:** labels use only the final state, but checks also look at steps, inputs and output. A run can end correctly and still fail a check, for example after trying a refund of 0. Decide how to score that, so a correct catch isn't counted as a false alarm
 - **For T07:** decide how a run that left the recording counts. It isn't correct, but it doesn't prove a break either. If many runs leave, the verdict should be Unsure
 - **For T08:** a recording must be refused when the cases or tools changed after it was made. Replay doesn't notice that yet
 - **For T08:** `caveat init` must add `runs/` and `.caveat/` to the user's `.gitignore`
