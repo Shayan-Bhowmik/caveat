@@ -128,3 +128,16 @@
 3. **What can this test not see?** A change inside a tool that only looks things up. Its answers come from the recording, so the new code never runs. Caveat shows a note when code changed, and recording again covers it.
 4. **What if the changed agent calls a real tool directly?** During a test, Python reports network connections, other programs and file changes before they happen, and Caveat stops them. If the agent answers a tool call without the session, the run stops and counts as unknown, which counts against a Pass. This catches mistakes. It isn't a sandbox against someone who tries to get around it.
 5. **What was wrong with your first practice result?** The labels and the tests used the same seeds, so Caveat mostly judged the runs that had decided the label. I kept that result, wrote down why it was too kind, and gave the labels their own seeds.
+
+## T09: Splitting a change into edits
+**What was built**
+- A way to split a change into small edits: prompt lines, tool descriptions, settings, the model choice and blocks of code
+- A way to build the agent with any mix of those edits, in its own folder
+- A check that skips a mix that can't run, and says why
+
+**Why:** to find the guilty edit, T10 has to test the agent with only some of the edits. That only works if every mix is built exactly right and the developer's own files are never touched.
+
+**Interview questions**
+1. **Why not use the blocks that Git shows?** They are too big. Git puts six changed prompt lines next to each other in one block, so blame could only say "one of these six". I compare the lines inside a block and match each old line with its new version.
+2. **How do you know that the mixes are right?** Each edit remembers its place in the old text, so one edit can't move another. Tests make hundreds of random changes and check that all edits give exactly the new version, none give the old one, and a mix has only the chosen edits.
+3. **What if half of a code change can't run?** Then it says nothing about the prompt or the model, so it must not be tested. Caveat loads each mix first and looks for names that don't exist. It can't catch everything: some mistakes only show while the agent runs.

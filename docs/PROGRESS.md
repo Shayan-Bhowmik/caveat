@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** T08 is done, and the 3 January checkpoint is met. Next is T09, splitting a change into edits.
+**Now:** T09 is done. Next is T10, the blame finder. Version 0.0.1 is on PyPI as an early alpha.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
@@ -13,7 +13,7 @@
 | T06 | Checks | 30 Dec | Done |
 | T07 | Verdicts | 31 Dec to 1 Jan | Done |
 | T08 | The full test command | 2 to 3 Jan | Done |
-| T09 | Splitting a change into edits | 4 Jan | Not started |
+| T09 | Splitting a change into edits | 4 Jan | Done |
 | T10 | Blame finder | 5 to 8 Jan | Not started |
 | T11 | Report | 9 to 10 Jan | Not started |
 | T12 | Two more agents | 11 to 12 Jan | Not started |
@@ -125,6 +125,9 @@ This is no measure of accuracy. There are only 15 changes on one agent, three we
 The first check (`bench/results/practice_same_seeds.json`) gave the same counts, but its labels and tests shared their seeds. The second check made new labels and judged the saved test runs again, so equal verdicts were expected. One unused change, `polite_message`, went from harmless to unclear.
 
 ## To settle later
+- **For T10:** a change can have more than eight edits. Adding a rule in the middle of a numbered prompt changes the number of every later rule, and each is an edit. T10 must group them or say "couldn't tell"
+- **For T10:** some mixes load, but crash or stop only while running, for example when a tool is in the code but not yet in `caveat.toml`. If neither the old nor the new agent does that, the mix must count as "can't run", not as broken
+- **For T10:** edits labelled `test` (cases and rules) must stay out of the search. The new version's cases and rules judge every mix
 - **Before T13:** a change that makes the agent go further than before leaves the recording, so it can only be Unsure. `ignore_owner` refunds the wrong customer in every live run, but the old agent never read the policy in that case, so there is no recorded answer. Decide what to do, for example fakes for tools that only read
 - **For T13:** labels and tests must not share seeds
 - **For T15:** all tests of one recording reuse the same old runs, so their results are not independent. The published range must allow for that
