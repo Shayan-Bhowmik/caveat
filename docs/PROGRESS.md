@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** T13 is done. Next is T14, tune and lock. Push the labels before starting it. Version 0.0.1 is on PyPI as an early alpha.
+**Now:** T14 is built and waits for the tuning run (`python bench/tune.py`, about 2 hours). Then the settings get locked. Version 0.0.1 is on PyPI as an early alpha.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
@@ -18,7 +18,7 @@
 | T11 | Report | 9 to 10 Jan | Done |
 | T12 | Two more agents | 11 to 12 Jan | Done |
 | T13 | Build the benchmark | 13 to 15 Jan | Done |
-| T14 | Tune and lock | 16 to 17 Jan | Not started |
+| T14 | Tune and lock | 16 to 17 Jan | Built, waiting for the tuning run |
 | T15 | Final test | 18 to 19 Jan | Not started |
 | T16 | Website base and Product page | 20 to 21 Jan | Not started |
 | T17 | The other four pages | 22 to 23 Jan | Not started |
@@ -206,3 +206,8 @@ Both Unsure results have one cause: the agent asked `check_path` about a path th
 - **Before T22:** the package can't download the model or llama.cpp. Only this repo's scripts can. A new user needs a way to do that within the 10 minutes in the PRD
 - **For T20:** a recording holds a copy of the agent's files. Upload only `report.json`, never that copy. The report still shows every edit and up to three lines around the guilty one, so the user should see that before sharing. An error message in it can also contain a folder name from the PC
 - **For T16:** the report uses the font Geist only if the PC has it, otherwise Arial. The font files are not in the page. Decide whether to embed them when the website adds them
+
+## Tune and lock (T14)
+Tuning results: not measured yet. The rule, the candidates and the methods were written into `docs/DECISIONS.md` before the first tuning run.
+
+The path of the final script was tried on the real model with four tuning changes and provisional settings, on 29 December 2026. It worked, including a change to the 2B model and blame. That try doesn't count as a result.

@@ -200,3 +200,17 @@
 1. **Isn't it unfair to test a tool on breaks you wrote yourself?** It is a limit, and I say so. To reduce it, labels come from data and not from my plan, the final changes stay untouched until the settings are locked, and I included four breaks of a kind that Caveat mostly can't see.
 2. **Why not simply use every break that I planned?** Some break nothing, because the model finds another way. Of 68 breaks that I labelled, 4 were harmless and 4 were unclear. One harmless rewording even broke the agent. Counting those as missed breaks would be wrong, and so would counting a harmless change that really breaks something as a false alarm.
 3. **How do you prove that you didn't adjust the labels later?** Labels and split are pushed to a public repo before the settings are tuned. The split file also holds a fingerprint of every file that a label depends on, and the scripts refuse to go on if one changed.
+
+## T14: Tune and lock
+**What was built**
+- `bench/methods.py`: three simple methods and EvalView, to compare Caveat with
+- `bench/tune.py`, which runs the 30 tuning changes and picks the settings by a fixed rule
+- `bench/settings.lock.json`: the chosen settings, with a fingerprint of the code, the agents, the labels and the models
+- `bench/final.py`, the final test. It refuses to start if anything in the lock changed, and it runs only once
+
+**Why:** settings can be adjusted until the results look good. So the rule for choosing them was written down before any run, only 30 changes may be used for it, and the other 60 stay untouched until everything is locked.
+
+**Interview questions**
+1. **Why did you compare with simple methods?** Without them, a good score means little. If one run per case were just as good, nobody would need Caveat. Every method gets the same saved runs, so the difference comes from the method and not from luck.
+2. **Isn't the comparison with EvalView unfair?** It has limits, and I name them. I use its strict comparison on my saved runs, with up to five baselines, and its options are tuned by the same rule as Caveat's. I don't use its default mode, because that needs an AI judge or hand-written expectations. So I can't say that Caveat is better than EvalView as a whole.
+3. **How do I know that you ran the final test only once?** The settings and labels are in the public repo before the result. The script refuses a second run and notices edited files. I could still cheat on my own PC, so the honest answer is that the public dates and the saved runs make it checkable, not impossible.

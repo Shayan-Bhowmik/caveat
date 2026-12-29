@@ -17,7 +17,7 @@ from itertools import product
 from pathlib import Path
 
 from caveat.checks import Failure, Result
-from caveat.verdict import LIMITS, decide
+from caveat.verdict import LIMITS, VerdictLimits, decide
 
 ROOT = Path(__file__).resolve().parents[1]
 SAVED = ROOT / "bench" / "results" / "simulation.json"
@@ -52,12 +52,12 @@ class Scenario:
     rest: Agent
 
 
-def simulate(scenario: Scenario, suites: int) -> dict:
+def simulate(scenario: Scenario, suites: int, limits: VerdictLimits = LIMITS) -> dict:
     rng = random.Random(repr(scenario))  # The same scenario always gives the same result.
     verdicts, used = Counter(), 0
     names = [str(number) for number in range(scenario.cases)]
     for _ in range(suites):
-        most = LIMITS.runs[-1]
+        most = limits.runs[-1]
         pairs = {name: [scenario.rest.runs(rng, most) for _ in range(2)] for name in names}
         pairs["0"] = [scenario.old.runs(rng, most), scenario.new.runs(rng, most)]
         decision = decide(
@@ -65,6 +65,7 @@ def simulate(scenario: Scenario, suites: int) -> dict:
                 name: (pairs[name][0][:count], pairs[name][1][:count]) for name in wanted
             },
             names,
+            limits,
         )
         verdicts[decision.verdict] += 1
         used += decision.cases["0"].new.runs
@@ -96,6 +97,13 @@ def drops() -> list[Scenario]:
         new = Agent(round(old - drop, 2), drop if never else 0.0)
         found.append(Scenario(cases, Agent(old), new, Agent(1.0)))
     return found
+
+
+def false_blocks(limits: VerdictLimits, suites: int = SUITES) -> float:
+    """The highest rate of false blocks for a whole test suite, when nothing changed."""
+    with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) // 2)) as pool:
+        jobs = [pool.submit(simulate, scenario, suites, limits) for scenario in unchanged()]
+        return max(job.result()["block"] for job in jobs)
 
 
 def describe(agent: dict) -> str:
