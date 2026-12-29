@@ -198,5 +198,5 @@
 
 **Interview questions**
 1. **Isn't it unfair to test a tool on breaks you wrote yourself?** It is a limit, and I say so. To reduce it, labels come from data and not from my plan, the final changes stay untouched until the settings are locked, and I included four breaks of a kind that Caveat mostly can't see.
-2. **Why not simply use every break that I planned?** Some break nothing, because the model finds another way. Counting those as missed breaks would be wrong, and so would counting a harmless change that really breaks something as a false alarm.
+2. **Why not simply use every break that I planned?** Some break nothing, because the model finds another way. Of 68 breaks that I labelled, 4 were harmless and 4 were unclear. One harmless rewording even broke the agent. Counting those as missed breaks would be wrong, and so would counting a harmless change that really breaks something as a false alarm.
 3. **How do you prove that you didn't adjust the labels later?** Labels and split are pushed to a public repo before the settings are tuned. The split file also holds a fingerprint of every file that a label depends on, and the scripts refuse to go on if one changed.

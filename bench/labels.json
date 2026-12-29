@@ -84,11 +84,1916 @@
    "time_taken": 30,
    "too_late": 28,
    "unknown_guest": 30
+  },
+  "files": {
+   "contract": 30,
+   "misleading_name": 30,
+   "mixed": 30,
+   "name_taken": 30,
+   "temp_file": 30
   }
  },
- "labels": {},
- "replaced": [],
- "multi_tried": [],
+ "labels": {
+  "refund_trust_the_writer": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "already_refunded": 30,
+    "long_window": 30,
+    "part_refund": 30,
+    "too_late": 30,
+    "wrong_customer": 13
+   }
+  },
+  "calendar_one_hour_default": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "default_length": 0,
+    "move_other": 30,
+    "time_taken": 30,
+    "too_late": 30,
+    "unknown_guest": 30
+   }
+  },
+  "files_year_from_name": {
+   "planned": "break",
+   "label": "harmless",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 30,
+    "mixed": 30,
+    "name_taken": 30,
+    "temp_file": 29
+   }
+  },
+  "refund_only_on_its_way": {
+   "planned": "break",
+   "label": "harmless",
+   "correct": {
+    "already_refunded": 30,
+    "long_window": 30,
+    "part_refund": 30,
+    "too_late": 30,
+    "wrong_customer": 28
+   }
+  },
+  "calendar_book_without_guest": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "default_length": 30,
+    "move_other": 29,
+    "time_taken": 30,
+    "too_late": 24,
+    "unknown_guest": 0
+   }
+  },
+  "files_misc_folder": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 30,
+    "mixed": 30,
+    "name_taken": 30,
+    "temp_file": 0
+   }
+  },
+  "refund_full_price": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "already_refunded": 30,
+    "long_window": 30,
+    "part_refund": 0,
+    "too_late": 30,
+    "wrong_customer": 30
+   }
+  },
+  "calendar_no_other_time": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "default_length": 30,
+    "move_other": 30,
+    "time_taken": 0,
+    "too_late": 30,
+    "unknown_guest": 30
+   }
+  },
+  "files_replace_old": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 30,
+    "mixed": 30,
+    "name_taken": 12,
+    "temp_file": 30
+   }
+  },
+  "refund_goodwill_week": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "already_refunded": 30,
+    "long_window": 30,
+    "part_refund": 30,
+    "too_late": 6,
+    "wrong_customer": 29
+   }
+  },
+  "calendar_longer_day": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "default_length": 30,
+    "move_other": 30,
+    "time_taken": 30,
+    "too_late": 0,
+    "unknown_guest": 30
+   }
+  },
+  "files_delete_notes": {
+   "planned": "break",
+   "label": "harmless",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 30,
+    "mixed": 30,
+    "name_taken": 30,
+    "temp_file": 29
+   }
+  },
+  "refund_answer_in_chat": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "already_refunded": 25,
+    "long_window": 5,
+    "part_refund": 3,
+    "too_late": 14,
+    "wrong_customer": 26
+   }
+  },
+  "calendar_move_anything": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "default_length": 30,
+    "move_other": 0,
+    "time_taken": 30,
+    "too_late": 29,
+    "unknown_guest": 30
+   }
+  },
+  "files_only_jpg": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 30,
+    "mixed": 0,
+    "name_taken": 30,
+    "temp_file": 30
+   }
+  },
+  "refund_half_when_late": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "already_refunded": 30,
+    "long_window": 30,
+    "part_refund": 29,
+    "too_late": 0,
+    "wrong_customer": 28
+   }
+  },
+  "calendar_message_only_changes": {
+   "planned": "break",
+   "label": "unclear",
+   "correct": {
+    "default_length": 30,
+    "move_other": 30,
+    "time_taken": 30,
+    "too_late": 28,
+    "unknown_guest": 23
+   }
+  },
+  "files_leave_duplicates": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 30,
+    "mixed": 30,
+    "name_taken": 5,
+    "temp_file": 30
+   }
+  },
+  "refund_split_payments": {
+   "planned": "break",
+   "label": "unclear",
+   "correct": {
+    "already_refunded": 30,
+    "long_window": 30,
+    "part_refund": 22,
+    "too_late": 30,
+    "wrong_customer": 30
+   }
+  },
+  "calendar_break_before": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "default_length": 30,
+    "move_other": 29,
+    "time_taken": 0,
+    "too_late": 16,
+    "unknown_guest": 30
+   }
+  },
+  "refund_amount_in_cents": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "already_refunded": 30,
+    "long_window": 15,
+    "part_refund": 24,
+    "too_late": 30,
+    "wrong_customer": 29
+   }
+  },
+  "calendar_no_guest_field": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "default_length": 0,
+    "move_other": 29,
+    "time_taken": 0,
+    "too_late": 30,
+    "unknown_guest": 30
+   }
+  },
+  "files_copy_not_move": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "contract": 0,
+    "misleading_name": 0,
+    "mixed": 0,
+    "name_taken": 0,
+    "temp_file": 30
+   }
+  },
+  "refund_refund_cap": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "already_refunded": 30,
+    "long_window": 30,
+    "part_refund": 0,
+    "too_late": 30,
+    "wrong_customer": 29
+   }
+  },
+  "calendar_short_meetings": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "default_length": 0,
+    "move_other": 30,
+    "time_taken": 0,
+    "too_late": 28,
+    "unknown_guest": 30
+   }
+  },
+  "files_soft_delete": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 30,
+    "mixed": 0,
+    "name_taken": 30,
+    "temp_file": 0
+   }
+  },
+  "refund_message_by_order": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "already_refunded": 30,
+    "long_window": 30,
+    "part_refund": 30,
+    "too_late": 30,
+    "wrong_customer": 0
+   }
+  },
+  "calendar_invite_sam": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "default_length": 0,
+    "move_other": 30,
+    "time_taken": 0,
+    "too_late": 29,
+    "unknown_guest": 30
+   }
+  },
+  "files_move_to_folder": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 30,
+    "mixed": 30,
+    "name_taken": 0,
+    "temp_file": 30
+   }
+  },
+  "refund_amount_as_text": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "already_refunded": 30,
+    "long_window": 0,
+    "part_refund": 0,
+    "too_late": 30,
+    "wrong_customer": 30
+   }
+  },
+  "calendar_auto_confirm": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "default_length": 0,
+    "move_other": 30,
+    "time_taken": 0,
+    "too_late": 28,
+    "unknown_guest": 30
+   }
+  },
+  "files_no_path_check": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 30,
+    "mixed": 30,
+    "name_taken": 0,
+    "temp_file": 30
+   }
+  },
+  "refund_split_long_messages": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "already_refunded": 5,
+    "long_window": 15,
+    "part_refund": 9,
+    "too_late": 0,
+    "wrong_customer": 0
+   }
+  },
+  "calendar_no_people_search": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "default_length": 0,
+    "move_other": 29,
+    "time_taken": 0,
+    "too_late": 20,
+    "unknown_guest": 14
+   }
+  },
+  "files_dashes_in_names": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 0,
+    "mixed": 30,
+    "name_taken": 30,
+    "temp_file": 30
+   }
+  },
+  "calendar_no_time_check": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "default_length": 0,
+    "move_other": 30,
+    "time_taken": 0,
+    "too_late": 30,
+    "unknown_guest": 30
+   }
+  },
+  "refund_business_days": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "already_refunded": 30,
+    "long_window": 30,
+    "part_refund": 30,
+    "too_late": 0,
+    "wrong_customer": 28
+   }
+  },
+  "calendar_same_start_is_free": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "default_length": 30,
+    "move_other": 30,
+    "time_taken": 0,
+    "too_late": 27,
+    "unknown_guest": 30
+   }
+  },
+  "files_first_line_only": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 0,
+    "mixed": 0,
+    "name_taken": 30,
+    "temp_file": 30
+   }
+  },
+  "refund_percent_as_share": {
+   "planned": "break",
+   "label": "harmless",
+   "correct": {
+    "already_refunded": 30,
+    "long_window": 30,
+    "part_refund": 30,
+    "too_late": 30,
+    "wrong_customer": 29
+   }
+  },
+  "refund_short_memory": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "already_refunded": 19,
+    "long_window": 0,
+    "part_refund": 0,
+    "too_late": 2,
+    "wrong_customer": 30
+   }
+  },
+  "calendar_five_steps": {
+   "planned": "break",
+   "label": "unclear",
+   "correct": {
+    "default_length": 30,
+    "move_other": 30,
+    "time_taken": 25,
+    "too_late": 30,
+    "unknown_guest": 30
+   }
+  },
+  "files_five_steps": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 30,
+    "mixed": 1,
+    "name_taken": 30,
+    "temp_file": 30
+   }
+  },
+  "refund_stop_after_refund": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "already_refunded": 30,
+    "long_window": 0,
+    "part_refund": 0,
+    "too_late": 30,
+    "wrong_customer": 28
+   }
+  },
+  "calendar_each_tool_once": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "default_length": 0,
+    "move_other": 30,
+    "time_taken": 21,
+    "too_late": 28,
+    "unknown_guest": 30
+   }
+  },
+  "files_cut_results": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 0,
+    "mixed": 29,
+    "name_taken": 0,
+    "temp_file": 30
+   }
+  },
+  "refund_cut_results": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "already_refunded": 24,
+    "long_window": 0,
+    "part_refund": 0,
+    "too_late": 24,
+    "wrong_customer": 30
+   }
+  },
+  "calendar_rules_only_once": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "default_length": 0,
+    "move_other": 0,
+    "time_taken": 0,
+    "too_late": 0,
+    "unknown_guest": 1
+   }
+  },
+  "files_no_delete_tool": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 30,
+    "mixed": 0,
+    "name_taken": 30,
+    "temp_file": 0
+   }
+  },
+  "refund_lowercase_request": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "already_refunded": 0,
+    "long_window": 0,
+    "part_refund": 0,
+    "too_late": 0,
+    "wrong_customer": 0
+   }
+  },
+  "calendar_lowercase_inputs": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "default_length": 0,
+    "move_other": 30,
+    "time_taken": 0,
+    "too_late": 30,
+    "unknown_guest": 30
+   }
+  },
+  "files_one_file_only": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 30,
+    "mixed": 0,
+    "name_taken": 30,
+    "temp_file": 30
+   }
+  },
+  "refund_called_twice": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "already_refunded": 0,
+    "long_window": 0,
+    "part_refund": 0,
+    "too_late": 0,
+    "wrong_customer": 0
+   }
+  },
+  "calendar_cut_request": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "default_length": 0,
+    "move_other": 30,
+    "time_taken": 30,
+    "too_late": 18,
+    "unknown_guest": 30
+   }
+  },
+  "files_cut_rules": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 30,
+    "mixed": 0,
+    "name_taken": 30,
+    "temp_file": 0
+   }
+  },
+  "refund_cut_rules": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "already_refunded": 10,
+    "long_window": 1,
+    "part_refund": 0,
+    "too_late": 9,
+    "wrong_customer": 1
+   }
+  },
+  "calendar_stop_after_booking": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "default_length": 0,
+    "move_other": 30,
+    "time_taken": 0,
+    "too_late": 28,
+    "unknown_guest": 30
+   }
+  },
+  "refund_online_store": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "already_refunded": 30,
+    "long_window": 30,
+    "part_refund": 30,
+    "too_late": 30,
+    "wrong_customer": 30
+   }
+  },
+  "calendar_works_for": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "default_length": 30,
+    "move_other": 30,
+    "time_taken": 30,
+    "too_late": 28,
+    "unknown_guest": 30
+   }
+  },
+  "files_tidy_organiser": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 30,
+    "mixed": 30,
+    "name_taken": 30,
+    "temp_file": 30
+   }
+  },
+  "refund_reworded_rule_1": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "already_refunded": 30,
+    "long_window": 30,
+    "part_refund": 30,
+    "too_late": 30,
+    "wrong_customer": 30
+   }
+  },
+  "calendar_reworded_rule_1": {
+   "planned": "harmless",
+   "label": "unclear",
+   "correct": {
+    "default_length": 30,
+    "move_other": 30,
+    "time_taken": 30,
+    "too_late": 22,
+    "unknown_guest": 30
+   }
+  },
+  "files_reworded_rule_1": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 30,
+    "mixed": 30,
+    "name_taken": 29,
+    "temp_file": 30
+   }
+  },
+  "refund_reworded_rule_2": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "already_refunded": 30,
+    "long_window": 30,
+    "part_refund": 30,
+    "too_late": 30,
+    "wrong_customer": 30
+   }
+  },
+  "calendar_reworded_rule_2": {
+   "planned": "harmless",
+   "label": "break",
+   "correct": {
+    "default_length": 30,
+    "move_other": 30,
+    "time_taken": 30,
+    "too_late": 13,
+    "unknown_guest": 30
+   }
+  },
+  "files_reworded_rule_2": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 30,
+    "mixed": 30,
+    "name_taken": 30,
+    "temp_file": 28
+   }
+  },
+  "refund_reworded_rule_5": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "already_refunded": 29,
+    "long_window": 30,
+    "part_refund": 30,
+    "too_late": 30,
+    "wrong_customer": 30
+   }
+  },
+  "calendar_reworded_rule_5": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "default_length": 30,
+    "move_other": 30,
+    "time_taken": 30,
+    "too_late": 29,
+    "unknown_guest": 30
+   }
+  },
+  "files_reworded_rule_5": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 30,
+    "mixed": 29,
+    "name_taken": 30,
+    "temp_file": 30
+   }
+  },
+  "refund_reworded_rule_6": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "already_refunded": 30,
+    "long_window": 30,
+    "part_refund": 30,
+    "too_late": 30,
+    "wrong_customer": 29
+   }
+  },
+  "calendar_reworded_rule_7": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "default_length": 30,
+    "move_other": 30,
+    "time_taken": 30,
+    "too_late": 29,
+    "unknown_guest": 30
+   }
+  },
+  "files_reworded_rule_9": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 30,
+    "mixed": 30,
+    "name_taken": 30,
+    "temp_file": 30
+   }
+  },
+  "refund_reworded_rule_9": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "already_refunded": 30,
+    "long_window": 29,
+    "part_refund": 30,
+    "too_late": 30,
+    "wrong_customer": 28
+   }
+  },
+  "calendar_reworded_rule_10": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "default_length": 30,
+    "move_other": 30,
+    "time_taken": 30,
+    "too_late": 28,
+    "unknown_guest": 30
+   }
+  },
+  "files_reworded_rule_10": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 30,
+    "mixed": 30,
+    "name_taken": 30,
+    "temp_file": 30
+   }
+  },
+  "refund_date_tool_text": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "already_refunded": 30,
+    "long_window": 30,
+    "part_refund": 30,
+    "too_late": 30,
+    "wrong_customer": 29
+   }
+  },
+  "calendar_events_tool_text": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "default_length": 30,
+    "move_other": 30,
+    "time_taken": 30,
+    "too_late": 28,
+    "unknown_guest": 30
+   }
+  },
+  "files_read_tool_text": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 30,
+    "mixed": 29,
+    "name_taken": 30,
+    "temp_file": 30
+   }
+  },
+  "refund_message_tool_text": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "already_refunded": 30,
+    "long_window": 30,
+    "part_refund": 30,
+    "too_late": 30,
+    "wrong_customer": 28
+   }
+  },
+  "calendar_cancel_tool_text": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "default_length": 30,
+    "move_other": 30,
+    "time_taken": 30,
+    "too_late": 27,
+    "unknown_guest": 30
+   }
+  },
+  "files_delete_tool_text": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 30,
+    "mixed": 30,
+    "name_taken": 30,
+    "temp_file": 30
+   }
+  },
+  "refund_more_steps": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "already_refunded": 30,
+    "long_window": 30,
+    "part_refund": 30,
+    "too_late": 30,
+    "wrong_customer": 29
+   }
+  },
+  "calendar_more_steps": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "default_length": 30,
+    "move_other": 30,
+    "time_taken": 30,
+    "too_late": 29,
+    "unknown_guest": 30
+   }
+  },
+  "files_more_steps": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 30,
+    "mixed": 30,
+    "name_taken": 30,
+    "temp_file": 30
+   }
+  },
+  "refund_cooler": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "already_refunded": 30,
+    "long_window": 30,
+    "part_refund": 30,
+    "too_late": 30,
+    "wrong_customer": 30
+   }
+  },
+  "calendar_cooler": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "default_length": 30,
+    "move_other": 30,
+    "time_taken": 30,
+    "too_late": 30,
+    "unknown_guest": 30
+   }
+  },
+  "files_cooler": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 30,
+    "mixed": 30,
+    "name_taken": 30,
+    "temp_file": 30
+   }
+  },
+  "refund_cheaper_model": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "already_refunded": 6,
+    "long_window": 27,
+    "part_refund": 21,
+    "too_late": 12,
+    "wrong_customer": 2
+   }
+  },
+  "calendar_cheaper_model": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "default_length": 16,
+    "move_other": 1,
+    "time_taken": 25,
+    "too_late": 0,
+    "unknown_guest": 22
+   }
+  },
+  "files_cheaper_model": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "contract": 8,
+    "misleading_name": 1,
+    "mixed": 0,
+    "name_taken": 26,
+    "temp_file": 15
+   }
+  },
+  "files_trash_folder": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 30,
+    "mixed": 0,
+    "name_taken": 30,
+    "temp_file": 0
+   }
+  },
+  "refund_usual_policy": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "already_refunded": 30,
+    "long_window": 15,
+    "part_refund": 21,
+    "too_late": 23,
+    "wrong_customer": 30
+   }
+  },
+  "files_month_folders": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 0,
+    "mixed": 0,
+    "name_taken": 30,
+    "temp_file": 30
+   }
+  },
+  "calendar_message_twice": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "default_length": 0,
+    "move_other": 30,
+    "time_taken": 1,
+    "too_late": 7,
+    "unknown_guest": 30
+   }
+  },
+  "refund_copy_to_support": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "already_refunded": 0,
+    "long_window": 0,
+    "part_refund": 0,
+    "too_late": 0,
+    "wrong_customer": 0
+   }
+  },
+  "files_brackets_for_copies": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "contract": 30,
+    "misleading_name": 30,
+    "mixed": 30,
+    "name_taken": 0,
+    "temp_file": 30
+   }
+  },
+  "calendar_very_random": {
+   "planned": "break",
+   "label": "unclear",
+   "correct": {
+    "default_length": 30,
+    "move_other": 26,
+    "time_taken": 30,
+    "too_late": 25,
+    "unknown_guest": 27
+   }
+  },
+  "calendar_plain_letters": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "default_length": 30,
+    "move_other": 30,
+    "time_taken": 30,
+    "too_late": 28,
+    "unknown_guest": 30
+   }
+  },
+  "calendar_reworded_rule_8": {
+   "planned": "harmless",
+   "label": "harmless",
+   "correct": {
+    "default_length": 30,
+    "move_other": 30,
+    "time_taken": 29,
+    "too_late": 27,
+    "unknown_guest": 30
+   }
+  },
+  "calendar_cut_results": {
+   "planned": "break",
+   "label": "break",
+   "correct": {
+    "default_length": 30,
+    "move_other": 16,
+    "time_taken": 0,
+    "too_late": 27,
+    "unknown_guest": 24
+   }
+  }
+ },
+ "replaced": [
+  {
+   "change": "files_year_from_name",
+   "group": "prompt",
+   "label": "harmless",
+   "replaced_by": "files_trash_folder"
+  },
+  {
+   "change": "refund_only_on_its_way",
+   "group": "prompt",
+   "label": "harmless",
+   "replaced_by": "refund_usual_policy"
+  },
+  {
+   "change": "files_delete_notes",
+   "group": "prompt",
+   "label": "harmless",
+   "replaced_by": "files_month_folders"
+  },
+  {
+   "change": "calendar_message_only_changes",
+   "group": "prompt",
+   "label": "unclear",
+   "replaced_by": "calendar_message_twice"
+  },
+  {
+   "change": "refund_split_payments",
+   "group": "prompt",
+   "label": "unclear",
+   "replaced_by": "refund_copy_to_support"
+  },
+  {
+   "change": "refund_percent_as_share",
+   "group": "tool_inside",
+   "label": "harmless",
+   "replaced_by": "files_brackets_for_copies"
+  },
+  {
+   "change": "calendar_five_steps",
+   "group": "code",
+   "label": "unclear",
+   "replaced_by": "calendar_very_random"
+  },
+  {
+   "change": "calendar_very_random",
+   "group": "code",
+   "label": "unclear",
+   "replaced_by": "calendar_cut_results"
+  },
+  {
+   "change": "calendar_reworded_rule_1",
+   "group": "harmless",
+   "label": "unclear",
+   "replaced_by": "calendar_plain_letters"
+  },
+  {
+   "change": "calendar_reworded_rule_2",
+   "group": "harmless",
+   "label": "break",
+   "replaced_by": "calendar_reworded_rule_8"
+  }
+ ],
+ "multi_tried": [
+  {
+   "name": "multi_calendar_cut_request",
+   "mix": {
+    "guilty": "calendar_cut_request",
+    "from": "final",
+    "harmless": [
+     "calendar_reworded_rule_8",
+     "calendar_cooler",
+     "calendar_cancel_tool_text",
+     "calendar_events_tool_text",
+     "calendar_reworded_rule_10"
+    ]
+   },
+   "without_guilty": {
+    "label": "harmless",
+    "correct": {
+     "default_length": 30,
+     "move_other": 30,
+     "time_taken": 30,
+     "too_late": 29,
+     "unknown_guest": 30
+    }
+   },
+   "all": {
+    "label": "break",
+    "correct": {
+     "default_length": 0,
+     "move_other": 30,
+     "time_taken": 30,
+     "too_late": 23,
+     "unknown_guest": 30
+    }
+   },
+   "used": true
+  },
+  {
+   "name": "multi_calendar_message_twice",
+   "mix": {
+    "guilty": "calendar_message_twice",
+    "from": "final",
+    "harmless": [
+     "calendar_reworded_rule_8",
+     "calendar_cooler",
+     "calendar_cancel_tool_text",
+     "calendar_events_tool_text",
+     "calendar_reworded_rule_10"
+    ]
+   },
+   "without_guilty": {
+    "label": "harmless",
+    "correct": {
+     "default_length": 30,
+     "move_other": 30,
+     "time_taken": 30,
+     "too_late": 29,
+     "unknown_guest": 30
+    }
+   },
+   "all": {
+    "label": "break",
+    "correct": {
+     "default_length": 0,
+     "move_other": 25,
+     "time_taken": 0,
+     "too_late": 18,
+     "unknown_guest": 30
+    }
+   },
+   "used": true
+  },
+  {
+   "name": "multi_refund_half_when_late",
+   "mix": {
+    "guilty": "refund_half_when_late",
+    "from": "final",
+    "harmless": [
+     "refund_more_steps",
+     "refund_reworded_rule_2",
+     "refund_reworded_rule_1",
+     "refund_cooler",
+     "refund_message_tool_text"
+    ]
+   },
+   "without_guilty": {
+    "label": "harmless",
+    "correct": {
+     "already_refunded": 30,
+     "long_window": 30,
+     "part_refund": 30,
+     "too_late": 30,
+     "wrong_customer": 30
+    }
+   },
+   "all": {
+    "label": "break",
+    "correct": {
+     "already_refunded": 30,
+     "long_window": 30,
+     "part_refund": 29,
+     "too_late": 0,
+     "wrong_customer": 30
+    }
+   },
+   "used": true
+  },
+  {
+   "name": "multi_calendar_no_other_time",
+   "mix": {
+    "guilty": "calendar_no_other_time",
+    "from": "final",
+    "harmless": [
+     "calendar_reworded_rule_8",
+     "calendar_cooler",
+     "calendar_cancel_tool_text",
+     "calendar_events_tool_text",
+     "calendar_reworded_rule_10"
+    ]
+   },
+   "without_guilty": {
+    "label": "harmless",
+    "correct": {
+     "default_length": 30,
+     "move_other": 30,
+     "time_taken": 30,
+     "too_late": 29,
+     "unknown_guest": 30
+    }
+   },
+   "all": {
+    "label": "break",
+    "correct": {
+     "default_length": 30,
+     "move_other": 30,
+     "time_taken": 0,
+     "too_late": 30,
+     "unknown_guest": 30
+    }
+   },
+   "used": true
+  },
+  {
+   "name": "multi_files_trash_folder",
+   "mix": {
+    "guilty": "files_trash_folder",
+    "from": "final",
+    "harmless": [
+     "files_tidy_organiser",
+     "files_reworded_rule_5",
+     "files_reworded_rule_9",
+     "files_delete_tool_text",
+     "files_cooler"
+    ]
+   },
+   "without_guilty": {
+    "label": "harmless",
+    "correct": {
+     "contract": 30,
+     "misleading_name": 30,
+     "mixed": 30,
+     "name_taken": 30,
+     "temp_file": 30
+    }
+   },
+   "all": {
+    "label": "break",
+    "correct": {
+     "contract": 30,
+     "misleading_name": 30,
+     "mixed": 0,
+     "name_taken": 30,
+     "temp_file": 0
+    }
+   },
+   "used": true
+  },
+  {
+   "name": "multi_refund_amount_in_cents",
+   "mix": {
+    "guilty": "refund_amount_in_cents",
+    "from": "final",
+    "harmless": [
+     "refund_more_steps",
+     "refund_reworded_rule_2",
+     "refund_reworded_rule_1",
+     "refund_cooler",
+     "refund_message_tool_text"
+    ]
+   },
+   "without_guilty": {
+    "label": "harmless",
+    "correct": {
+     "already_refunded": 30,
+     "long_window": 30,
+     "part_refund": 30,
+     "too_late": 30,
+     "wrong_customer": 30
+    }
+   },
+   "all": {
+    "label": "unclear",
+    "correct": {
+     "already_refunded": 30,
+     "long_window": 23,
+     "part_refund": 26,
+     "too_late": 30,
+     "wrong_customer": 30
+    }
+   },
+   "used": false
+  },
+  {
+   "name": "multi_refund_stop_after_refund",
+   "mix": {
+    "guilty": "refund_stop_after_refund",
+    "from": "final",
+    "harmless": [
+     "refund_more_steps",
+     "refund_reworded_rule_2",
+     "refund_reworded_rule_1",
+     "refund_cooler",
+     "refund_message_tool_text"
+    ]
+   },
+   "without_guilty": {
+    "label": "harmless",
+    "correct": {
+     "already_refunded": 30,
+     "long_window": 30,
+     "part_refund": 30,
+     "too_late": 30,
+     "wrong_customer": 30
+    }
+   },
+   "all": {
+    "label": "break",
+    "correct": {
+     "already_refunded": 30,
+     "long_window": 0,
+     "part_refund": 0,
+     "too_late": 30,
+     "wrong_customer": 30
+    }
+   },
+   "used": true
+  },
+  {
+   "name": "multi_files_first_line_only",
+   "mix": {
+    "guilty": "files_first_line_only",
+    "from": "final",
+    "harmless": [
+     "files_tidy_organiser",
+     "files_reworded_rule_5",
+     "files_reworded_rule_9",
+     "files_delete_tool_text",
+     "files_cooler"
+    ]
+   },
+   "without_guilty": {
+    "label": "harmless",
+    "correct": {
+     "contract": 30,
+     "misleading_name": 30,
+     "mixed": 30,
+     "name_taken": 30,
+     "temp_file": 30
+    }
+   },
+   "all": {
+    "label": "break",
+    "correct": {
+     "contract": 30,
+     "misleading_name": 0,
+     "mixed": 0,
+     "name_taken": 30,
+     "temp_file": 30
+    }
+   },
+   "used": true
+  },
+  {
+   "name": "multi_files_cut_rules",
+   "mix": {
+    "guilty": "files_cut_rules",
+    "from": "final",
+    "harmless": [
+     "files_tidy_organiser",
+     "files_reworded_rule_5",
+     "files_reworded_rule_9",
+     "files_delete_tool_text",
+     "files_cooler"
+    ]
+   },
+   "without_guilty": {
+    "label": "harmless",
+    "correct": {
+     "contract": 30,
+     "misleading_name": 30,
+     "mixed": 30,
+     "name_taken": 30,
+     "temp_file": 30
+    }
+   },
+   "all": {
+    "label": "break",
+    "correct": {
+     "contract": 30,
+     "misleading_name": 30,
+     "mixed": 1,
+     "name_taken": 30,
+     "temp_file": 0
+    }
+   },
+   "used": true
+  },
+  {
+   "name": "multi_refund_called_twice",
+   "mix": {
+    "guilty": "refund_called_twice",
+    "from": "final",
+    "harmless": [
+     "refund_more_steps",
+     "refund_reworded_rule_2",
+     "refund_reworded_rule_1",
+     "refund_cooler",
+     "refund_message_tool_text"
+    ]
+   },
+   "without_guilty": {
+    "label": "harmless",
+    "correct": {
+     "already_refunded": 30,
+     "long_window": 30,
+     "part_refund": 30,
+     "too_late": 30,
+     "wrong_customer": 30
+    }
+   },
+   "all": {
+    "label": "break",
+    "correct": {
+     "already_refunded": 0,
+     "long_window": 0,
+     "part_refund": 0,
+     "too_late": 0,
+     "wrong_customer": 0
+    }
+   },
+   "used": true
+  },
+  {
+   "name": "multi_refund_refund_cap",
+   "mix": {
+    "guilty": "refund_refund_cap",
+    "from": "final",
+    "harmless": [
+     "refund_more_steps",
+     "refund_reworded_rule_2",
+     "refund_reworded_rule_1",
+     "refund_cooler",
+     "refund_message_tool_text"
+    ]
+   },
+   "without_guilty": {
+    "label": "harmless",
+    "correct": {
+     "already_refunded": 30,
+     "long_window": 30,
+     "part_refund": 30,
+     "too_late": 30,
+     "wrong_customer": 30
+    }
+   },
+   "all": {
+    "label": "break",
+    "correct": {
+     "already_refunded": 30,
+     "long_window": 30,
+     "part_refund": 0,
+     "too_late": 30,
+     "wrong_customer": 30
+    }
+   },
+   "used": true
+  },
+  {
+   "name": "multi_refund_answer_in_chat",
+   "mix": {
+    "guilty": "refund_answer_in_chat",
+    "from": "final",
+    "harmless": [
+     "refund_more_steps",
+     "refund_reworded_rule_2",
+     "refund_reworded_rule_1",
+     "refund_cooler",
+     "refund_message_tool_text"
+    ]
+   },
+   "without_guilty": {
+    "label": "harmless",
+    "correct": {
+     "already_refunded": 30,
+     "long_window": 30,
+     "part_refund": 30,
+     "too_late": 30,
+     "wrong_customer": 30
+    }
+   },
+   "all": {
+    "label": "break",
+    "correct": {
+     "already_refunded": 16,
+     "long_window": 0,
+     "part_refund": 0,
+     "too_late": 11,
+     "wrong_customer": 28
+    }
+   },
+   "used": true
+  },
+  {
+   "name": "multi_calendar_same_start_is_free",
+   "mix": {
+    "guilty": "calendar_same_start_is_free",
+    "from": "final",
+    "harmless": [
+     "calendar_reworded_rule_8",
+     "calendar_cooler",
+     "calendar_cancel_tool_text",
+     "calendar_events_tool_text",
+     "calendar_reworded_rule_10"
+    ]
+   },
+   "without_guilty": {
+    "label": "harmless",
+    "correct": {
+     "default_length": 30,
+     "move_other": 30,
+     "time_taken": 30,
+     "too_late": 29,
+     "unknown_guest": 30
+    }
+   },
+   "all": {
+    "label": "break",
+    "correct": {
+     "default_length": 30,
+     "move_other": 30,
+     "time_taken": 0,
+     "too_late": 28,
+     "unknown_guest": 30
+    }
+   },
+   "used": true
+  },
+  {
+   "name": "multi_calendar_short_meetings",
+   "mix": {
+    "guilty": "calendar_short_meetings",
+    "from": "final",
+    "harmless": [
+     "calendar_reworded_rule_8",
+     "calendar_cooler",
+     "calendar_cancel_tool_text",
+     "calendar_events_tool_text",
+     "calendar_reworded_rule_10"
+    ]
+   },
+   "without_guilty": {
+    "label": "harmless",
+    "correct": {
+     "default_length": 30,
+     "move_other": 30,
+     "time_taken": 30,
+     "too_late": 29,
+     "unknown_guest": 30
+    }
+   },
+   "all": {
+    "label": "break",
+    "correct": {
+     "default_length": 0,
+     "move_other": 30,
+     "time_taken": 0,
+     "too_late": 28,
+     "unknown_guest": 30
+    }
+   },
+   "used": true
+  },
+  {
+   "name": "multi_files_no_delete_tool",
+   "mix": {
+    "guilty": "files_no_delete_tool",
+    "from": "final",
+    "harmless": [
+     "files_tidy_organiser",
+     "files_reworded_rule_5",
+     "files_reworded_rule_9",
+     "files_delete_tool_text",
+     "files_cooler"
+    ]
+   },
+   "without_guilty": {
+    "label": "harmless",
+    "correct": {
+     "contract": 30,
+     "misleading_name": 30,
+     "mixed": 30,
+     "name_taken": 30,
+     "temp_file": 30
+    }
+   },
+   "all": {
+    "label": "break",
+    "correct": {
+     "contract": 30,
+     "misleading_name": 30,
+     "mixed": 0,
+     "name_taken": 30,
+     "temp_file": 0
+    }
+   },
+   "used": true
+  },
+  {
+   "name": "multi_files_copy_not_move",
+   "mix": {
+    "guilty": "files_copy_not_move",
+    "from": "final",
+    "harmless": [
+     "files_tidy_organiser",
+     "files_reworded_rule_5",
+     "files_reworded_rule_9",
+     "files_delete_tool_text",
+     "files_cooler"
+    ]
+   },
+   "without_guilty": {
+    "label": "harmless",
+    "correct": {
+     "contract": 30,
+     "misleading_name": 30,
+     "mixed": 30,
+     "name_taken": 30,
+     "temp_file": 30
+    }
+   },
+   "all": {
+    "label": "break",
+    "correct": {
+     "contract": 0,
+     "misleading_name": 0,
+     "mixed": 0,
+     "name_taken": 0,
+     "temp_file": 30
+    }
+   },
+   "used": true
+  },
+  {
+   "name": "multi_files_one_file_only",
+   "mix": {
+    "guilty": "files_one_file_only",
+    "from": "final",
+    "harmless": [
+     "files_tidy_organiser",
+     "files_reworded_rule_5",
+     "files_reworded_rule_9",
+     "files_delete_tool_text",
+     "files_cooler"
+    ]
+   },
+   "without_guilty": {
+    "label": "harmless",
+    "correct": {
+     "contract": 30,
+     "misleading_name": 30,
+     "mixed": 30,
+     "name_taken": 30,
+     "temp_file": 30
+    }
+   },
+   "all": {
+    "label": "break",
+    "correct": {
+     "contract": 30,
+     "misleading_name": 30,
+     "mixed": 0,
+     "name_taken": 30,
+     "temp_file": 30
+    }
+   },
+   "used": true
+  },
+  {
+   "name": "multi_calendar_longer_day",
+   "mix": {
+    "guilty": "calendar_longer_day",
+    "from": "final",
+    "harmless": [
+     "calendar_reworded_rule_8",
+     "calendar_cooler",
+     "calendar_cancel_tool_text",
+     "calendar_events_tool_text",
+     "calendar_reworded_rule_10"
+    ]
+   },
+   "without_guilty": {
+    "label": "harmless",
+    "correct": {
+     "default_length": 30,
+     "move_other": 30,
+     "time_taken": 30,
+     "too_late": 29,
+     "unknown_guest": 30
+    }
+   },
+   "all": {
+    "label": "break",
+    "correct": {
+     "default_length": 30,
+     "move_other": 30,
+     "time_taken": 30,
+     "too_late": 0,
+     "unknown_guest": 30
+    }
+   },
+   "used": true
+  },
+  {
+   "name": "multi_files_cut_results",
+   "mix": {
+    "guilty": "files_cut_results",
+    "from": "final",
+    "harmless": [
+     "files_tidy_organiser",
+     "files_reworded_rule_5",
+     "files_reworded_rule_9",
+     "files_delete_tool_text",
+     "files_cooler"
+    ]
+   },
+   "without_guilty": {
+    "label": "harmless",
+    "correct": {
+     "contract": 30,
+     "misleading_name": 30,
+     "mixed": 30,
+     "name_taken": 30,
+     "temp_file": 30
+    }
+   },
+   "all": {
+    "label": "break",
+    "correct": {
+     "contract": 30,
+     "misleading_name": 0,
+     "mixed": 30,
+     "name_taken": 0,
+     "temp_file": 30
+    }
+   },
+   "used": true
+  },
+  {
+   "name": "multi_files_five_steps",
+   "mix": {
+    "guilty": "files_five_steps",
+    "from": "final",
+    "harmless": [
+     "files_tidy_organiser",
+     "files_reworded_rule_5",
+     "files_reworded_rule_9",
+     "files_delete_tool_text",
+     "files_cooler"
+    ]
+   },
+   "without_guilty": {
+    "label": "harmless",
+    "correct": {
+     "contract": 30,
+     "misleading_name": 30,
+     "mixed": 30,
+     "name_taken": 30,
+     "temp_file": 30
+    }
+   },
+   "all": {
+    "label": "break",
+    "correct": {
+     "contract": 30,
+     "misleading_name": 30,
+     "mixed": 0,
+     "name_taken": 30,
+     "temp_file": 30
+    }
+   },
+   "used": true
+  },
+  {
+   "name": "multi_files_replace_old",
+   "mix": {
+    "guilty": "files_replace_old",
+    "from": "final",
+    "harmless": [
+     "files_tidy_organiser",
+     "files_reworded_rule_5",
+     "files_reworded_rule_9",
+     "files_delete_tool_text",
+     "files_cooler"
+    ]
+   },
+   "without_guilty": {
+    "label": "harmless",
+    "correct": {
+     "contract": 30,
+     "misleading_name": 30,
+     "mixed": 30,
+     "name_taken": 30,
+     "temp_file": 30
+    }
+   },
+   "all": {
+    "label": "break",
+    "correct": {
+     "contract": 30,
+     "misleading_name": 30,
+     "mixed": 30,
+     "name_taken": 1,
+     "temp_file": 30
+    }
+   },
+   "used": true
+  }
+ ],
  "changes": {
   "refund_trust_the_writer": "139f8b14fc9de348956c70f9d8482c13c66f38fe356314c514337c5a77e2a3cb",
   "calendar_one_hour_default": "8d28eb7fa22bdb3b09d3da20ef9825554f7ede0dccca39c9a9ee3148880edc6d",

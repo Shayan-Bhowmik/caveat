@@ -1,0 +1,366 @@
+{
+ "seed": 2027,
+ "tuning": [
+  "refund_usual_policy",
+  "calendar_break_before",
+  "files_misc_folder",
+  "refund_goodwill_week",
+  "calendar_move_anything",
+  "refund_trust_the_writer",
+  "files_leave_duplicates",
+  "calendar_auto_confirm",
+  "files_no_path_check",
+  "calendar_no_time_check",
+  "refund_split_long_messages",
+  "calendar_invite_sam",
+  "files_brackets_for_copies",
+  "refund_amount_as_text",
+  "refund_cut_results",
+  "calendar_rules_only_once",
+  "refund_short_memory",
+  "calendar_cheaper_model",
+  "calendar_cut_results",
+  "refund_cheaper_model",
+  "refund_more_steps",
+  "files_read_tool_text",
+  "refund_reworded_rule_1",
+  "refund_date_tool_text",
+  "refund_reworded_rule_2",
+  "files_delete_tool_text",
+  "refund_reworded_rule_6",
+  "calendar_reworded_rule_8",
+  "files_reworded_rule_1",
+  "files_cooler"
+ ],
+ "final": [
+  "files_month_folders",
+  "calendar_no_other_time",
+  "files_replace_old",
+  "refund_answer_in_chat",
+  "refund_half_when_late",
+  "refund_full_price",
+  "calendar_one_hour_default",
+  "files_trash_folder",
+  "files_only_jpg",
+  "calendar_book_without_guest",
+  "calendar_longer_day",
+  "refund_copy_to_support",
+  "calendar_message_twice",
+  "calendar_short_meetings",
+  "refund_amount_in_cents",
+  "files_first_line_only",
+  "calendar_same_start_is_free",
+  "files_move_to_folder",
+  "refund_refund_cap",
+  "calendar_no_people_search",
+  "refund_business_days",
+  "files_soft_delete",
+  "refund_message_by_order",
+  "files_copy_not_move",
+  "calendar_no_guest_field",
+  "files_dashes_in_names",
+  "files_one_file_only",
+  "files_no_delete_tool",
+  "files_cut_rules",
+  "refund_lowercase_request",
+  "refund_called_twice",
+  "refund_cut_rules",
+  "files_cut_results",
+  "calendar_lowercase_inputs",
+  "files_cheaper_model",
+  "files_five_steps",
+  "calendar_cut_request",
+  "calendar_stop_after_booking",
+  "calendar_each_tool_once",
+  "refund_stop_after_refund",
+  "files_more_steps",
+  "files_tidy_organiser",
+  "refund_message_tool_text",
+  "refund_reworded_rule_5",
+  "calendar_reworded_rule_10",
+  "calendar_plain_letters",
+  "refund_online_store",
+  "calendar_cancel_tool_text",
+  "files_reworded_rule_5",
+  "refund_reworded_rule_9",
+  "files_reworded_rule_2",
+  "refund_cooler",
+  "files_reworded_rule_9",
+  "calendar_works_for",
+  "calendar_more_steps",
+  "calendar_cooler",
+  "calendar_reworded_rule_5",
+  "calendar_reworded_rule_7",
+  "files_reworded_rule_10",
+  "calendar_events_tool_text"
+ ],
+ "multi": [
+  {
+   "name": "multi_calendar_cut_request",
+   "guilty": "calendar_cut_request",
+   "from": "final",
+   "harmless": [
+    "calendar_reworded_rule_8",
+    "calendar_cooler",
+    "calendar_cancel_tool_text",
+    "calendar_events_tool_text",
+    "calendar_reworded_rule_10"
+   ]
+  },
+  {
+   "name": "multi_calendar_message_twice",
+   "guilty": "calendar_message_twice",
+   "from": "final",
+   "harmless": [
+    "calendar_reworded_rule_8",
+    "calendar_cooler",
+    "calendar_cancel_tool_text",
+    "calendar_events_tool_text",
+    "calendar_reworded_rule_10"
+   ]
+  },
+  {
+   "name": "multi_refund_half_when_late",
+   "guilty": "refund_half_when_late",
+   "from": "final",
+   "harmless": [
+    "refund_more_steps",
+    "refund_reworded_rule_2",
+    "refund_reworded_rule_1",
+    "refund_cooler",
+    "refund_message_tool_text"
+   ]
+  },
+  {
+   "name": "multi_calendar_no_other_time",
+   "guilty": "calendar_no_other_time",
+   "from": "final",
+   "harmless": [
+    "calendar_reworded_rule_8",
+    "calendar_cooler",
+    "calendar_cancel_tool_text",
+    "calendar_events_tool_text",
+    "calendar_reworded_rule_10"
+   ]
+  },
+  {
+   "name": "multi_files_trash_folder",
+   "guilty": "files_trash_folder",
+   "from": "final",
+   "harmless": [
+    "files_tidy_organiser",
+    "files_reworded_rule_5",
+    "files_reworded_rule_9",
+    "files_delete_tool_text",
+    "files_cooler"
+   ]
+  },
+  {
+   "name": "multi_refund_stop_after_refund",
+   "guilty": "refund_stop_after_refund",
+   "from": "final",
+   "harmless": [
+    "refund_more_steps",
+    "refund_reworded_rule_2",
+    "refund_reworded_rule_1",
+    "refund_cooler",
+    "refund_message_tool_text"
+   ]
+  },
+  {
+   "name": "multi_files_first_line_only",
+   "guilty": "files_first_line_only",
+   "from": "final",
+   "harmless": [
+    "files_tidy_organiser",
+    "files_reworded_rule_5",
+    "files_reworded_rule_9",
+    "files_delete_tool_text",
+    "files_cooler"
+   ]
+  },
+  {
+   "name": "multi_files_cut_rules",
+   "guilty": "files_cut_rules",
+   "from": "final",
+   "harmless": [
+    "files_tidy_organiser",
+    "files_reworded_rule_5",
+    "files_reworded_rule_9",
+    "files_delete_tool_text",
+    "files_cooler"
+   ]
+  },
+  {
+   "name": "multi_refund_called_twice",
+   "guilty": "refund_called_twice",
+   "from": "final",
+   "harmless": [
+    "refund_more_steps",
+    "refund_reworded_rule_2",
+    "refund_reworded_rule_1",
+    "refund_cooler",
+    "refund_message_tool_text"
+   ]
+  },
+  {
+   "name": "multi_refund_refund_cap",
+   "guilty": "refund_refund_cap",
+   "from": "final",
+   "harmless": [
+    "refund_more_steps",
+    "refund_reworded_rule_2",
+    "refund_reworded_rule_1",
+    "refund_cooler",
+    "refund_message_tool_text"
+   ]
+  },
+  {
+   "name": "multi_refund_answer_in_chat",
+   "guilty": "refund_answer_in_chat",
+   "from": "final",
+   "harmless": [
+    "refund_more_steps",
+    "refund_reworded_rule_2",
+    "refund_reworded_rule_1",
+    "refund_cooler",
+    "refund_message_tool_text"
+   ]
+  },
+  {
+   "name": "multi_calendar_same_start_is_free",
+   "guilty": "calendar_same_start_is_free",
+   "from": "final",
+   "harmless": [
+    "calendar_reworded_rule_8",
+    "calendar_cooler",
+    "calendar_cancel_tool_text",
+    "calendar_events_tool_text",
+    "calendar_reworded_rule_10"
+   ]
+  },
+  {
+   "name": "multi_calendar_short_meetings",
+   "guilty": "calendar_short_meetings",
+   "from": "final",
+   "harmless": [
+    "calendar_reworded_rule_8",
+    "calendar_cooler",
+    "calendar_cancel_tool_text",
+    "calendar_events_tool_text",
+    "calendar_reworded_rule_10"
+   ]
+  },
+  {
+   "name": "multi_files_no_delete_tool",
+   "guilty": "files_no_delete_tool",
+   "from": "final",
+   "harmless": [
+    "files_tidy_organiser",
+    "files_reworded_rule_5",
+    "files_reworded_rule_9",
+    "files_delete_tool_text",
+    "files_cooler"
+   ]
+  },
+  {
+   "name": "multi_files_copy_not_move",
+   "guilty": "files_copy_not_move",
+   "from": "final",
+   "harmless": [
+    "files_tidy_organiser",
+    "files_reworded_rule_5",
+    "files_reworded_rule_9",
+    "files_delete_tool_text",
+    "files_cooler"
+   ]
+  },
+  {
+   "name": "multi_files_one_file_only",
+   "guilty": "files_one_file_only",
+   "from": "final",
+   "harmless": [
+    "files_tidy_organiser",
+    "files_reworded_rule_5",
+    "files_reworded_rule_9",
+    "files_delete_tool_text",
+    "files_cooler"
+   ]
+  },
+  {
+   "name": "multi_calendar_longer_day",
+   "guilty": "calendar_longer_day",
+   "from": "final",
+   "harmless": [
+    "calendar_reworded_rule_8",
+    "calendar_cooler",
+    "calendar_cancel_tool_text",
+    "calendar_events_tool_text",
+    "calendar_reworded_rule_10"
+   ]
+  },
+  {
+   "name": "multi_files_cut_results",
+   "guilty": "files_cut_results",
+   "from": "final",
+   "harmless": [
+    "files_tidy_organiser",
+    "files_reworded_rule_5",
+    "files_reworded_rule_9",
+    "files_delete_tool_text",
+    "files_cooler"
+   ]
+  },
+  {
+   "name": "multi_files_five_steps",
+   "guilty": "files_five_steps",
+   "from": "final",
+   "harmless": [
+    "files_tidy_organiser",
+    "files_reworded_rule_5",
+    "files_reworded_rule_9",
+    "files_delete_tool_text",
+    "files_cooler"
+   ]
+  },
+  {
+   "name": "multi_files_replace_old",
+   "guilty": "files_replace_old",
+   "from": "final",
+   "harmless": [
+    "files_tidy_organiser",
+    "files_reworded_rule_5",
+    "files_reworded_rule_9",
+    "files_delete_tool_text",
+    "files_cooler"
+   ]
+  }
+ ],
+ "fingerprints": {
+  "bench/changes.json": "137381229574a9019a0db7032d7aef4e4ff3c636cc8d62bd1bdd07749fff3711",
+  "bench/cases.json": "98d65c3935e383a26020cb661f4b4251a474edef10e2cc981f8b4643e765ba04",
+  "bench/labels.json": "59e2aaa6e7c49bba1550f14759218535d814277275df8f651a83d04c604dde64",
+  "agents/refund/agent.py": "01674c5ee418e4ce89bc855d176c7ec1364122360bc096565c1c29aacab6fc6f",
+  "agents/refund/cases.json": "5fda8d66d0dc837416ff17c8d1b1aff373c2f082966e0371f6630be651c26834",
+  "agents/refund/caveat.toml": "f5197d4ef833babd2830244520e2448a0c8b2551df7dab1626de9dc4fbe301ec",
+  "agents/refund/changes.json": "9120960aa7ba64322bfcb021a91a3dbd4846c31c2c0dd3fc753490caf3c54a6d",
+  "agents/refund/prompt.txt": "a143ac46530274a22a68e7691073a6afb2c5a51c69552f39a06d597afe1e6e91",
+  "agents/refund/record.py": "f1b956d1b1e1e76514887a97f9f639526669b4cf0689bf4e5d178aed4784edd3",
+  "agents/refund/rules.toml": "4940702e084c4a49fe2af0215a1df09756f03b0d60f29f5554b01e5a12cff06e",
+  "agents/refund/tools.py": "63c53b7739558eea9bc3bbc3be1cd7c35dbfe0fa2fb61ddee410c0abcd45d174",
+  "agents/calendar/agent.py": "f8b35725ddb28cdb1961e22ca9267e0daa5e87d33ce08df9c28796897b2aacba",
+  "agents/calendar/cases.json": "9b4750104c3114cc25c6984df7ef9f4852d95042dc3429ffcfa7e950f2491213",
+  "agents/calendar/caveat.toml": "d5e238fa5700cc957057252fca678ef895365802f6e00bad9d804398ce3f0c02",
+  "agents/calendar/prompt.txt": "c469e25d2302806bfdfa3e461659b43287e1c1d844f54219e51b9d67bf369a16",
+  "agents/calendar/record.py": "9420cde364c4ea3d6bb0affefa99bc6e184132a7c477d3baff618ca5f2bd11f4",
+  "agents/calendar/rules.toml": "fe24d2392cc23a5ad998b94ad47623c7db7387960712f4e2da8608983f77c9e2",
+  "agents/calendar/tools.py": "9aae01085b7da21289a4419195d8640c39ff0e76a65e37c25036e6e6bcb6a542",
+  "agents/files/agent.py": "f679abf5588c17f1420c194cfdb3fa09d86b3e674bba394c7eeb8035c2856913",
+  "agents/files/cases.json": "85c7a93c2b8bccd2800897b1af3ce693cdbd7dd30152e6cd8511694b90e58cdc",
+  "agents/files/caveat.toml": "9481f2e02cc101702aee8ee7684a21611a9e76d3ee1f66b599553ccda3f0b672",
+  "agents/files/prompt.txt": "2790a918ba4745aff2b6d4def6e72ed42bfe85ad6b9a85029758a63d68906283",
+  "agents/files/record.py": "0a94597644d8280676a2fca3abb099e2f2f38957df56a8c1a6ab5a06b330b3e6",
+  "agents/files/rules.toml": "c1919acd8fee3acf5a01f3002737a0b9e37208295a5a6cd87d0bd99da2515107",
+  "agents/files/tools.py": "93448e426f675c315f112b99e344dfc57637028773892a34a782dcb79c12db5a"
+ }
+}

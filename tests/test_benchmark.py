@@ -277,3 +277,20 @@ def test_only_the_final_state_decides(originals, tmp_path):
     assert checker.check(runs[0]).failures  # It moved a file without looking first.
     lab = label.Lab(ROOT, tmp_path, label.SEEDS)
     assert lab._count(checker, runs) == 1  # Not the wrong one, the crash, or the other seed.
+
+
+def test_the_published_labels_and_split_belong_together():
+    """Fails if anything that a label depends on is edited, in the repo or by accident."""
+    split = benchmark.load_split()
+    labels = benchmark.load(benchmark.LABELS)
+    for name, each in labels["labels"].items():
+        if "correct" in each:
+            before = labels["original"][BY_NAME[name]["agent"]]
+            assert each["label"] == label.label_of(before, each["correct"])
+    found = benchmark.select(CHANGES, labels["labels"])
+    assert (found["needed"], found["short"]) == ([], [])
+    assert found["replaced"] == labels["replaced"]
+    parts = benchmark.make_split(CHANGES, found["selected"])
+    assert parts == {"tuning": split["tuning"], "final": split["final"]}
+    used = [each["name"] for each in labels["multi_tried"] if each["used"]]
+    assert [each["name"] for each in split["multi"]] == used and len(used) == 20

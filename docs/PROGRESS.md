@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** T13 is built, but the labels are missing. Next: Shayan reads `bench/CHANGES.md`, then runs `python bench/label.py` overnight. Version 0.0.1 is on PyPI as an early alpha.
+**Now:** T13 is done. Next is T14, tune and lock. Push the labels before starting it. Version 0.0.1 is on PyPI as an early alpha.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
@@ -17,7 +17,7 @@
 | T10 | Blame finder | 5 to 8 Jan | Done |
 | T11 | Report | 9 to 10 Jan | Done |
 | T12 | Two more agents | 11 to 12 Jan | Done |
-| T13 | Build the benchmark | 13 to 15 Jan | Built, waiting for the labels |
+| T13 | Build the benchmark | 13 to 15 Jan | Done |
 | T14 | Tune and lock | 16 to 17 Jan | Not started |
 | T15 | Final test | 18 to 19 Jan | Not started |
 | T16 | Website base and Product page | 20 to 21 Jan | Not started |
@@ -181,12 +181,25 @@ Both Unsure results have one cause: the agent asked `check_path` about a path th
 | Harmless changes | 30 | 6 |
 | Changes with six edits | 20, put together by the script | |
 
-Labels: not measured yet. Remaining run time: not measured yet, `label.py` prints it at the end.
+**Labels**, from `bench/labels.json`: 30 live runs per case, five cases per agent, seeds 1001 to 1030. The original agents scored 149, 148 and 150 of 150 (refund, calendar, files). 100 changes were labelled, and 10 of them were replaced:
+
+| Planned as | Turned out as | Changes |
+| --- | --- | --- |
+| Break | Harmless | `files_year_from_name`, `refund_only_on_its_way`, `files_delete_notes`, `refund_percent_as_share` |
+| Break | Unclear | `calendar_message_only_changes`, `refund_split_payments`, `calendar_five_steps`, `calendar_very_random` |
+| Harmless | Break | `calendar_reworded_rule_2` |
+| Harmless | Unclear | `calendar_reworded_rule_1` |
+
+**Split**, from `bench/split.json`: 20 breaks and 10 harmless changes for tuning, 40 and 20 for the final test, and 20 changes with six edits. All 20 guilty edits come from the final breaks. One more mix was tried and not used, because its result was unclear.
+
+**Main weakness: the breaks are mostly large.** In 48 of the 60, a case falls from (almost) always right to never right. The smallest drop is 15 of 30 runs. So the final score will say how well Caveat finds clear breaks, and little about small ones.
+
+**Run time:** 2.26 s per run on average, over 19,050 runs (`bench/results/label_speed.json`), about 12 hours in total. Testing all 110 changes once with Caveat should take about 1.9 to 7.7 hours. Tuning again and the comparison methods come on top.
 
 **The results of T08, T10 and T12 above were made with the old replay rule.** Since T13, a lookup that was never recorded is answered by the agent's fake, and the run no longer stops. Recordings from before T13 are refused, so record again before testing.
 
 ## To settle later
-- **For T15:** the score must say that only breaks of 30 points or more were measured, and that the changes and the agents come from the same people as Caveat
+- **For T15:** the score must say that only breaks of 30 points or more were measured, that 48 of the 60 breaks ruin a case completely, and that the changes and the agents come from the same people as Caveat
 - **For T15:** the guilty edits of the 20 multi-edit changes are also in the main score, so the two scores are not independent
 - **For T14:** the search limits (`FIRST`, `STEPS`, `SURE`) and the budget of 150 runs were chosen with the simulation only. Tune them on the tuning changes and lock them
 - **For T15:** all tests of one recording reuse the same old runs, so their results are not independent. The published range must allow for that
