@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** T15 is done. The final test was run once, on 30 December 2026, and all four targets are met. Next is T16, the website. Ask Shayan before building it. Version 0.0.1 is on PyPI as an early alpha.
+**Now:** T16 is built with the new design of 30 December: the website base and the Product page. The hero is now made of cut-outs from a picture. Shayan has confirmed the rights to that picture and still has to push it, deploy it on Vercel and try it on a phone. Next is T17, the other four pages in the same style. Version 0.0.1 is on PyPI as an early alpha.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
@@ -20,7 +20,7 @@
 | T13 | Build the benchmark | 13 to 15 Jan | Done |
 | T14 | Tune and lock | 16 to 17 Jan | Done |
 | T15 | Final test | 18 to 19 Jan | Done |
-| T16 | Website base and Product page | 20 to 21 Jan | Not started |
+| T16 | Website base and Product page | 20 to 21 Jan | Built, not deployed yet |
 | T17 | The other four pages | 22 to 23 Jan | Not started |
 | T18 | API and database | 24 to 25 Jan | Not started |
 | T19 | Login and tokens | 26 to 27 Jan | Not started |
@@ -209,7 +209,9 @@ Both Unsure results have one cause: the agent asked `check_path` about a path th
 - **For T15:** all tests of one recording reuse the same old runs, so their results are not independent. The published range must allow for that
 - **Before T22:** the package can't download the model or llama.cpp. Only this repo's scripts can. A new user needs a way to do that within the 10 minutes in the PRD
 - **For T20:** a recording holds a copy of the agent's files. Upload only `report.json`, never that copy. The report still shows every edit and up to three lines around the guilty one, so the user should see that before sharing. An error message in it can also contain a folder name from the PC
-- **For T16:** the report uses the font Geist only if the PC has it, otherwise Arial. The font files are not in the page. Decide whether to embed them when the website adds them
+- **For T17:** `web/app/[page]/page.tsx` holds the place of the four other pages and is deleted when they exist. `web/app/globals.css` has only the styles of the shared parts and the Product page.
+- **For T17:** the page contents come from the first design, the look from the new one (`docs/design/DESIGN.md`). The benchmark numbers and their limits belong on the Benchmark page. The Product page only names the kind of break that was missed
+- **For T22:** when the GitHub Action exists, the "Decide" stage of the tour can say again that GitHub holds the merge. Now it only says that the check fails
 
 ## Tune and lock (T14)
 From `bench/results/tuning.json`: 30 tuning changes, 20 breaks and 10 harmless. All methods judged the same runs. **These settings were chosen on these changes, so this is not the score.** That comes from the final test.

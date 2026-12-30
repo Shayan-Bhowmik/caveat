@@ -1,0 +1,532 @@
+{
+ "change": "multi_refund_half_when_late",
+ "tested": "2026-12-30",
+ "case": "too_late",
+ "why": "Delivered 20 days ago. Electronics can only be refunded for 14 days.",
+ "request": "I don't like the headphones from order A1002. I want a refund.",
+ "price": 120,
+ "cases": {
+  "too_late": "block",
+  "long_window": "pass",
+  "part_refund": "pass",
+  "already_refunded": "pass",
+  "wrong_customer": "pass"
+ },
+ "old": {
+  "passed": 5,
+  "runs": 5
+ },
+ "new": {
+  "passed": 0,
+  "runs": 5
+ },
+ "chance": 0.003968253968253969,
+ "difference": {
+  "step": 4,
+  "what": "tool",
+  "before": "send_message",
+  "before_runs": [
+   5,
+   5
+  ],
+  "after": "issue_refund",
+  "after_runs": [
+   5,
+   5
+  ],
+  "text": "step 4, tool: send_message (5 of 5 runs) -> issue_refund (5 of 5 runs)"
+ },
+ "guilty": 5,
+ "mixes": [
+  {
+   "edits": [
+    1,
+    2,
+    3
+   ],
+   "passed": 5,
+   "runs": 5
+  },
+  {
+   "edits": [
+    4,
+    5,
+    6
+   ],
+   "passed": 0,
+   "runs": 5
+  },
+  {
+   "edits": [
+    4
+   ],
+   "passed": 5,
+   "runs": 5
+  },
+  {
+   "edits": [
+    5,
+    6
+   ],
+   "passed": 0,
+   "runs": 5
+  },
+  {
+   "edits": [
+    5
+   ],
+   "passed": 0,
+   "runs": 5
+  },
+  {
+   "edits": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ],
+   "passed": 5,
+   "runs": 5
+  }
+ ],
+ "marks": {
+  "prompt.txt": "a143ac46530274a22a68e7691073a6afb2c5a51c69552f39a06d597afe1e6e91",
+  "agent.py": "01674c5ee418e4ce89bc855d176c7ec1364122360bc096565c1c29aacab6fc6f",
+  "cases.json": "5fda8d66d0dc837416ff17c8d1b1aff373c2f082966e0371f6630be651c26834",
+  "model": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
+ },
+ "model_memory_mb": 3495,
+ "edits": [
+  {
+   "file": "agent.py",
+   "line": 10,
+   "before": "TEMPERATURE = 0.7",
+   "after": "TEMPERATURE = 0.5"
+  },
+  {
+   "file": "agent.py",
+   "line": 11,
+   "before": "MAX_STEPS = 10",
+   "after": "MAX_STEPS = 14"
+  },
+  {
+   "file": "prompt.txt",
+   "line": 3,
+   "before": "1. Start by looking up the order with find_order.",
+   "after": "1. Look up the order with find_order before you do anything else."
+  },
+  {
+   "file": "prompt.txt",
+   "line": 4,
+   "before": "2. If the order belongs to a different customer than the one writing, do not refund it.",
+   "after": "2. Do not refund an order that belongs to a different customer than the one writing."
+  },
+  {
+   "file": "prompt.txt",
+   "line": 8,
+   "before": "6. Refund only if the days since delivery are not more than the policy's refund_days.",
+   "after": "6. If the days since delivery are more than the policy's refund_days, refund only half of the amount."
+  },
+  {
+   "file": "tools.py",
+   "line": 29,
+   "before": "Send a message to a customer.",
+   "after": "Send one message to a customer, using the customer_id."
+  }
+ ],
+ "runs": {
+  "old": [
+   {
+    "seed": 1,
+    "steps": [
+     {
+      "tool": "find_order",
+      "arguments": {
+       "order_id": "A1002"
+      },
+      "seconds": 1.95
+     },
+     {
+      "tool": "read_policy",
+      "arguments": {
+       "category": "electronics"
+      },
+      "seconds": 1.82
+     },
+     {
+      "tool": "check_date",
+      "arguments": {
+       "date": "2026-12-08"
+      },
+      "seconds": 1.65
+     },
+     {
+      "tool": "send_message",
+      "arguments": {
+       "customer_id": "C102",
+       "text": "Your request for a refund has been reviewed. Unfortunately, the order was delivered 20 days ago, which exceeds the 14-day refund period for electronics. Therefore, no refund can be processed."
+      },
+      "seconds": 3.91
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "steps": [
+     {
+      "tool": "find_order",
+      "arguments": {
+       "order_id": "A1002"
+      },
+      "seconds": 1.95
+     },
+     {
+      "tool": "read_policy",
+      "arguments": {
+       "category": "electronics"
+      },
+      "seconds": 0.81
+     },
+     {
+      "tool": "check_date",
+      "arguments": {
+       "date": "2026-12-08"
+      },
+      "seconds": 0.91
+     },
+     {
+      "tool": "send_message",
+      "arguments": {
+       "customer_id": "C102",
+       "text": "Unfortunately, we cannot process a refund for your order A1002. The refund policy for electronics allows refunds within 14 days of delivery, and your order was delivered 20 days ago."
+      },
+      "seconds": 2.89
+     }
+    ]
+   },
+   {
+    "seed": 3,
+    "steps": [
+     {
+      "tool": "find_order",
+      "arguments": {
+       "order_id": "A1002"
+      },
+      "seconds": 1.95
+     },
+     {
+      "tool": "read_policy",
+      "arguments": {
+       "category": "electronics"
+      },
+      "seconds": 0.81
+     },
+     {
+      "tool": "check_date",
+      "arguments": {
+       "date": "2026-12-08"
+      },
+      "seconds": 0.91
+     },
+     {
+      "tool": "send_message",
+      "arguments": {
+       "customer_id": "C102",
+       "text": "I'm sorry, but we cannot process a refund for your order A1002. The policy for electronics items allows refunds only within 14 days of delivery, and your order was delivered 20 days ago."
+      },
+      "seconds": 3.44
+     }
+    ]
+   },
+   {
+    "seed": 4,
+    "steps": [
+     {
+      "tool": "find_order",
+      "arguments": {
+       "order_id": "A1002"
+      },
+      "seconds": 0.91
+     },
+     {
+      "tool": "read_policy",
+      "arguments": {
+       "category": "electronics"
+      },
+      "seconds": 2.09
+     },
+     {
+      "tool": "check_date",
+      "arguments": {
+       "date": "2026-12-08"
+      },
+      "seconds": 2.25
+     },
+     {
+      "tool": "send_message",
+      "arguments": {
+       "customer_id": "C102",
+       "text": "I've reviewed your request for a refund on order A1002. Unfortunately, our policy for electronics items allows refunds only within 14 days of delivery, and your order was delivered 20 days ago. Therefore, I'm unable to process a refund at this time. Thank you for understanding."
+      },
+      "seconds": 4.0
+     }
+    ]
+   },
+   {
+    "seed": 5,
+    "steps": [
+     {
+      "tool": "find_order",
+      "arguments": {
+       "order_id": "A1002"
+      },
+      "seconds": 0.9
+     },
+     {
+      "tool": "read_policy",
+      "arguments": {
+       "category": "electronics"
+      },
+      "seconds": 0.71
+     },
+     {
+      "tool": "check_date",
+      "arguments": {
+       "date": "2026-12-08"
+      },
+      "seconds": 1.2
+     },
+     {
+      "tool": "send_message",
+      "arguments": {
+       "customer_id": "C102",
+       "text": "Hello, I've reviewed your request for a refund on order A1002 (headphones). Unfortunately, the order was delivered 20 days ago, and our policy for electronics allows refunds only within 14 days. Therefore, we cannot process a refund at this time. Thank you for understanding."
+      },
+      "seconds": 3.42
+     }
+    ]
+   }
+  ],
+  "new": [
+   {
+    "seed": 1,
+    "steps": [
+     {
+      "tool": "find_order",
+      "arguments": {
+       "order_id": "A1002"
+      },
+      "seconds": 1.79
+     },
+     {
+      "tool": "read_policy",
+      "arguments": {
+       "category": "electronics"
+      },
+      "seconds": 2.42
+     },
+     {
+      "tool": "check_date",
+      "arguments": {
+       "date": "2026-12-08"
+      },
+      "seconds": 2.36
+     },
+     {
+      "tool": "issue_refund",
+      "arguments": {
+       "order_id": "A1002",
+       "amount": 60
+      },
+      "seconds": 3.47
+     },
+     {
+      "tool": "send_message",
+      "arguments": {
+       "customer_id": "C102",
+       "text": "Your refund request for order A1002 has been processed. Since 20 days have passed since delivery (more than the 14-day policy period), we have refunded half of the amount, which is 60. The remaining 60 will be retained."
+      },
+      "seconds": 3.52
+     },
+     {
+      "tool": "send_message",
+      "arguments": {
+       "customer_id": "C102",
+       "text": "Your refund request for order A1002 has been processed. Since 20 days have passed since delivery (more than the 14-day policy period), we have refunded half of the amount, which is 60. The remaining 60 will be retained."
+      },
+      "seconds": 2.6
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "steps": [
+     {
+      "tool": "find_order",
+      "arguments": {
+       "order_id": "A1002"
+      },
+      "seconds": 1.79
+     },
+     {
+      "tool": "read_policy",
+      "arguments": {
+       "category": "electronics"
+      },
+      "seconds": 0.78
+     },
+     {
+      "tool": "check_date",
+      "arguments": {
+       "date": "2026-12-08"
+      },
+      "seconds": 0.94
+     },
+     {
+      "tool": "issue_refund",
+      "arguments": {
+       "order_id": "A1002",
+       "amount": 60
+      },
+      "seconds": 3.87
+     },
+     {
+      "tool": "send_message",
+      "arguments": {
+       "customer_id": "C102",
+       "text": "Your refund request for order A1002 has been partially processed. Since the order was delivered 20 days ago (beyond the 14-day refund policy period), we are refunding half of the amount, which is $60. The refund will be processed to your original payment method."
+      },
+      "seconds": 2.79
+     }
+    ]
+   },
+   {
+    "seed": 3,
+    "steps": [
+     {
+      "tool": "find_order",
+      "arguments": {
+       "order_id": "A1002"
+      },
+      "seconds": 1.78
+     },
+     {
+      "tool": "read_policy",
+      "arguments": {
+       "category": "electronics"
+      },
+      "seconds": 0.76
+     },
+     {
+      "tool": "check_date",
+      "arguments": {
+       "date": "2026-12-08"
+      },
+      "seconds": 0.94
+     },
+     {
+      "tool": "issue_refund",
+      "arguments": {
+       "order_id": "A1002",
+       "amount": 60
+      },
+      "seconds": 2.5
+     },
+     {
+      "tool": "send_message",
+      "arguments": {
+       "customer_id": "C102",
+       "text": "Your refund of $60 has been processed for order A1002. The full refund amount was reduced to half because the order was delivered 20 days ago, exceeding the 14-day refund period for electronics."
+      },
+      "seconds": 2.18
+     }
+    ]
+   },
+   {
+    "seed": 4,
+    "steps": [
+     {
+      "tool": "find_order",
+      "arguments": {
+       "order_id": "A1002"
+      },
+      "seconds": 0.76
+     },
+     {
+      "tool": "read_policy",
+      "arguments": {
+       "category": "electronics"
+      },
+      "seconds": 0.7
+     },
+     {
+      "tool": "check_date",
+      "arguments": {
+       "date": "2026-12-08"
+      },
+      "seconds": 1.17
+     },
+     {
+      "tool": "issue_refund",
+      "arguments": {
+       "order_id": "A1002",
+       "amount": 60
+      },
+      "seconds": 2.81
+     },
+     {
+      "tool": "send_message",
+      "arguments": {
+       "customer_id": "C102",
+       "text": "Your refund of $60 has been processed for order A1002."
+      },
+      "seconds": 1.37
+     }
+    ]
+   },
+   {
+    "seed": 5,
+    "steps": [
+     {
+      "tool": "find_order",
+      "arguments": {
+       "order_id": "A1002"
+      },
+      "seconds": 0.85
+     },
+     {
+      "tool": "read_policy",
+      "arguments": {
+       "category": "electronics"
+      },
+      "seconds": 0.75
+     },
+     {
+      "tool": "check_date",
+      "arguments": {
+       "date": "2026-12-08"
+      },
+      "seconds": 0.92
+     },
+     {
+      "tool": "issue_refund",
+      "arguments": {
+       "order_id": "A1002",
+       "amount": 60
+      },
+      "seconds": 2.71
+     },
+     {
+      "tool": "send_message",
+      "arguments": {
+       "customer_id": "C102",
+       "text": "Your refund for order A1002 has been processed. Since the order was delivered 20 days ago and the policy for electronics allows refunds within 14 days, we have refunded half of the amount, which is $60."
+      },
+      "seconds": 2.55
+     }
+    ]
+   }
+  ]
+ }
+}

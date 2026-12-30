@@ -236,3 +236,23 @@
 2. **Why do you show two ranges?** 60 changes sound like a lot, but they were tested on only three agents, and all tests of one agent share its old runs. The simple range treats every change as its own test, so it is too sure of itself. The cautious one treats the agents as three groups and is much wider. The truth about new agents is closer to the cautious one.
 3. **What do you do with Unsure?** It has its own column. For a break, it isn't counted as caught. For a harmless change, it isn't counted as a false alarm. If I hid it, someone could get a perfect score by always saying Unsure.
 4. **How do you know the right step without asking a person?** From the 30 labelling runs of each version, which are separate from the test. The right step is the first one where the wrong runs differ from the original ones. The weak point is that the same comparison code finds both, so this shows that the answer is stable, not that a person would agree.
+
+## T16: Website base and Product page
+**What was built**
+- `web/`, a Next.js site with the shared menu, footer, fonts and page changes, and the Product page
+- Five toy-like helpers, one for each part of Caveat, and a small robot that stands for the tested agent. In the hero they are cut out of one picture. Everywhere else they are modelled in code
+- `scripts/site_data.py`, which takes one real change of the final test and gives it to the page. The tour, the runs, the mixes of edits, the verdict and the chat are all from that test
+- Browser checks with Playwright at laptop and phone size, which also run on GitHub
+
+**Why:** people understand a testing tool faster when every step has a face. The look follows a template that I liked, but only the style. The page about an honest testing tool can't show invented numbers, so the data comes from a script, and a test fails if the page and the published results no longer fit.
+
+**How the hero moves:** the picture is cut into layers, like a paper theatre. The leaves are in front, so a helper can lean without showing that its feet are missing. The eyes are a layer of their own, and behind them the cloth is filled in, so they can blink.
+
+**How the materials of the smaller pictures are made:** a small program calculates a little piece of knit, ribbed cloth, felt or leather as a picture of heights. It is repeated over each shape, and the light then falls on it as if it were real. The pictures for the rest of the page are taken from the same models.
+
+**What the checks found:** the headline was cut off at widths around 1,024 pixels, and on short screens the guilty edit and the end of the verdict didn't fit. Both are fixed and tested.
+
+**Interview questions**
+1. **How do you make sure that the website shows real results?** No measured result is typed into the page. A script writes them into one file from the benchmark results, and a test compares that file with the results on every push.
+2. **Why did you replace the 3D hero with flat layers?** The 3D version loaded a large library and still looked less real than the picture. The layers are about 320 KB, need no graphics card and work without JavaScript. The price is that the helpers can lean, but not turn. With reduced motion they stand still, and a test checks that.
+3. **Is this your own design?** The style follows a Framer template, and I say so. The colours and the basic shapes of the characters follow it too. The hero is cut out of a picture, and I modelled the smaller characters in code from reference pictures. The texts, the code and the contents are made for Caveat. I didn't copy the template, because its licence is limited and its customers and prices would be false here.

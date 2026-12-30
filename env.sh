@@ -15,6 +15,7 @@ _caveat_setup() {
   export LLAMA_CACHE="$cache/llama"
   export npm_config_cache="$cache/npm" npm_config_prefix="$cache/npm-global"
   export PLAYWRIGHT_BROWSERS_PATH="$cache/playwright"
+  export NEXT_TELEMETRY_DISABLED=1  # It would also write to the user's own folders.
   export UV_CACHE_DIR="$cache/uv" UV_PYTHON_INSTALL_DIR="$cache/uv-python" UV_TOOL_DIR="$cache/uv-tools"
   export RUFF_CACHE_DIR="$cache/ruff"
   export PIP_REQUIRE_VIRTUALENV=true PYTHONNOUSERSITE=1 PYTHONUTF8=1
