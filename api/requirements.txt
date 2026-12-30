@@ -1,0 +1,6 @@
+# What Render installs. The caveat package needs none of it.
+fastapi==0.170.7
+jsonschema==4.26.0
+psycopg[binary]==3.3.11
+psycopg-pool==3.3.4
+uvicorn==0.58.0

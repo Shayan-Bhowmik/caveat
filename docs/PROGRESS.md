@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** T17 is built: How it works, Playground, Benchmark and Get started, with share pictures. Shayan still has to push it, deploy the site on Vercel, try it on a phone and let one person explain it back. Next is T18, the API and the database. Version 0.0.1 is on PyPI as an early alpha, from before `blame` and `report`.
+**Now:** T18 is built: the database tables and the API for shared reports. Shayan still has to push it and set up Supabase and Render. Next is T19, login and tokens. Still open from T16 and T17: Vercel, a test on a phone, and one person who explains the site back. Version 0.0.1 is on PyPI as an early alpha, from before `blame` and `report`.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
@@ -22,7 +22,7 @@
 | T15 | Final test | 18 to 19 Jan | Done |
 | T16 | Website base and Product page | 20 to 21 Jan | Built, not deployed yet |
 | T17 | The other four pages | 22 to 23 Jan | Built, not deployed yet |
-| T18 | API and database | 24 to 25 Jan | Not started |
+| T18 | API and database | 24 to 25 Jan | Built, not deployed yet |
 | T19 | Login and tokens | 26 to 27 Jan | Not started |
 | T20 | Shareable reports | 28 Jan | Not started |
 | T21 | Dashboard | 29 to 30 Jan | Not started |
@@ -212,6 +212,11 @@ Both Unsure results have one cause: the agent asked `check_path` about a path th
 - **For T22:** when the GitHub Action exists, the "Decide" stage of the tour can say again that GitHub holds the merge. Now it only says that the check fails
 - **Before T24:** the README still says that nothing is ready and that accuracy is not measured. The Get started page sends people to the repo, so this should change with the launch or earlier
 - **With the next PyPI version:** the Get started page says what version 0.0.1 is missing. Change that text together with the release
+- **For T19:** `login()` in `api/service.py` is the only place that says who is signed in. It always says "nobody" until T19 checks the Supabase login there. A new user also needs a row in `users`. `store.new_token` already makes upload tokens
+- **For T19:** the API doesn't allow requests from the website in a browser yet (CORS). Allow only the site's own address
+- **For T20:** a report can have at most 500,000 bytes, and a user at most 100 reports. `caveat share` should say so before it uploads
+- **For T20:** a report that was private and becomes unlisted again keeps its old link. Say so next to the switch
+- **Before T24:** 100 full-size reports are up to 50 MB, and the free database holds 500 MB. Real reports have about 35 KB. Look at the size before the launch
 - **After a change to a command of the tool:** push it, then run `python scripts/first_run.py` (about 12 minutes, uses the graphics card) and `python scripts/site_data.py`. A test fails if the page shows a command that was not run
 
 
@@ -282,3 +287,15 @@ All the "For T15" notes above are printed next to the score, with numbers that t
 | `caveat blame`, 2 edits | 59 s, the right edit |
 
 The two download scripts found the models that were already on this PC. So their download was not tested again and not timed.
+
+## API (T18)
+`python scripts/run_api.py` starts it on this PC with a temporary Postgres, and prints a command that uploads a sample report. It needs `pip install -r api/requirements-local.txt` and `pip install --no-deps pixeltable-pgserver==0.7.2` in `.venv`.
+
+| Route | Who may use it |
+| --- | --- |
+| `GET /health` | Everyone. Also says whether the database can be reached |
+| `POST /reports` | An upload token |
+| `GET /reports/{link}` | Everyone if unlisted, only the owner if private |
+| `GET /reports`, `PATCH` and `DELETE /reports/{link}` | The owner. Refused for everyone until T19 |
+
+Limits: 120 requests a minute for each address, 30 uploads an hour for each user.

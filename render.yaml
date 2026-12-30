@@ -1,0 +1,17 @@
+# The API on Render's free plan. Settings: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: caveat-api
+    runtime: python
+    plan: free
+    rootDir: api
+    buildCommand: pip install -r requirements.txt
+    # No access log: a link in it would open somebody's report.
+    startCommand: uvicorn service:app --host 0.0.0.0 --port $PORT --no-access-log
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.16
+      - key: DATABASE_URL
+        sync: false # Asked for on Render. Never written here.

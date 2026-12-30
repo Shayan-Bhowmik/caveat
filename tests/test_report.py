@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 import pytest
-from report_schema import FILE, schema
+from report_schema import COPY, FILE, schema
 from test_suite import caveat, edit, forget, project  # noqa: F401
 
 from caveat import report as reporting
@@ -184,7 +184,8 @@ def test_an_old_blame_result_is_dropped_when_the_test_is_compared_again(project)
 
 
 def test_the_documented_schema_is_current():
-    assert FILE.read_text(encoding="utf-8") == schema(), "Run python scripts/report_schema.py"
+    for file in (FILE, COPY):
+        assert file.read_text(encoding="utf-8") == schema(), "Run python scripts/report_schema.py"
 
 
 def test_the_newest_test_is_used(tmp_path):

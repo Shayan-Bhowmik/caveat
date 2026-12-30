@@ -36,7 +36,7 @@ include = ["/src", "/tests", "/agents/refund", "/viewer"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = [".", "scripts", "bench"]
+pythonpath = [".", "scripts", "bench", "api"]
 
 [tool.ruff]
 line-length = 100

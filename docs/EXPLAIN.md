@@ -273,3 +273,18 @@
 1. **Why can't I mix the edits freely in the Playground?** Six edits can be mixed in 64 ways, and Caveat ran only 7 to 9 of them, because that was enough to find the guilty one. I could have calculated the rest, but then the page would show results that never happened.
 2. **How do you know that the commands on the site work?** A script clones the repo from GitHub into an empty folder and runs the same list of commands that the page shows. It stops at the first one that fails. The page shows the output of that run, and a test fails if the two lists differ. It doesn't test the model download, because the models were already on my PC.
 3. **Why do you show that simpler methods catch more breaks?** Because it's true, and people who compare tools would find it anyway. Those methods also block 7 to 17 of the 20 harmless changes. Caveat blocks none, but needs about six times as many runs. With both facts, readers can decide what matters to them.
+
+## T18: API and database
+**What was built**
+- Four tables: users, upload tokens, projects and reports
+- A small API that takes a report, gives it a long random link, and lets its owner list, hide and delete it
+- Tests against a real Postgres, on this PC and on GitHub
+
+**Why:** a shared report has to open for anyone with the link, but nobody else may change it. So the rules are in one place, the API, and the database is closed for everyone else. The tool itself needs none of this and still works offline.
+
+**What the checks found:** stopping the local API in one certain way left the temporary database running. And I broke the safety code on purpose in six ways, for example by removing the check for the owner. The tests noticed every time.
+
+**Interview questions**
+1. **How do you make sure that one user can't touch another user's reports?** Every query that belongs to a user has the user's id in it, so a forgotten check afterwards can't leak anything. The tests let a second user try to read, list, change and delete a private report, on a real Postgres. The answer is always the same "not found" as for a link that doesn't exist.
+2. **The API checks everything. Why Row Level Security as well?** Supabase also offers the tables directly over the web, with a public key. The API never sees those requests. With Row Level Security on and no rule that allows something, that way is closed. I also take away the rights of the public roles. The limit: the API's own database login is above these rules, so a mistake in the API is not caught by them.
+3. **What happens if somebody uploads a script?** An upload must be JSON and fit the exact format of a report, so a web page is refused. A script inside a text, such as the agent's name, is kept as text. It is sent back as JSON with a header that forbids the browser to guess another type, and the viewer only ever shows it as text.

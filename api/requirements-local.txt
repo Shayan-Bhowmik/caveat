@@ -1,0 +1,5 @@
+# On a PC, next to caveat itself: python-dotenv reads .env for `scripts/run_api.py --real`.
+# The temporary Postgres is installed on its own, because its helper packages are not needed:
+#   pip install --no-deps pixeltable-pgserver==0.7.2
+-r requirements.txt
+python-dotenv==1.2.5
