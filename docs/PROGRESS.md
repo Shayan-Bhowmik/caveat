@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** T18 is built: the database tables and the API for shared reports. It is live at https://caveat-ukdx.onrender.com, with its database on Supabase. Next is T19, login and tokens. Still open from T16 and T17: Vercel, a test on a phone, and one person who explains the site back. Version 0.0.1 is on PyPI as an early alpha, from before `blame` and `report`.
+**Now:** T18 is built: the database tables and the API for shared reports. It is live at https://caveat-ukdx.onrender.com, with its database on Supabase. Next is T19, login and tokens. The website is live at https://caveat-nine.vercel.app. Still open from T16 and T17: a test on a phone, and one person who explains the site back. Version 0.0.1 is on PyPI as an early alpha, from before `blame` and `report`.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
@@ -20,8 +20,8 @@
 | T13 | Build the benchmark | 13 to 15 Jan | Done |
 | T14 | Tune and lock | 16 to 17 Jan | Done |
 | T15 | Final test | 18 to 19 Jan | Done |
-| T16 | Website base and Product page | 20 to 21 Jan | Built, not deployed yet |
-| T17 | The other four pages | 22 to 23 Jan | Built, not deployed yet |
+| T16 | Website base and Product page | 20 to 21 Jan | Done, phone test open |
+| T17 | The other four pages | 22 to 23 Jan | Done, test with one person open |
 | T18 | API and database | 24 to 25 Jan | Done |
 | T19 | Login and tokens | 26 to 27 Jan | Not started |
 | T20 | Shareable reports | 28 Jan | Not started |
