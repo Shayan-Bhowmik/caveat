@@ -25,7 +25,9 @@ export async function weakText(page: Page): Promise<string[]> {
     const lines = await page.evaluate(visibleText);
     const hide = await page.addStyleTag({
       content:
-        "* { color: transparent !important; text-shadow: none !important; -webkit-text-fill-color: transparent !important }",
+        "* { color: transparent !important; text-shadow: none !important; -webkit-text-fill-color: transparent !important }" +
+        // Text that slides under the menu passes through its shadow. At the top of the page it rests.
+        (top > 0 ? "header { box-shadow: none !important }" : ""),
     });
     const picture = (await page.screenshot({ scale: "css" })).toString("base64");
     await hide.evaluate((style) => (style as Element).remove());
