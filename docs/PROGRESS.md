@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** T15 has started. The scoring is written and tested, and the final test itself is next. It runs once. Version 0.0.1 is on PyPI as an early alpha.
+**Now:** T15 is done. The final test was run once, on 30 December 2026, and all four targets are met. Next is T16, the website. Ask Shayan before building it. Version 0.0.1 is on PyPI as an early alpha.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
@@ -19,7 +19,7 @@
 | T12 | Two more agents | 11 to 12 Jan | Done |
 | T13 | Build the benchmark | 13 to 15 Jan | Done |
 | T14 | Tune and lock | 16 to 17 Jan | Done |
-| T15 | Final test | 18 to 19 Jan | Started. The scoring is ready, the final test has not been run |
+| T15 | Final test | 18 to 19 Jan | Done |
 | T16 | Website base and Product page | 20 to 21 Jan | Not started |
 | T17 | The other four pages | 22 to 23 Jan | Not started |
 | T18 | API and database | 24 to 25 Jan | Not started |
@@ -236,11 +236,33 @@ The final script was rehearsed on 30 December 2026 with the locked settings, aga
 The tuning run stopped on 30 December 2026 after 17 of 30 changes. The model had left a tool call unfinished, the server refused the conversation, and Caveat took that for a server problem. Such a run now counts as a crash of the agent (see `docs/DECISIONS.md`). The same command carries on with the other 13 changes.
 
 ## Final test (T15)
-**Results: not measured yet.** `bench/score.py` was written before the final test, so the way of scoring can't follow the result. The order is:
-1. `python bench/final.py`, once, with `--resume` after a stop
-2. `python bench/score.py`, which judges all saved runs again and writes `bench/results/score.json` and `bench/RESULTS.md`
-3. A short explanation of each miss in `bench/explanations.json`, then `python bench/score.py` again. A test fails while one is missing
+From `bench/results/score.json`. All tables, limits and misses are in `bench/RESULTS.md`. The final test was run once, with the locked settings.
 
-Tried on the 30 tuning changes, the scoring gave the same counts as `bench/results/tuning.json` for all five methods. It also found the 35 outdated answers in 13 runs that the review had counted, and it noticed a verdict that was changed on purpose. On the rehearsal, all four tests came out the same when judged again, blame included.
+| Goal | Result | Target | Likely range, cautious | Likely range, simple |
+| --- | --- | --- | --- | --- |
+| Breaks caught | 36 of 40 | at least 80% | 53% to 100% | 76% to 97% |
+| False alarms on harmless changes | 0 of 20 | at most 5% | 0% to 54% | 0% to 17% |
+| Correct step named | 31 of 31 | at least 75% | 59% to 100% | 89% to 100% |
+| Correct edit blamed | 18 of 20 | at least 70% | 36% to 100% | 68% to 99% |
+
+| Method | Breaks blocked, of 40 | False alarms, of 20 | New runs |
+| --- | --- | --- | --- |
+| Caveat | 36 | 0 | 1,870 |
+| Final answer only | 38 | 7 | 300 |
+| One run against one | 38 | 17 | 300 |
+| EvalView, strict comparison only | 38 | 17 | 300 |
+| Text similarity | 19 | 1 | 1,500 |
+
+**What to say about it**
+- **Three simple methods caught more breaks than Caveat**, 38 against 36. Caveat's advantage is the false alarms, and it needs about six times as many runs. Never say that it catches the most
+- **All 3 missed breaks are inside tools that only read, and none of this kind was caught.** Replay never runs that code. The test did warn about it each time
+- **One break was Unsure:** the changed agent answered a tool call by itself, and Caveat doesn't guess
+- **Step score:** 5 more blocked breaks are left out, because the change is inside a tool that acts and the agent's steps stay the same. Caveat named no step for them, which is right, but the user gets no step there
+- **Blame:** it was right in all 18 changes that were blocked. The other 2 have a missed break as their guilty edit. The simple way found 17 of the same 18, so on these changes the advantage of the search is small
+- **One block by "final answer only" was luck:** in `calendar_same_start_is_free`, its one run went wrong in a case that the change doesn't break
+
+Before it was published, the result was counted again from the raw runs by a separate script, without a difference. `bench/score.py` also judged all 80 tests again and got the same answers.
+
+`bench/score.py` was written before the final test, so the way of scoring couldn't follow the result. Tried on the 30 tuning changes, the scoring gave the same counts as `bench/results/tuning.json` for all five methods. It also found the 35 outdated answers in 13 runs that the review had counted, and it noticed a verdict that was changed on purpose. On the rehearsal, all four tests came out the same when judged again, blame included.
 
 All the "For T15" notes above are printed next to the score, with numbers that the script counts.

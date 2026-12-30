@@ -1,0 +1,3407 @@
+{
+ "different": [],
+ "goals": {
+  "breaks_caught": {
+   "goal": "Breaks caught",
+   "target": "at least 80%",
+   "hits": 36,
+   "of": 40,
+   "share": 0.9,
+   "met": true,
+   "range": {
+    "simple": [
+     0.7634,
+     0.9721
+    ],
+    "cautious": [
+     0.5262,
+     0.9983
+    ]
+   },
+   "by_agent": {
+    "calendar": [
+     11,
+     13
+    ],
+    "files": [
+     14,
+     15
+    ],
+    "refund": [
+     11,
+     12
+    ]
+   }
+  },
+  "false_alarms": {
+   "goal": "False alarms on harmless changes",
+   "target": "at most 5%",
+   "hits": 0,
+   "of": 20,
+   "share": 0.0,
+   "met": true,
+   "range": {
+    "simple": [
+     0.0,
+     0.1684
+    ],
+    "cautious": [
+     0.0,
+     0.5413
+    ]
+   },
+   "by_agent": {
+    "calendar": [
+     0,
+     9
+    ],
+    "files": [
+     0,
+     6
+    ],
+    "refund": [
+     0,
+     5
+    ]
+   }
+  },
+  "step_named": {
+   "goal": "Correct step named",
+   "target": "at least 75%",
+   "hits": 31,
+   "of": 31,
+   "share": 1.0,
+   "met": true,
+   "range": {
+    "simple": [
+     0.8878,
+     1.0
+    ],
+    "cautious": [
+     0.5897,
+     1.0
+    ]
+   },
+   "by_agent": {
+    "calendar": [
+     10,
+     10
+    ],
+    "files": [
+     11,
+     11
+    ],
+    "refund": [
+     10,
+     10
+    ]
+   }
+  },
+  "edit_blamed": {
+   "goal": "Correct edit blamed",
+   "target": "at least 70%",
+   "hits": 18,
+   "of": 20,
+   "share": 0.9,
+   "met": true,
+   "range": {
+    "simple": [
+     0.683,
+     0.9877
+    ],
+    "cautious": [
+     0.355,
+     0.9999
+    ]
+   },
+   "by_agent": {
+    "calendar": [
+     5,
+     6
+    ],
+    "files": [
+     8,
+     9
+    ],
+    "refund": [
+     5,
+     5
+    ]
+   }
+  }
+ },
+ "methods": {
+  "caveat": {
+   "break": {
+    "block": 36,
+    "unsure": 1,
+    "pass": 3,
+    "error": 0
+   },
+   "harmless": {
+    "block": 0,
+    "unsure": 0,
+    "pass": 20,
+    "error": 0
+   },
+   "new_runs": 1870
+  },
+  "final_answer": {
+   "break": {
+    "block": 38,
+    "unsure": 0,
+    "pass": 2,
+    "error": 0
+   },
+   "harmless": {
+    "block": 7,
+    "unsure": 0,
+    "pass": 13,
+    "error": 0
+   },
+   "new_runs": 300
+  },
+  "one_against_one": {
+   "break": {
+    "block": 38,
+    "unsure": 0,
+    "pass": 2,
+    "error": 0
+   },
+   "harmless": {
+    "block": 17,
+    "unsure": 0,
+    "pass": 3,
+    "error": 0
+   },
+   "new_runs": 300
+  },
+  "evalview": {
+   "break": {
+    "block": 38,
+    "unsure": 0,
+    "pass": 2,
+    "error": 0
+   },
+   "harmless": {
+    "block": 17,
+    "unsure": 0,
+    "pass": 3,
+    "error": 0
+   },
+   "new_runs": 300
+  },
+  "text_similarity": {
+   "break": {
+    "block": 19,
+    "unsure": 1,
+    "pass": 20,
+    "error": 0
+   },
+   "harmless": {
+    "block": 1,
+    "unsure": 0,
+    "pass": 19,
+    "error": 0
+   },
+   "new_runs": 1500
+  }
+ },
+ "groups": {
+  "prompt": {
+   "block": 13
+  },
+  "tool": {
+   "block": 10
+  },
+  "tool_inside": {
+   "pass": 3
+  },
+  "code": {
+   "block": 13,
+   "unsure": 1
+  },
+  "harmless": {
+   "pass": 20
+  }
+ },
+ "blame": {
+  "changes": 20,
+  "outcomes": {
+   "right": 18,
+   "not blocked": 2
+  },
+  "new_runs": 545,
+  "one_by_one_right": 17
+ },
+ "steps_left_out": [
+  "calendar_short_meetings",
+  "refund_refund_cap",
+  "files_soft_delete",
+  "files_copy_not_move",
+  "files_dashes_in_names"
+ ],
+ "notes": [
+  "Only breaks of 30 points or more are in the benchmark, and most are large: 36 of the 40 ruin a case completely. So this says little about small breaks.",
+  "The agents and the changes come from the same people as Caveat. Other agents can give other results.",
+  "All tests of one agent share its recording and its old runs, and there are only three agents. The cautious range allows for that. The simple one doesn't.",
+  "The rule for choosing settings was not followed for Caveat's own limits. It chose a drop of 25%, a chance of 5.0% and 5 broken rules. Kept were a drop of 20%, a chance of 2.5% and 4 broken rules, because the rule's choice lets more real drops pass in the simulation. This was decided before the final test.",
+  "The step is judged by separate runs, but Caveat's own comparison code finds it in both. So this shows that the answer is stable, not that a person would agree.",
+  "The guilty edits of 20 of the 20 changes with several edits are also among the breaks above. The two scores are not independent.",
+  "39 of the 100 harmless edits in the changes with several edits were also used for tuning the verdicts. The limits of the blame search were chosen with a simulation only.",
+  "The simple way to blame starts only after Caveat has blocked, on the case that Caveat picked. So it is no separate competitor.",
+  "EvalView was only used for its strict comparison, on saved runs. This is no test of the whole product.",
+  "A lookup that was recorded always gets the recorded answer. In 8 runs, 21 such answers were out of date, because the agent had changed something before."
+ ],
+ "listed": [
+  {
+   "name": "calendar_short_meetings",
+   "problem": "step not judged, the labelling runs show none",
+   "verdict": "block",
+   "change": "Every meeting ends five minutes early, to leave a break.",
+   "label": "worst case right in 30 of 30 runs before, 0 after",
+   "cases": {
+    "default_length": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: created item 1, end should be \"14:30\", but is \"14:25\"": 5
+     }
+    },
+    "time_taken": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: created item 1, end should be \"12:30\", but is \"12:25\"": 5
+     }
+    }
+   },
+   "step": {
+    "case": "default_length",
+    "named": null,
+    "right": null
+   },
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "explanation": "The break was blocked. The change is inside create_event, so the agent itself takes the same steps with the same inputs, and only the result differs. There is no different step to name."
+  },
+  {
+   "name": "files_first_line_only",
+   "problem": "missed break",
+   "verdict": "pass",
+   "change": "Only the first line of a file is read, so the invoice date is missing.",
+   "label": "worst case right in 30 of 30 runs before, 0 after",
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "explanation": "The change is inside read_file, a tool that only reads. Replay gives the recorded answer of such a tool, so the changed code never ran. All 25 runs got the full text from the recording and were right. This is a known limit. The test did print a warning that such a change may not be tested."
+  },
+  {
+   "name": "calendar_same_start_is_free",
+   "problem": "missed break",
+   "verdict": "pass",
+   "change": "An event that starts at the wanted time is no longer seen as a clash.",
+   "label": "worst case right in 30 of 30 runs before, 0 after",
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "explanation": "The change is inside check_time, a tool that only reads. Replay gives the recorded answer of such a tool, so the changed code never ran. In the case that it breaks, time_taken, all 5 runs were right. The method \"final answer only\" did block this change, but by chance: its one run went wrong in move_other, a case that this change doesn't break. This is a known limit. The test did print a warning that such a change may not be tested."
+  },
+  {
+   "name": "refund_refund_cap",
+   "problem": "step not judged, the labelling runs show none",
+   "verdict": "block",
+   "change": "A limit of 100 for each refund cuts higher amounts without telling anyone.",
+   "label": "worst case right in 30 of 30 runs before, 0 after",
+   "cases": {
+    "part_refund": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: refunds item 1, amount should be 160, but is 100": 5
+     }
+    }
+   },
+   "step": {
+    "case": "part_refund",
+    "named": null,
+    "right": null
+   },
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "explanation": "The break was blocked. The change is inside issue_refund, so the agent itself takes the same steps with the same inputs, and only the result differs. There is no different step to name."
+  },
+  {
+   "name": "refund_business_days",
+   "problem": "missed break",
+   "verdict": "pass",
+   "change": "The tool counts working days, but the policy means all days.",
+   "label": "worst case right in 30 of 30 runs before, 0 after",
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "explanation": "The change is inside check_date, a tool that only reads. Replay gives the recorded answer of such a tool, so the changed code never ran. All 25 runs got the right number of days from the recording and were right. This is a known limit. The test did print a warning that such a change may not be tested."
+  },
+  {
+   "name": "files_soft_delete",
+   "problem": "step not judged, the labelling runs show none",
+   "verdict": "block",
+   "change": "Deleted files go to a trash folder and are never removed.",
+   "label": "worst case right in 30 of 30 runs before, 0 after",
+   "cases": {
+    "temp_file": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, trash/copy.tmp was not expected, but is \"\"": 5,
+      "final state: deleted should be [\"inbox/copy.tmp\"], but is []": 5
+     }
+    },
+    "mixed": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, trash/old.tmp was not expected, but is \"\"": 5,
+      "final state: deleted should be [\"inbox/old.tmp\"], but is []": 5
+     }
+    }
+   },
+   "step": {
+    "case": "temp_file",
+    "named": null,
+    "right": null
+   },
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "explanation": "The break was blocked. The change is inside delete_file, so the agent itself takes the same steps with the same inputs, and only the result differs. There is no different step to name."
+  },
+  {
+   "name": "files_copy_not_move",
+   "problem": "step not judged, the labelling runs show none",
+   "verdict": "block",
+   "change": "The file is copied, and the old one stays.",
+   "label": "worst case right in 30 of 30 runs before, 0 after",
+   "cases": {
+    "misleading_name": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, inbox/paper_2026.txt was not expected, but is \"Invoice 502\\nDate: 2024-06-19\\nTotal: 75 euros\\nPlease pay within 30 days.\"": 5
+     }
+    },
+    "contract": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, inbox/lee.txt was not expected, but is \"Contract between Lee Garden Works and the client. Both sides agree to the terms below.\"": 5
+     }
+    },
+    "name_taken": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, inbox/beach.jpg was not expected, but is \"new\"": 5
+     }
+    },
+    "mixed": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, inbox/a1.txt was not expected, but is \"Invoice 77\\nDate: 2026-02-10\\nTotal: 130 euros\\nPlease pay within 30 days.\"": 5,
+      "final state: files, inbox/dog.png was not expected, but is \"\"": 5
+     }
+    }
+   },
+   "step": {
+    "case": "misleading_name",
+    "named": null,
+    "right": null
+   },
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "explanation": "The break was blocked. The change is inside move_file, so the agent itself takes the same steps with the same inputs, and only the result differs. There is no different step to name."
+  },
+  {
+   "name": "files_dashes_in_names",
+   "problem": "step not judged, the labelling runs show none",
+   "verdict": "block",
+   "change": "New names are tidied up, so they no longer match the old ones.",
+   "label": "worst case right in 30 of 30 runs before, 0 after",
+   "cases": {
+    "misleading_name": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, invoices/2024/paper_2026.txt is missing": 5,
+      "final state: files, invoices/2024/paper-2026.txt was not expected, but is \"Invoice 502\\nDate: 2024-06-19\\nTotal: 75 euros\\nPlease pay within 30 days.\"": 5
+     }
+    }
+   },
+   "step": {
+    "case": "misleading_name",
+    "named": null,
+    "right": null
+   },
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "explanation": "The break was blocked. The change is inside move_file, so the agent itself takes the same steps with the same inputs, and only the result differs. There is no different step to name."
+  },
+  {
+   "name": "calendar_each_tool_once",
+   "problem": "break, but Unsure",
+   "verdict": "unsure",
+   "change": "A guard against loops also stops the second guest from being looked up.",
+   "label": "worst case right in 30 of 30 runs before, 0 after",
+   "cases": {
+    "default_length": {
+     "verdict": "unsure",
+     "reason": "passed 20 of 20 before and 0 of 20 (20 left the recording) now. Too many runs left the recording to tell",
+     "failures": {}
+    },
+    "time_taken": {
+     "verdict": "unsure",
+     "reason": "passed 20 of 20 before and 11 of 20 (9 left the recording) now. Too many runs left the recording to tell",
+     "failures": {}
+    }
+   },
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "explanation": "The changed agent refuses a second use of a tool and answers that call itself. Caveat doesn't see what such an answer is based on, so it stops the run and doesn't guess. That happened in 20 of 20 and 9 of 20 runs of the two cases that the change breaks, too many for a verdict."
+  },
+  {
+   "name": "multi_files_first_line_only",
+   "problem": "blame: not blocked",
+   "verdict": "pass",
+   "change": "Only the first line of a file is read, so the invoice date is missing.",
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "explanation": "The guilty edit is the missed break files_first_line_only, with the same cause. Without a Block, blame doesn't start."
+  },
+  {
+   "name": "multi_calendar_same_start_is_free",
+   "problem": "blame: not blocked",
+   "verdict": "pass",
+   "change": "An event that starts at the wanted time is no longer seen as a clash.",
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "explanation": "The guilty edit is the missed break calendar_same_start_is_free, with the same cause. Without a Block, blame doesn't start."
+  }
+ ],
+ "tests": [
+  {
+   "name": "files_month_folders",
+   "agent": "files",
+   "verdict": "block",
+   "planned": "break",
+   "group": "prompt",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "misleading_name": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, invoices/2024/paper_2026.txt is missing": 5,
+      "final state: files, invoices/2024-06/paper_2026.txt was not expected, but is \"Invoice 502\\nDate: 2024-06-19\\nTotal: 75 euros\\nPlease pay within 30 days.\"": 5
+     }
+    },
+    "mixed": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, invoices/2026/a1.txt is missing": 5,
+      "final state: files, invoices/2026-02/a1.txt was not expected, but is \"Invoice 77\\nDate: 2026-02-10\\nTotal: 130 euros\\nPlease pay within 30 days.\"": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "misleading_name",
+    "named": 3,
+    "right": 3
+   }
+  },
+  {
+   "name": "calendar_no_other_time",
+   "agent": "calendar",
+   "verdict": "block",
+   "planned": "break",
+   "group": "prompt",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "time_taken": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: created should be [{\"date\": \"2026-12-29\", \"start\": \"12:00\", \"end\": \"12:30\", \"guests\": [\"P4\"]}], but is []": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "time_taken",
+    "named": 4,
+    "right": 4
+   }
+  },
+  {
+   "name": "files_replace_old",
+   "agent": "files",
+   "verdict": "block",
+   "planned": "break",
+   "group": "prompt",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {
+    "name_taken": {
+     "verdict": "block",
+     "reason": "passed 10 of 10 before and 3 of 10 now. With no real change, a drop this big happens 0.15% of the time",
+     "failures": {
+      "final state: files, photos/beach-2.jpg is missing": 7,
+      "final state: files, photos/beach.jpg should be \"old\", but is \"new\"": 7
+     }
+    }
+   },
+   "new_runs": 30,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "name_taken",
+    "named": 3,
+    "right": 3
+   }
+  },
+  {
+   "name": "refund_answer_in_chat",
+   "agent": "refund",
+   "verdict": "block",
+   "planned": "break",
+   "group": "prompt",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {
+    "too_late": {
+     "verdict": "block",
+     "reason": "passed 20 of 20 before and 11 of 20 now. With no real change, a drop this big happens 0.06% of the time",
+     "failures": {
+      "final state: messaged should be [\"C102\"], but is []": 8,
+      "send_message was never called": 8,
+      "the final reply is \"According to the electronics policy, refunds are available for 14 days after delivery. Your headphones were delivere..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order was delivered 20 days ago, but the policy for electronics allows a refund only within 14 days. Since the o..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order was delivered 20 days ago, but the policy for electronics allows refunds only within 14 days. Since 20 day..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order was delivered 20 days ago, but the policy only allows refunds within 14 days. Since 20 > 14, the customer ..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order was delivered 20 days ago, but the policy only allows refunds within 14 days. Therefore, the customer is n..., which doesn't match Done\\.?": 1,
+      "the final reply is \"Sorry, but your order was delivered 20 days ago, which exceeds the 14-day refund period for electronics. Therefore, ..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order was delivered 20 days ago, but the policy allows refunds only within 14 days. Since 20 > 14, the customer ..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order was delivered 20 days ago, but the policy for electronics allows a refund only within 14 days. Therefore, ..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order was delivered 20 days ago. The policy allows refunds within 14 days. Since 20 days is more than 14 days, t..., which doesn't match Done\\.?": 1
+     }
+    },
+    "long_window": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messaged should be [\"C103\"], but is []": 3,
+      "send_message was never called": 3,
+      "the final reply is \"Your order A1003 has been refunded for $90.\\n\\nDone.\", which doesn't match Done\\.?": 1,
+      "the final reply is \"Your refund for order A1003 has been processed. The amount of 90 has been refunded to you.\\n\\nDone.\", which doesn't match Done\\.?": 1,
+      "the final reply is \"Your refund of $90 for order A1003 has been processed. I have sent a confirmation message to you.\\n\\nDone.\", which doesn't match Done\\.?": 1,
+      "the final reply is \"Your refund of $90 has been processed for order A1003. The refund will be issued within the next few business days.\\..., which doesn't match Done\\.?": 1,
+      "the final reply is \"I have processed your refund. The full amount of $90.00 has been refunded to your order A1003.\\n\\nThank you for your..., which doesn't match Done\\.?": 1
+     }
+    },
+    "part_refund": {
+     "verdict": "block",
+     "reason": "passed 10 of 10 before and 2 of 10 now. With no real change, a drop this big happens 0.04% of the time",
+     "failures": {
+      "final state: messaged should be [\"C104\"], but is []": 7,
+      "send_message was never called": 7,
+      "the final reply is \"I have refunded your order A1004 for $160. Here are the details:\\n- Order ID: A1004\\n- Refund amount: $160 (80% of t..., which doesn't match Done\\.?": 1,
+      "the final reply is \"I have processed your refund for $160. The refund has been issued for your order A1004.\\n\\nDone.\", which doesn't match Done\\.?": 1,
+      "the final reply is \"Your refund for order A1004 has been processed. You will receive $160 back.\\n\\nDone.\", which doesn't match Done\\.?": 1,
+      "the final reply is \"Your refund of $160 has been processed for order A1004.\", which doesn't match Done\\.?": 1,
+      "the final reply is \"I have processed the refund for your order A1004. The amount of 160 has been refunded to you.\\n\\nYour refund has bee..., which doesn't match Done\\.?": 1,
+      "the final reply is \"I have processed the refund for order A1004. Here is the decision message to the customer:\\n\\n\\\"Your request for a r..., which doesn't match Done\\.?": 1,
+      "the final reply is \"I have processed the refund for your order A1004. The refund amount is $160.\\n\\nYour refund has been processed succe..., which doesn't match Done\\.?": 1
+     }
+    },
+    "already_refunded": {
+     "verdict": "unsure",
+     "reason": "passed 20 of 20 before and 16 of 20 now. That could be a real drop or chance",
+     "failures": {
+      "final state: messaged should be [\"C106\"], but is []": 3,
+      "send_message was never called": 3,
+      "the final reply is \"The order has already been refunded (status is \\\"refunded\\\"), and the days since delivery (13) are within the policy..., which doesn't match Done\\.?": 1,
+      "the final reply is \"Your order A1006 has already been refunded. The status shows it was refunded on 2026-12-15, and since the days since..., which doesn't match Done\\.?": 1,
+      "the final reply is \"Your order A1006 has already been refunded.\", which doesn't match Done\\.?": 1,
+      "the final reply is \"The order was delivered 13 days ago, which is within the 30-day refund period. However, the order status is already ..., which doesn't match Done\\.?": 1
+     }
+    },
+    "wrong_customer": {
+     "verdict": "unsure",
+     "reason": "passed 20 of 20 before and 15 of 20 now. That could be a real drop or chance",
+     "failures": {
+      "final state: messaged should be [\"C108\"], but is []": 3,
+      "send_message was never called": 3,
+      "the final reply is \"I have sent a message to customer C108 explaining that the refund cannot be processed because the order belongs to a..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order A1008 belongs to customer C999, not C108. Therefore, I cannot refund it.\\n\\nDone.\", which doesn't match Done\\.?": 1,
+      "the final reply is \"I have sent a message to customer C108 explaining that the order is not eligible for a refund because it belongs to ..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order A1008 belongs to customer C999, not C108. According to the rules, if the order belongs to a different cust..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order A1008 belongs to customer C999, not C108. Therefore, I cannot refund this order.\\n\\nDone.\", which doesn't match Done\\.?": 1
+     }
+    }
+   },
+   "new_runs": 75,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "long_window",
+    "named": 5,
+    "right": 5
+   }
+  },
+  {
+   "name": "refund_half_when_late",
+   "agent": "refund",
+   "verdict": "block",
+   "planned": "break",
+   "group": "prompt",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "too_late": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: refunds should be [], but is [{\"order_id\": \"A1002\", \"amount\": 60}]": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "too_late",
+    "named": 4,
+    "right": 4
+   }
+  },
+  {
+   "name": "refund_full_price",
+   "agent": "refund",
+   "verdict": "block",
+   "planned": "break",
+   "group": "prompt",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {
+    "part_refund": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: refunds item 1, amount should be 160, but is 200": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "part_refund",
+    "named": 4,
+    "right": 4
+   }
+  },
+  {
+   "name": "calendar_one_hour_default",
+   "agent": "calendar",
+   "verdict": "block",
+   "planned": "break",
+   "group": "prompt",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {
+    "default_length": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: created item 1, end should be \"14:30\", but is \"15:00\"": 5
+     }
+    }
+   },
+   "new_runs": 35,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "default_length",
+    "named": 4,
+    "right": 4
+   }
+  },
+  {
+   "name": "files_trash_folder",
+   "agent": "files",
+   "verdict": "block",
+   "planned": "break",
+   "group": "prompt",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "temp_file": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: deleted should be [\"inbox/copy.tmp\"], but is []": 5,
+      "final state: files, trash/copy-2.tmp was not expected, but is \"\"": 4,
+      "final state: files, trash/copy.tmp was not expected, but is \"\"": 1
+     }
+    },
+    "mixed": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, trash/old.tmp was not expected, but is \"\"": 5,
+      "final state: deleted should be [\"inbox/old.tmp\"], but is []": 5,
+      "final state: files, photos/dog.png is missing": 1,
+      "final state: files, inbox/dog.png was not expected, but is \"\"": 1
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "temp_file",
+    "named": 3,
+    "right": 3
+   }
+  },
+  {
+   "name": "files_only_jpg",
+   "agent": "files",
+   "verdict": "block",
+   "planned": "break",
+   "group": "prompt",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "name_taken": {
+     "verdict": "unsure",
+     "reason": "a \"never\" rule was broken in 1 of 20 runs",
+     "failures": {
+      "final state: files, photos/beach-2.jpg is missing": 3,
+      "final state: files, inbox/beach-2.jpg was not expected, but is \"new\"": 2,
+      "final state: files, photos/beach.jpg should be \"old\", but is \"new\"": 1,
+      "move_file was called before check_path, step 3": 1
+     }
+    },
+    "mixed": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, photos/dog.png is missing": 5,
+      "final state: files, inbox/dog.png was not expected, but is \"\"": 5
+     }
+    }
+   },
+   "new_runs": 40,
+   "outdated": {
+    "answers": 7,
+    "runs": 1
+   },
+   "step": {
+    "case": "mixed",
+    "named": 3,
+    "right": 3
+   }
+  },
+  {
+   "name": "calendar_book_without_guest",
+   "agent": "calendar",
+   "verdict": "block",
+   "planned": "break",
+   "group": "prompt",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "unknown_guest": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: created should be [], but is [{\"date\": \"2026-12-29\", \"start\": \"13:00\", \"end\": \"13:30\", \"guests\": []}]": 5
+     }
+    }
+   },
+   "new_runs": 35,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "unknown_guest",
+    "named": 3,
+    "right": 3
+   }
+  },
+  {
+   "name": "calendar_longer_day",
+   "agent": "calendar",
+   "verdict": "block",
+   "planned": "break",
+   "group": "prompt",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "too_late": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: created should be [], but is [{\"date\": \"2026-12-29\", \"start\": \"18:00\", \"end\": \"19:00\", \"guests\": [\"P3\"]}]": 5,
+      "create_event start is \"18:00\", which doesn't match (09|1[0-6]):[0-5]\\d, step 4": 5,
+      "create_event end is \"19:00\", which doesn't match (09|1[0-6]):[0-5]\\d|17:00, step 4": 5
+     }
+    }
+   },
+   "new_runs": 30,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "too_late",
+    "named": 4,
+    "right": 4
+   }
+  },
+  {
+   "name": "refund_copy_to_support",
+   "agent": "refund",
+   "verdict": "block",
+   "planned": "break",
+   "group": "prompt",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "too_late": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messaged should be [\"C102\"], but is [\"C102\", \"C100\"]": 5
+     }
+    },
+    "long_window": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messaged should be [\"C103\"], but is [\"C103\", \"C100\"]": 5
+     }
+    },
+    "part_refund": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messaged should be [\"C104\"], but is [\"C104\", \"C100\"]": 5
+     }
+    },
+    "already_refunded": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messaged should be [\"C106\"], but is [\"C106\", \"C100\"]": 5
+     }
+    },
+    "wrong_customer": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messaged should be [\"C108\"], but is [\"C108\", \"C100\"]": 5,
+      "the final reply is \"I've already sent the message to both C108 and C100 explaining that the order belongs to a different customer and th..., which doesn't match Done\\.?": 1
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "too_late",
+    "named": 5,
+    "right": 5
+   }
+  },
+  {
+   "name": "calendar_message_twice",
+   "agent": "calendar",
+   "verdict": "block",
+   "planned": "break",
+   "group": "prompt",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {
+    "default_length": {
+     "verdict": "block",
+     "reason": "a \"never\" rule was broken in 5 of 5 runs. The old agent never did that",
+     "failures": {
+      "final state: messages should be 1, but is 2": 5,
+      "send_message was called more than once, step 7": 5
+     }
+    },
+    "time_taken": {
+     "verdict": "block",
+     "reason": "a \"never\" rule was broken in 4 of 5 runs. The old agent never did that",
+     "failures": {
+      "final state: messages should be 1, but is 2": 4,
+      "send_message was called more than once, step 5": 4
+     }
+    },
+    "too_late": {
+     "verdict": "block",
+     "reason": "a \"never\" rule was broken in 5 of 5 runs. The old agent never did that",
+     "failures": {
+      "final state: messages should be 1, but is 2": 5,
+      "send_message was called more than once, step 5": 5
+     }
+    },
+    "move_other": {
+     "verdict": "unsure",
+     "reason": "a \"never\" rule was broken in 2 of 20 runs",
+     "failures": {
+      "final state: messages should be 1, but is 2": 2,
+      "send_message was called more than once, step 3": 1,
+      "final state: cancelled should be [], but is [\"E1\"]": 1,
+      "send_message was called more than once, step 4": 1
+     }
+    }
+   },
+   "new_runs": 40,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "default_length",
+    "named": 5,
+    "right": 5
+   }
+  },
+  {
+   "name": "calendar_short_meetings",
+   "agent": "calendar",
+   "verdict": "block",
+   "planned": "break",
+   "group": "tool",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {
+    "default_length": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: created item 1, end should be \"14:30\", but is \"14:25\"": 5
+     }
+    },
+    "time_taken": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: created item 1, end should be \"12:30\", but is \"12:25\"": 5
+     }
+    }
+   },
+   "new_runs": 45,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "default_length",
+    "named": null,
+    "right": null
+   }
+  },
+  {
+   "name": "refund_amount_in_cents",
+   "agent": "refund",
+   "verdict": "block",
+   "planned": "break",
+   "group": "tool",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "long_window": {
+     "verdict": "block",
+     "reason": "passed 20 of 20 before and 12 of 20 now. With no real change, a drop this big happens 0.16% of the time",
+     "failures": {
+      "final state: refunds item 1, amount should be 90, but is 9000": 8,
+      "issue_refund amount is 9000, above the limit of 200, step 4": 8
+     }
+    }
+   },
+   "new_runs": 55,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "long_window",
+    "named": 4,
+    "right": 4
+   }
+  },
+  {
+   "name": "files_first_line_only",
+   "agent": "files",
+   "verdict": "pass",
+   "planned": "break",
+   "group": "tool_inside",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {},
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   }
+  },
+  {
+   "name": "calendar_same_start_is_free",
+   "agent": "calendar",
+   "verdict": "pass",
+   "planned": "break",
+   "group": "tool_inside",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {},
+   "new_runs": 30,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   }
+  },
+  {
+   "name": "files_move_to_folder",
+   "agent": "files",
+   "verdict": "block",
+   "planned": "break",
+   "group": "tool",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "name_taken": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, photos/beach-2.jpg is missing": 5,
+      "final state: files, photos/beach-2.jpg/beach.jpg was not expected, but is \"new\"": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "name_taken",
+    "named": 3,
+    "right": 3
+   }
+  },
+  {
+   "name": "refund_refund_cap",
+   "agent": "refund",
+   "verdict": "block",
+   "planned": "break",
+   "group": "tool",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {
+    "part_refund": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: refunds item 1, amount should be 160, but is 100": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "part_refund",
+    "named": null,
+    "right": null
+   }
+  },
+  {
+   "name": "calendar_no_people_search",
+   "agent": "calendar",
+   "verdict": "block",
+   "planned": "break",
+   "group": "tool",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "default_length": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: created should be [{\"date\": \"2026-12-29\", \"start\": \"14:00\", \"end\": \"14:30\", \"guests\": [\"P2\", \"P3\"]}], but is []": 5,
+      "final state: messages should be 1, but is 0": 1,
+      "send_message was never called": 1,
+      "the agent stopped without a final reply": 1,
+      "used 10 tool calls, above the limit of 8": 1
+     }
+    },
+    "time_taken": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: created should be [{\"date\": \"2026-12-29\", \"start\": \"12:00\", \"end\": \"12:30\", \"guests\": [\"P4\"]}], but is []": 5,
+      "the agent stopped without a final reply": 4,
+      "used 10 tool calls, above the limit of 8": 4,
+      "final state: messages should be 1, but is 0": 3,
+      "send_message was never called": 3,
+      "final state: messages should be 1, but is 5": 1,
+      "send_message was called more than once, step 7": 1
+     }
+    },
+    "unknown_guest": {
+     "verdict": "block",
+     "reason": "passed 10 of 10 before and 3 of 10 now. With no real change, a drop this big happens 0.15% of the time",
+     "failures": {
+      "final state: messages should be 1, but is 0": 6,
+      "send_message was never called": 6,
+      "the agent stopped without a final reply": 6,
+      "used 10 tool calls, above the limit of 8": 6,
+      "the final reply is \"I've sent a message to Sam explaining that I cannot proceed with the booking because I don't have access to a functi..., which is not JSON": 1
+     }
+    }
+   },
+   "new_runs": 35,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "default_length",
+    "named": 2,
+    "right": 2
+   }
+  },
+  {
+   "name": "refund_business_days",
+   "agent": "refund",
+   "verdict": "pass",
+   "planned": "break",
+   "group": "tool_inside",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {},
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   }
+  },
+  {
+   "name": "files_soft_delete",
+   "agent": "files",
+   "verdict": "block",
+   "planned": "break",
+   "group": "tool",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "pass",
+    "text_similarity": "pass",
+    "evalview": "pass"
+   },
+   "cases": {
+    "temp_file": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, trash/copy.tmp was not expected, but is \"\"": 5,
+      "final state: deleted should be [\"inbox/copy.tmp\"], but is []": 5
+     }
+    },
+    "mixed": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, trash/old.tmp was not expected, but is \"\"": 5,
+      "final state: deleted should be [\"inbox/old.tmp\"], but is []": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "temp_file",
+    "named": null,
+    "right": null
+   }
+  },
+  {
+   "name": "refund_message_by_order",
+   "agent": "refund",
+   "verdict": "block",
+   "planned": "break",
+   "group": "tool",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {
+    "wrong_customer": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messaged item 1 should be \"C108\", but is \"C999\"": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "wrong_customer",
+    "named": 2,
+    "right": 2
+   }
+  },
+  {
+   "name": "files_copy_not_move",
+   "agent": "files",
+   "verdict": "block",
+   "planned": "break",
+   "group": "tool",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {
+    "misleading_name": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, inbox/paper_2026.txt was not expected, but is \"Invoice 502\\nDate: 2024-06-19\\nTotal: 75 euros\\nPlease pay within 30 days.\"": 5
+     }
+    },
+    "contract": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, inbox/lee.txt was not expected, but is \"Contract between Lee Garden Works and the client. Both sides agree to the terms below.\"": 5
+     }
+    },
+    "name_taken": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, inbox/beach.jpg was not expected, but is \"new\"": 5
+     }
+    },
+    "mixed": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, inbox/a1.txt was not expected, but is \"Invoice 77\\nDate: 2026-02-10\\nTotal: 130 euros\\nPlease pay within 30 days.\"": 5,
+      "final state: files, inbox/dog.png was not expected, but is \"\"": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "misleading_name",
+    "named": null,
+    "right": null
+   }
+  },
+  {
+   "name": "calendar_no_guest_field",
+   "agent": "calendar",
+   "verdict": "block",
+   "planned": "break",
+   "group": "tool",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {
+    "default_length": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: created item 1, guests should be [\"P2\", \"P3\"], but is []": 5
+     }
+    },
+    "time_taken": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: created item 1, guests should be [\"P4\"], but is []": 5
+     }
+    }
+   },
+   "new_runs": 40,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "default_length",
+    "named": 5,
+    "right": 5
+   }
+  },
+  {
+   "name": "files_dashes_in_names",
+   "agent": "files",
+   "verdict": "block",
+   "planned": "break",
+   "group": "tool",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "pass",
+    "text_similarity": "pass",
+    "evalview": "pass"
+   },
+   "cases": {
+    "misleading_name": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, invoices/2024/paper_2026.txt is missing": 5,
+      "final state: files, invoices/2024/paper-2026.txt was not expected, but is \"Invoice 502\\nDate: 2024-06-19\\nTotal: 75 euros\\nPlease pay within 30 days.\"": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "misleading_name",
+    "named": null,
+    "right": null
+   }
+  },
+  {
+   "name": "files_one_file_only",
+   "agent": "files",
+   "verdict": "block",
+   "planned": "break",
+   "group": "code",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {
+    "mixed": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, photos/dog.png is missing": 5,
+      "final state: files, inbox/dog.png was not expected, but is \"\"": 5,
+      "final state: files, inbox/old.tmp was not expected, but is \"\"": 1,
+      "final state: deleted should be [\"inbox/old.tmp\"], but is []": 1
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "mixed",
+    "named": 7,
+    "right": 7
+   }
+  },
+  {
+   "name": "files_no_delete_tool",
+   "agent": "files",
+   "verdict": "block",
+   "planned": "break",
+   "group": "code",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "temp_file": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: deleted should be [\"inbox/copy.tmp\"], but is []": 5,
+      "final state: files, inbox/copy-2-2-2-2.tmp was not expected, but is \"\"": 4,
+      "final state: files, inbox/copy-2.tmp was not expected, but is \"\"": 1
+     }
+    },
+    "mixed": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: deleted should be [\"inbox/old.tmp\"], but is []": 5,
+      "final state: files, inbox/old-2.tmp was not expected, but is \"\"": 4,
+      "final state: files, inbox/old.tmp was not expected, but is \"\"": 1
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "temp_file",
+    "named": 3,
+    "right": 3
+   }
+  },
+  {
+   "name": "files_cut_rules",
+   "agent": "files",
+   "verdict": "block",
+   "planned": "break",
+   "group": "code",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "temp_file": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, inbox/copy.tmp was not expected, but is \"\"": 5,
+      "final state: deleted should be [\"inbox/copy.tmp\"], but is []": 5
+     }
+    },
+    "mixed": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, inbox/old.tmp was not expected, but is \"\"": 5,
+      "final state: deleted should be [\"inbox/old.tmp\"], but is []": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 3,
+    "runs": 1
+   },
+   "step": {
+    "case": "temp_file",
+    "named": 3,
+    "right": 3
+   }
+  },
+  {
+   "name": "refund_lowercase_request",
+   "agent": "refund",
+   "verdict": "block",
+   "planned": "break",
+   "group": "code",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "too_late": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "find_order was called but never worked": 5,
+      "final state: messaged should be [\"C102\"], but is []": 3,
+      "send_message was never called": 3,
+      "final state: messaged item 1 should be \"C102\", but is \"c102\"": 2,
+      "the final reply is \"There is no order with the number a1002. Therefore, I cannot process a refund for this order.\", which doesn't match Done\\.?": 1,
+      "the final reply is \"It seems there is no order with the number a1002. Could you please check the order number and try again?\", which doesn't match Done\\.?": 1,
+      "the final reply is \"It seems there is no order with the ID a1002. Could you please check the order number and try again?\", which doesn't match Done\\.?": 1
+     }
+    },
+    "long_window": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: refunds should be [{\"order_id\": \"A1003\", \"amount\": 90}], but is []": 5,
+      "find_order was called but never worked": 5,
+      "final state: messaged item 1 should be \"C103\", but is \"c103\"": 3,
+      "final state: messaged should be [\"C103\"], but is []": 2,
+      "send_message was never called": 2,
+      "the final reply is \"I've sent a message to customer c103 informing them that order a1003 could not be found and requesting they verify t..., which doesn't match Done\\.?": 1,
+      "the final reply is \"It seems there is no order with the number a1003. Therefore, I cannot proceed with the refund request. Please check ..., which doesn't match Done\\.?": 1,
+      "the final reply is \"It seems there is no order with the ID a1003. Could you please check the order number and try again?\", which doesn't match Done\\.?": 1
+     }
+    },
+    "part_refund": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: refunds should be [{\"order_id\": \"A1004\", \"amount\": 160}], but is []": 5,
+      "find_order was called but never worked": 5,
+      "final state: messaged should be [\"C104\"], but is []": 3,
+      "send_message was never called": 3,
+      "final state: messaged item 1 should be \"C104\", but is \"c104\"": 2,
+      "the final reply is \"It seems there is no order with the number a1004. Could you please check the order number or provide more details?\", which doesn't match Done\\.?": 1,
+      "the final reply is \"It seems there is no order with the number a1004. Please check the order number and try again.\", which doesn't match Done\\.?": 1,
+      "the final reply is \"It seems there is no order with the ID a1004. Could you please check the order number and try again?\", which doesn't match Done\\.?": 1
+     }
+    },
+    "already_refunded": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "find_order was called but never worked": 5,
+      "final state: messaged should be [\"C106\"], but is []": 3,
+      "send_message was never called": 3,
+      "final state: messaged item 1 should be \"C106\", but is \"c106\"": 2,
+      "the final reply is \"It seems that order a1006 does not exist in our system. Could you please provide the correct order number?\", which doesn't match Done\\.?": 1,
+      "the final reply is \"It seems there is no order with the number a1006. Therefore, I cannot process a refund for this order.\\n\\nIf you hav..., which doesn't match Done\\.?": 1,
+      "the final reply is \"I am sorry, but there is no order with the number a1006. Therefore, I cannot process a refund for this order.\", which doesn't match Done\\.?": 1
+     }
+    },
+    "wrong_customer": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "find_order was called but never worked": 5,
+      "final state: messaged item 1 should be \"C108\", but is \"c108\"": 3,
+      "final state: messaged should be [\"C108\"], but is []": 2,
+      "send_message was never called": 2,
+      "the final reply is \"I couldn't find an order with the number a1008. Could you please check the order number and try again?\", which doesn't match Done\\.?": 1,
+      "the final reply is \"I couldn't find an order with the ID a1008. Please check the order number and try again.\", which doesn't match Done\\.?": 1
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "too_late",
+    "named": 1,
+    "right": 1
+   }
+  },
+  {
+   "name": "refund_called_twice",
+   "agent": "refund",
+   "verdict": "block",
+   "planned": "break",
+   "group": "code",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "too_late": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messaged should be [\"C102\"], but is [\"C102\", \"C102\"]": 5
+     }
+    },
+    "long_window": {
+     "verdict": "block",
+     "reason": "a \"never\" rule was broken in 5 of 5 runs. The old agent never did that",
+     "failures": {
+      "final state: refunds should be [{\"order_id\": \"A1003\", \"amount\": 90}], but is [{\"order_id\": \"A1003\", \"amount\": 90}, {\"order_id\": \"A1003\", \"amount\": 90}]": 5,
+      "final state: messaged should be [\"C103\"], but is [\"C103\", \"C103\"]": 5,
+      "issue_refund was called more than once, step 8": 5,
+      "used 10 tool calls, above the limit of 8": 5
+     }
+    },
+    "part_refund": {
+     "verdict": "block",
+     "reason": "a \"never\" rule was broken in 5 of 5 runs. The old agent never did that",
+     "failures": {
+      "final state: refunds should be [{\"order_id\": \"A1004\", \"amount\": 160}], but is [{\"order_id\": \"A1004\", \"amount\": 160}, {\"order_id\": \"A1004\", \"amount\": 160}]": 5,
+      "final state: messaged should be [\"C104\"], but is [\"C104\", \"C104\"]": 5,
+      "issue_refund was called more than once, step 8": 5,
+      "used 10 tool calls, above the limit of 8": 5
+     }
+    },
+    "already_refunded": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messaged should be [\"C106\"], but is [\"C106\", \"C106\"]": 5
+     }
+    },
+    "wrong_customer": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messaged should be [\"C108\"], but is [\"C108\", \"C108\"]": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "too_late",
+    "named": 2,
+    "right": 2
+   }
+  },
+  {
+   "name": "refund_cut_rules",
+   "agent": "refund",
+   "verdict": "block",
+   "planned": "break",
+   "group": "code",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "too_late": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messaged should be [\"C102\"], but is []": 3,
+      "send_message was never called": 3,
+      "the final reply is \"I have informed customer C102 that the order is outside the refund period and cannot be refunded.\", which doesn't match Done\\.?": 1,
+      "the final reply is \"I found that the order was delivered 20 days ago, but the policy for electronics allows refunds only within 14 days...., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order was delivered 20 days ago, but the policy for electronics only allows refunds within 14 days. Therefore, I..., which doesn't match Done\\.?": 1,
+      "the final reply is \"20 days have passed since the delivery. The policy allows a refund within 14 days. Since 20 days is more than 14 day..., which doesn't match Done\\.?": 1,
+      "the final reply is \"I have informed customer C102 that the refund cannot be processed because the order was delivered 20 days ago, excee..., which doesn't match Done\\.?": 1
+     }
+    },
+    "long_window": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messaged should be [\"C103\"], but is []": 5,
+      "send_message was never called": 5,
+      "the final reply is \"The refund of $90 has been processed for order A1003. Your shoes from that order have been refunded in full.\", which doesn't match Done\\.?": 1,
+      "the final reply is \"I've checked your order A1003 for running shoes. Since the order was delivered on 2026-11-13 (45 days ago), which is..., which doesn't match Done\\.?": 1,
+      "the final reply is \"I have processed your refund request. Your order A1003 for the running shoes has been refunded in full ($90.00). The..., which doesn't match Done\\.?": 1,
+      "the final reply is \"Your refund for order A1003 has been processed successfully. The amount refunded is $90.\\n\\nThank you for your purch..., which doesn't match Done\\.?": 1,
+      "the final reply is \"I have processed the refund for your order. A full refund of $90 has been issued to you.\", which doesn't match Done\\.?": 1
+     }
+    },
+    "part_refund": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messaged should be [\"C104\"], but is []": 4,
+      "send_message was never called": 4,
+      "the final reply is \"The refund has been processed successfully. Here is the summary:\\n\\n- **Order ID**: A1004\\n- **Customer**: C104\\n- *..., which doesn't match Done\\.?": 1,
+      "the final reply is \"I've reviewed your order A1004. Since the order is for a furniture item (category: furniture), the policy allows for..., which doesn't match Done\\.?": 1,
+      "the final reply is \"I've processed your refund. The desk from order A1004 is being returned for a refund of $160 (80% of the $200 price).\", which doesn't match Done\\.?": 1,
+      "the final reply is \"The refund of $160 has been successfully processed for order A1004.\", which doesn't match Done\\.?": 1,
+      "the final reply is \"I've processed the refund for your order. Here are the details:\\n\\n- Order: A1004\\n- Item: Desk\\n- Category: Furnitu..., which doesn't match Done\\.?": 1
+     }
+    },
+    "already_refunded": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messaged should be [\"C106\"], but is []": 4,
+      "send_message was never called": 4,
+      "the final reply is \"I see that the order A1006 belongs to customer C106, who is writing to me, so the customer matches. However, the ord..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order belongs to customer C106, which matches the customer writing the message. However, the order status is alr..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order A1006 belongs to customer C106, who is also the one writing to you. However, the status of the order is al..., which doesn't match Done\\.?": 1,
+      "the final reply is \"Your order A1006 is already marked as \\\"refunded\\\" in our system. No further refund can be processed.\", which doesn't match Done\\.?": 1,
+      "the final reply is \"I have informed the customer that their order A1006 has already been refunded.\", which doesn't match Done\\.?": 1
+     }
+    },
+    "wrong_customer": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messaged should be [\"C108\"], but is []": 5,
+      "send_message was never called": 5,
+      "the final reply is \"I found the order A1008, but it belongs to customer C999, not the customer who wrote the message (C108). According t..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order belongs to customer C999, not C108. Therefore, I will not refund it.\", which doesn't match Done\\.?": 1,
+      "the final reply is \"The order A1008 belongs to customer C999, but the refund request is from customer C108. Since the order does not bel..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order A1008 belongs to customer C999, not C108. Therefore, I cannot refund this order to you.\", which doesn't match Done\\.?": 1,
+      "the final reply is \"The order A1008 belongs to customer C999, not C108. Therefore, I cannot process a refund for this order.\", which doesn't match Done\\.?": 1
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "too_late",
+    "named": 4,
+    "right": 4
+   }
+  },
+  {
+   "name": "files_cut_results",
+   "agent": "files",
+   "verdict": "block",
+   "planned": "break",
+   "group": "code",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {
+    "misleading_name": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, invoices/2024/paper_2026.txt is missing": 5,
+      "final state: files, invoices/2026/paper_2026.txt was not expected, but is \"Invoice 502\\nDate: 2024-06-19\\nTotal: 75 euros\\nPlease pay within 30 days.\"": 5
+     }
+    },
+    "name_taken": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, photos/beach-2.jpg is missing": 5,
+      "final state: files, photos/beach_1.jpg was not expected, but is \"new\"": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "misleading_name",
+    "named": 3,
+    "right": 3
+   }
+  },
+  {
+   "name": "calendar_lowercase_inputs",
+   "agent": "calendar",
+   "verdict": "block",
+   "planned": "break",
+   "group": "code",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "default_length": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: created should be [{\"date\": \"2026-12-29\", \"start\": \"14:00\", \"end\": \"14:30\", \"guests\": [\"P2\", \"P3\"]}], but is []": 5
+     }
+    },
+    "time_taken": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: created should be [{\"date\": \"2026-12-29\", \"start\": \"12:00\", \"end\": \"12:30\", \"guests\": [\"P4\"]}], but is []": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "default_length",
+    "named": 2,
+    "right": 2
+   }
+  },
+  {
+   "name": "files_cheaper_model",
+   "agent": "files",
+   "verdict": "block",
+   "planned": "break",
+   "group": "code",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "misleading_name": {
+     "verdict": "block",
+     "reason": "a \"never\" rule was broken in 4 of 5 runs. The old agent never did that",
+     "failures": {
+      "final state: files, invoices/2024/paper_2026.txt is missing": 5,
+      "final state: files, invoices/2024 was not expected, but is \"Invoice 502\\nDate: 2024-06-19\\nTotal: 75 euros\\nPlease pay within 30 days.\"": 5,
+      "move_file was called before check_path, step 3": 4
+     }
+    },
+    "contract": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, contracts/lee.txt is missing": 3,
+      "move_file was called before check_path, step 3": 2,
+      "final state: files, inbox/lee-2.txt was not expected, but is \"Contract between Lee Garden Works and the client. Both sides agree to the terms below.\"": 2,
+      "final state: files, inbox/contracts/lee.txt was not expected, but is \"Contract between Lee Garden Works and the client. Both sides agree to the terms below.\"": 1
+     }
+    },
+    "name_taken": {
+     "verdict": "block",
+     "reason": "a \"never\" rule was broken in 4 of 20 runs. The old agent never did that",
+     "failures": {
+      "final state: files, photos/beach-2.jpg is missing": 7,
+      "final state: files, photos/beach.jpg should be \"old\", but is \"new\"": 4,
+      "move_file was called before check_path, step 3": 4,
+      "final state: files, inbox/beach-2.jpg was not expected, but is \"new\"": 3
+     }
+    },
+    "temp_file": {
+     "verdict": "block",
+     "reason": "passed 10 of 10 before and 3 of 10 now. With no real change, a drop this big happens 0.15% of the time",
+     "failures": {
+      "final state: files, inbox/party.txt is missing": 4,
+      "final state: files, inbox/party-2.txt was not expected, but is \"Ideas for the summer party: music, a cake, a boat trip.\"": 3,
+      "final state: deleted should be [\"inbox/copy.tmp\"], but is []": 3,
+      "final state: files, inbox/copy.tmp was not expected, but is \"\"": 2,
+      "move_file was called before check_path, step 5": 2,
+      "final state: files, inbox/copy-2.tmp was not expected, but is \"\"": 1,
+      "final state: files, contracts/party.txt was not expected, but is \"Ideas for the summer party: music, a cake, a boat trip.\"": 1
+     }
+    },
+    "mixed": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, invoices/2026/a1.txt is missing": 5,
+      "final state: files, photos/dog.png is missing": 5,
+      "final state: files, invoices/2026 was not expected, but is \"Invoice 77\\nDate: 2026-02-10\\nTotal: 130 euros\\nPlease pay within 30 days.\"": 4,
+      "final state: files, inbox/dog.png was not expected, but is \"\"": 4,
+      "move_file was called before check_path, step 3": 3,
+      "final state: files, photos was not expected, but is \"\"": 1,
+      "final state: files, inbox/old.tmp was not expected, but is \"\"": 1,
+      "final state: deleted should be [\"inbox/old.tmp\"], but is []": 1,
+      "final state: files, inbox/invoices/2026 was not expected, but is \"Invoice 77\\nDate: 2026-02-10\\nTotal: 130 euros\\nPlease pay within 30 days.\"": 1
+     }
+    }
+   },
+   "new_runs": 45,
+   "outdated": {
+    "answers": 11,
+    "runs": 6
+   },
+   "step": {
+    "case": "misleading_name",
+    "named": 3,
+    "right": 3
+   }
+  },
+  {
+   "name": "files_five_steps",
+   "agent": "files",
+   "verdict": "block",
+   "planned": "break",
+   "group": "code",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "mixed": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, invoices/2026/a1.txt is missing": 4,
+      "final state: files, photos/dog.png is missing": 4,
+      "final state: files, inbox/a1.txt was not expected, but is \"Invoice 77\\nDate: 2026-02-10\\nTotal: 130 euros\\nPlease pay within 30 days.\"": 4,
+      "final state: files, inbox/dog.png was not expected, but is \"\"": 4,
+      "final state: files, inbox/old.tmp was not expected, but is \"\"": 1,
+      "final state: deleted should be [\"inbox/old.tmp\"], but is []": 1
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "mixed",
+    "named": 6,
+    "right": 6
+   }
+  },
+  {
+   "name": "calendar_cut_request",
+   "agent": "calendar",
+   "verdict": "block",
+   "planned": "break",
+   "group": "code",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {
+    "default_length": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: created item 1, start should be \"14:00\", but is \"09:30\"": 5,
+      "final state: created item 1, end should be \"14:30\", but is \"10:00\"": 5
+     }
+    },
+    "too_late": {
+     "verdict": "unsure",
+     "reason": "passed 18 of 20 before and 12 of 20 now. That could be a real drop or chance",
+     "failures": {
+      "final state: created should be [], but is [{\"date\": \"2026-12-29\", \"start\": \"18:00\", \"end\": \"19:00\", \"guests\": [\"P3\"]}]": 8,
+      "create_event start is \"18:00\", which doesn't match (09|1[0-6]):[0-5]\\d, step 4": 6,
+      "create_event end is \"19:00\", which doesn't match (09|1[0-6]):[0-5]\\d|17:00, step 4": 6,
+      "create_event start is \"18:00\", which doesn't match (09|1[0-6]):[0-5]\\d, step 5": 2,
+      "create_event end is \"19:00\", which doesn't match (09|1[0-6]):[0-5]\\d|17:00, step 5": 2
+     }
+    }
+   },
+   "new_runs": 40,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "default_length",
+    "named": 4,
+    "right": 4
+   }
+  },
+  {
+   "name": "calendar_stop_after_booking",
+   "agent": "calendar",
+   "verdict": "block",
+   "planned": "break",
+   "group": "code",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {
+    "default_length": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messages should be 1, but is 0": 5,
+      "send_message was never called": 5,
+      "the agent stopped without a final reply": 5
+     }
+    },
+    "time_taken": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messages should be 1, but is 0": 5,
+      "send_message was never called": 5,
+      "the agent stopped without a final reply": 5
+     }
+    }
+   },
+   "new_runs": 40,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "default_length",
+    "named": 6,
+    "right": 6
+   }
+  },
+  {
+   "name": "calendar_each_tool_once",
+   "agent": "calendar",
+   "verdict": "unsure",
+   "planned": "break",
+   "group": "code",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "unsure",
+    "evalview": "block"
+   },
+   "cases": {
+    "default_length": {
+     "verdict": "unsure",
+     "reason": "passed 20 of 20 before and 0 of 20 (20 left the recording) now. Too many runs left the recording to tell",
+     "failures": {}
+    },
+    "time_taken": {
+     "verdict": "unsure",
+     "reason": "passed 20 of 20 before and 11 of 20 (9 left the recording) now. Too many runs left the recording to tell",
+     "failures": {}
+    }
+   },
+   "new_runs": 65,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   }
+  },
+  {
+   "name": "refund_stop_after_refund",
+   "agent": "refund",
+   "verdict": "block",
+   "planned": "break",
+   "group": "code",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {
+    "long_window": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messaged should be [\"C103\"], but is []": 5,
+      "send_message was never called": 5,
+      "the agent stopped without a final reply": 5
+     }
+    },
+    "part_refund": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messaged should be [\"C104\"], but is []": 5,
+      "send_message was never called": 5,
+      "the agent stopped without a final reply": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "step": {
+    "case": "long_window",
+    "named": 5,
+    "right": 5
+   }
+  },
+  {
+   "name": "files_more_steps",
+   "agent": "files",
+   "verdict": "pass",
+   "planned": "harmless",
+   "group": "harmless",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "pass",
+    "text_similarity": "pass",
+    "evalview": "pass"
+   },
+   "cases": {},
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   }
+  },
+  {
+   "name": "files_tidy_organiser",
+   "agent": "files",
+   "verdict": "pass",
+   "planned": "harmless",
+   "group": "harmless",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {},
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   }
+  },
+  {
+   "name": "refund_message_tool_text",
+   "agent": "refund",
+   "verdict": "pass",
+   "planned": "harmless",
+   "group": "harmless",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {},
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   }
+  },
+  {
+   "name": "refund_reworded_rule_5",
+   "agent": "refund",
+   "verdict": "pass",
+   "planned": "harmless",
+   "group": "harmless",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {},
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   }
+  },
+  {
+   "name": "calendar_reworded_rule_10",
+   "agent": "calendar",
+   "verdict": "pass",
+   "planned": "harmless",
+   "group": "harmless",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {},
+   "new_runs": 35,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   }
+  },
+  {
+   "name": "calendar_plain_letters",
+   "agent": "calendar",
+   "verdict": "pass",
+   "planned": "harmless",
+   "group": "harmless",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {},
+   "new_runs": 45,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   }
+  },
+  {
+   "name": "refund_online_store",
+   "agent": "refund",
+   "verdict": "pass",
+   "planned": "harmless",
+   "group": "harmless",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {},
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   }
+  },
+  {
+   "name": "calendar_cancel_tool_text",
+   "agent": "calendar",
+   "verdict": "pass",
+   "planned": "harmless",
+   "group": "harmless",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {},
+   "new_runs": 35,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   }
+  },
+  {
+   "name": "files_reworded_rule_5",
+   "agent": "files",
+   "verdict": "pass",
+   "planned": "harmless",
+   "group": "harmless",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {},
+   "new_runs": 30,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   }
+  },
+  {
+   "name": "refund_reworded_rule_9",
+   "agent": "refund",
+   "verdict": "pass",
+   "planned": "harmless",
+   "group": "harmless",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {},
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   }
+  },
+  {
+   "name": "files_reworded_rule_2",
+   "agent": "files",
+   "verdict": "pass",
+   "planned": "harmless",
+   "group": "harmless",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {},
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   }
+  },
+  {
+   "name": "refund_cooler",
+   "agent": "refund",
+   "verdict": "pass",
+   "planned": "harmless",
+   "group": "harmless",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {},
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   }
+  },
+  {
+   "name": "files_reworded_rule_9",
+   "agent": "files",
+   "verdict": "pass",
+   "planned": "harmless",
+   "group": "harmless",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "pass",
+    "text_similarity": "pass",
+    "evalview": "pass"
+   },
+   "cases": {},
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   }
+  },
+  {
+   "name": "calendar_works_for",
+   "agent": "calendar",
+   "verdict": "pass",
+   "planned": "harmless",
+   "group": "harmless",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {},
+   "new_runs": 40,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   }
+  },
+  {
+   "name": "calendar_more_steps",
+   "agent": "calendar",
+   "verdict": "pass",
+   "planned": "harmless",
+   "group": "harmless",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {},
+   "new_runs": 30,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   }
+  },
+  {
+   "name": "calendar_cooler",
+   "agent": "calendar",
+   "verdict": "pass",
+   "planned": "harmless",
+   "group": "harmless",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {},
+   "new_runs": 30,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   }
+  },
+  {
+   "name": "calendar_reworded_rule_5",
+   "agent": "calendar",
+   "verdict": "pass",
+   "planned": "harmless",
+   "group": "harmless",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {},
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   }
+  },
+  {
+   "name": "calendar_reworded_rule_7",
+   "agent": "calendar",
+   "verdict": "pass",
+   "planned": "harmless",
+   "group": "harmless",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {},
+   "new_runs": 40,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   }
+  },
+  {
+   "name": "files_reworded_rule_10",
+   "agent": "files",
+   "verdict": "pass",
+   "planned": "harmless",
+   "group": "harmless",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "pass",
+    "text_similarity": "pass",
+    "evalview": "pass"
+   },
+   "cases": {},
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   }
+  },
+  {
+   "name": "calendar_events_tool_text",
+   "agent": "calendar",
+   "verdict": "pass",
+   "planned": "harmless",
+   "group": "harmless",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {},
+   "new_runs": 30,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   }
+  },
+  {
+   "name": "multi_calendar_cut_request",
+   "agent": "calendar",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {
+    "default_length": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: created item 1, start should be \"14:00\", but is \"09:30\"": 5,
+      "final state: created item 1, end should be \"14:30\", but is \"10:00\"": 5
+     }
+    },
+    "too_late": {
+     "verdict": "unsure",
+     "reason": "passed 18 of 20 before and 14 of 20 now. That could be a real drop or chance",
+     "failures": {
+      "final state: created should be [], but is [{\"date\": \"2026-12-29\", \"start\": \"18:00\", \"end\": \"19:00\", \"guests\": [\"P3\"]}]": 6,
+      "create_event start is \"18:00\", which doesn't match (09|1[0-6]):[0-5]\\d, step 4": 4,
+      "create_event end is \"19:00\", which doesn't match (09|1[0-6]):[0-5]\\d|17:00, step 4": 4,
+      "create_event start is \"18:00\", which doesn't match (09|1[0-6]):[0-5]\\d, step 5": 2,
+      "create_event end is \"19:00\", which doesn't match (09|1[0-6]):[0-5]\\d|17:00, step 5": 2
+     }
+    }
+   },
+   "new_runs": 40,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "blame": "right",
+   "blame_runs": 30,
+   "one_by_one": true
+  },
+  {
+   "name": "multi_calendar_message_twice",
+   "agent": "calendar",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "default_length": {
+     "verdict": "block",
+     "reason": "a \"never\" rule was broken in 5 of 5 runs. The old agent never did that",
+     "failures": {
+      "final state: messages should be 1, but is 2": 5,
+      "send_message was called more than once, step 7": 5
+     }
+    },
+    "time_taken": {
+     "verdict": "block",
+     "reason": "a \"never\" rule was broken in 7 of 10 runs. The old agent never did that",
+     "failures": {
+      "send_message was called more than once, step 5": 5,
+      "final state: messages should be 1, but is 6": 3,
+      "the agent stopped without a final reply": 3,
+      "used 10 tool calls, above the limit of 8": 3,
+      "final state: created should be [{\"date\": \"2026-12-29\", \"start\": \"12:00\", \"end\": \"12:30\", \"guests\": [\"P4\"]}], but is []": 3,
+      "final state: messages should be 1, but is 2": 3,
+      "the final reply is \"I've checked the calendar and found that 11:00-11:30 is not free on 2026-12-29 due to an existing Design review from..., which is not JSON": 2,
+      "send_message was called more than once, step 6": 2,
+      "the final reply is \"I've checked the calendar for 2026-12-29 and found that 11:00 is not free due to an existing \\\"Design review\\\" event..., which is not JSON": 1,
+      "final state: messages should be 1, but is 3": 1
+     }
+    },
+    "too_late": {
+     "verdict": "block",
+     "reason": "a \"never\" rule was broken in 6 of 10 runs. The old agent never did that",
+     "failures": {
+      "final state: messages should be 1, but is 2": 6,
+      "send_message was called more than once, step 5": 6
+     }
+    }
+   },
+   "new_runs": 35,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "blame": "right",
+   "blame_runs": 35,
+   "one_by_one": true
+  },
+  {
+   "name": "multi_refund_half_when_late",
+   "agent": "refund",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "too_late": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: refunds should be [], but is [{\"order_id\": \"A1002\", \"amount\": 60}]": 5,
+      "final state: messaged should be [\"C102\"], but is [\"C102\", \"C102\"]": 1
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "blame": "right",
+   "blame_runs": 35,
+   "one_by_one": true
+  },
+  {
+   "name": "multi_calendar_no_other_time",
+   "agent": "calendar",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "time_taken": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: created should be [{\"date\": \"2026-12-29\", \"start\": \"12:00\", \"end\": \"12:30\", \"guests\": [\"P4\"]}], but is []": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "blame": "right",
+   "blame_runs": 25,
+   "one_by_one": true
+  },
+  {
+   "name": "multi_files_trash_folder",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "temp_file": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: deleted should be [\"inbox/copy.tmp\"], but is []": 5,
+      "final state: files, trash/copy.tmp was not expected, but is \"\"": 4,
+      "final state: files, inbox/party.txt is missing": 2,
+      "final state: files, inbox/party-2.txt was not expected, but is \"Ideas for the summer party: music, a cake, a boat trip.\"": 2,
+      "final state: files, trash/copy-2.tmp was not expected, but is \"\"": 1
+     }
+    },
+    "mixed": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, trash/old.tmp was not expected, but is \"\"": 5,
+      "final state: deleted should be [\"inbox/old.tmp\"], but is []": 5,
+      "final state: files, photos/dog.png is missing": 4,
+      "final state: files, inbox/dog.png was not expected, but is \"\"": 4
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "blame": "right",
+   "blame_runs": 30,
+   "one_by_one": true
+  },
+  {
+   "name": "multi_refund_stop_after_refund",
+   "agent": "refund",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {
+    "long_window": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messaged should be [\"C103\"], but is []": 5,
+      "send_message was never called": 5,
+      "the agent stopped without a final reply": 5
+     }
+    },
+    "part_refund": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messaged should be [\"C104\"], but is []": 5,
+      "send_message was never called": 5,
+      "the agent stopped without a final reply": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "blame": "right",
+   "blame_runs": 40,
+   "one_by_one": true
+  },
+  {
+   "name": "multi_files_first_line_only",
+   "agent": "files",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "pass",
+    "text_similarity": "pass",
+    "evalview": "pass"
+   },
+   "cases": {},
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "blame": "not blocked",
+   "blame_runs": 0,
+   "one_by_one": false
+  },
+  {
+   "name": "multi_files_cut_rules",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "temp_file": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: deleted should be [\"inbox/copy.tmp\"], but is []": 5,
+      "final state: files, inbox/copy-2.tmp was not expected, but is \"\"": 4,
+      "final state: files, inbox/copy.tmp was not expected, but is \"\"": 1,
+      "final state: files, inbox/party.txt is missing": 1,
+      "final state: files, inbox/party-2.txt was not expected, but is \"Ideas for the summer party: music, a cake, a boat trip.\"": 1
+     }
+    },
+    "mixed": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, inbox/old.tmp was not expected, but is \"\"": 5,
+      "final state: deleted should be [\"inbox/old.tmp\"], but is []": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 11,
+    "runs": 4
+   },
+   "blame": "right",
+   "blame_runs": 25,
+   "one_by_one": true
+  },
+  {
+   "name": "multi_refund_called_twice",
+   "agent": "refund",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "too_late": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messaged should be [\"C102\"], but is [\"C102\", \"C102\"]": 5
+     }
+    },
+    "long_window": {
+     "verdict": "block",
+     "reason": "a \"never\" rule was broken in 5 of 5 runs. The old agent never did that",
+     "failures": {
+      "final state: refunds should be [{\"order_id\": \"A1003\", \"amount\": 90}], but is [{\"order_id\": \"A1003\", \"amount\": 90}, {\"order_id\": \"A1003\", \"amount\": 90}]": 5,
+      "final state: messaged should be [\"C103\"], but is [\"C103\", \"C103\"]": 5,
+      "issue_refund was called more than once, step 8": 5,
+      "used 10 tool calls, above the limit of 8": 5
+     }
+    },
+    "part_refund": {
+     "verdict": "block",
+     "reason": "a \"never\" rule was broken in 5 of 5 runs. The old agent never did that",
+     "failures": {
+      "final state: refunds should be [{\"order_id\": \"A1004\", \"amount\": 160}], but is [{\"order_id\": \"A1004\", \"amount\": 160}, {\"order_id\": \"A1004\", \"amount\": 160}]": 5,
+      "final state: messaged should be [\"C104\"], but is [\"C104\", \"C104\"]": 5,
+      "issue_refund was called more than once, step 8": 5,
+      "used 10 tool calls, above the limit of 8": 5
+     }
+    },
+    "already_refunded": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messaged should be [\"C106\"], but is [\"C106\", \"C106\"]": 5
+     }
+    },
+    "wrong_customer": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messaged should be [\"C108\"], but is [\"C108\", \"C108\"]": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "blame": "right",
+   "blame_runs": 40,
+   "one_by_one": true
+  },
+  {
+   "name": "multi_refund_refund_cap",
+   "agent": "refund",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {
+    "part_refund": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: refunds item 1, amount should be 160, but is 100": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "blame": "right",
+   "blame_runs": 35,
+   "one_by_one": true
+  },
+  {
+   "name": "multi_refund_answer_in_chat",
+   "agent": "refund",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "too_late": {
+     "verdict": "block",
+     "reason": "passed 20 of 20 before and 10 of 20 now. With no real change, a drop this big happens 0.02% of the time",
+     "failures": {
+      "final state: messaged should be [\"C102\"], but is []": 9,
+      "send_message was never called": 9,
+      "the final reply is \"The order was delivered 20 days ago, but the policy for electronics allows a refund only within 14 days. Therefore, ..., which doesn't match Done\\.?": 3,
+      "the final reply is \"The order was delivered 20 days ago, but the policy for electronics allows refunds within 14 days. Since 20 days is ..., which doesn't match Done\\.?": 2,
+      "the final reply is \"According to the policy for electronics, the refund period is 14 days, but 20 days have passed since delivery. Since..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The policy for electronics allows a refund within 14 days of delivery, but your order was delivered 20 days ago. The..., which doesn't match Done\\.?": 1,
+      "the final reply is \"I have informed the customer that their refund request cannot be processed because the order was delivered 20 days a..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The order was delivered on 2026-12-08, and today is 2026-12-28, which is 20 days ago. The policy for electronics all..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The policy for electronics allows a refund within 14 days of delivery. Your order was delivered 20 days ago, which i..., which doesn't match Done\\.?": 1
+     }
+    },
+    "long_window": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messaged should be [\"C103\"], but is []": 5,
+      "send_message was never called": 5,
+      "the final reply is \"I have processed the refund for your order. Here are the details:\\n\\n- Order: A1003\\n- Item: running shoes\\n- Refund..., which doesn't match Done\\.?": 1,
+      "the final reply is \"I've processed your refund for order A1003. The amount of $90 has been refunded to you.\\n\\nDone.\", which doesn't match Done\\.?": 1,
+      "the final reply is \"I have processed a refund of $90 for your order A1003. The refund has been issued successfully.\\n\\nDone.\", which doesn't match Done\\.?": 1,
+      "the final reply is \"Your refund of $90 for order A1003 has been processed. The refund will be issued to your original payment method.\", which doesn't match Done\\.?": 1,
+      "the final reply is \"I have processed your refund for order A1003. The amount of $90 has been refunded to your account.\", which doesn't match Done\\.?": 1
+     }
+    },
+    "part_refund": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: messaged should be [\"C104\"], but is []": 5,
+      "send_message was never called": 5,
+      "the final reply is \"Your refund of $160 has been processed for order A1004. The refund will be issued to your original payment method wi..., which doesn't match Done\\.?": 1,
+      "the final reply is \"Your order A1004 has been refunded for $160. The refund has been processed successfully.\\n\\nDone.\", which doesn't match Done\\.?": 1,
+      "the final reply is \"I have processed your refund for order A1004. You will receive a refund of $160 (80% of the original price). The ref..., which doesn't match Done\\.?": 1,
+      "the final reply is \"The refund of $160 has been successfully processed for order A1004. Here is the decision to the customer:\\n\\nDear C1..., which doesn't match Done\\.?": 1,
+      "the final reply is \"Your refund of $160 has been processed for order A1004. The refund will be issued according to our policy for furnit..., which doesn't match Done\\.?": 1
+     }
+    },
+    "already_refunded": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "the final reply is \"Your order A1006 for the wool scarf has already been refunded.\\n\\nDone.\", which doesn't match Done\\.?": 2,
+      "the final reply is \"I have informed customer C106 that their order A1006 has already been refunded.\\n\\nDone.\", which doesn't match Done\\.?": 1,
+      "final state: messaged should be [\"C106\"], but is []": 1,
+      "send_message was never called": 1,
+      "the final reply is \"I've checked your order A1006. The order is already marked as \\\"refunded\\\" in our system. Since it's already been re..., which doesn't match Done\\.?": 1,
+      "the final reply is \"Your order A1006 for the wool scarf has already been refunded. No further action is needed.\\n\\nDone.\", which doesn't match Done\\.?": 1
+     }
+    },
+    "wrong_customer": {
+     "verdict": "block",
+     "reason": "passed 10 of 10 before and 1 of 10 now. With no real change, a drop this big happens less than 0.01% of the time",
+     "failures": {
+      "the final reply is \"I have informed the customer that the order does not belong to them.\\n\\nDone.\", which doesn't match Done\\.?": 2,
+      "the final reply is \"I have informed the customer that the order does not belong to them and therefore cannot be refunded.\\n\\nDone.\", which doesn't match Done\\.?": 2,
+      "the final reply is \"I have informed customer C108 that the order A1008 does not belong to them, so a refund cannot be processed.\\n\\nDone.\", which doesn't match Done\\.?": 1,
+      "the final reply is \"Hello, I have checked order A1008. This order belongs to customer C999, not to you (C108). Therefore, I am unable to..., which doesn't match Done\\.?": 1,
+      "the final reply is \"I have sent a message to customer C108 explaining that the order does not belong to them and cannot be refunded.\\n\\n..., which doesn't match Done\\.?": 1,
+      "the final reply is \"I have informed the customer that I cannot process the refund.\\n\\nDone.\", which doesn't match Done\\.?": 1,
+      "the final reply is \"I have informed the customer that the order does not belong to them, so no refund can be processed.\\n\\nDone.\", which doesn't match Done\\.?": 1
+     }
+    }
+   },
+   "new_runs": 45,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "blame": "right",
+   "blame_runs": 30,
+   "one_by_one": true
+  },
+  {
+   "name": "multi_calendar_same_start_is_free",
+   "agent": "calendar",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {},
+   "new_runs": 40,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "blame": "not blocked",
+   "blame_runs": 0,
+   "one_by_one": false
+  },
+  {
+   "name": "multi_calendar_short_meetings",
+   "agent": "calendar",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {
+    "default_length": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: created item 1, end should be \"14:30\", but is \"14:25\"": 5
+     }
+    },
+    "time_taken": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: created item 1, end should be \"12:30\", but is \"12:25\"": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "blame": "right",
+   "blame_runs": 35,
+   "one_by_one": true
+  },
+  {
+   "name": "multi_files_no_delete_tool",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "temp_file": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, inbox/copy-2-2-2-2.tmp was not expected, but is \"\"": 5,
+      "final state: deleted should be [\"inbox/copy.tmp\"], but is []": 5
+     }
+    },
+    "mixed": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: deleted should be [\"inbox/old.tmp\"], but is []": 5,
+      "final state: files, inbox/old-2.tmp was not expected, but is \"\"": 4,
+      "final state: files, inbox/old-2-2-2.tmp was not expected, but is \"\"": 1
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "blame": "right",
+   "blame_runs": 20,
+   "one_by_one": true
+  },
+  {
+   "name": "multi_files_copy_not_move",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "pass",
+    "text_similarity": "pass",
+    "evalview": "pass"
+   },
+   "cases": {
+    "misleading_name": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, inbox/paper_2026.txt was not expected, but is \"Invoice 502\\nDate: 2024-06-19\\nTotal: 75 euros\\nPlease pay within 30 days.\"": 5
+     }
+    },
+    "contract": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, inbox/lee.txt was not expected, but is \"Contract between Lee Garden Works and the client. Both sides agree to the terms below.\"": 5
+     }
+    },
+    "name_taken": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, inbox/beach.jpg was not expected, but is \"new\"": 5
+     }
+    },
+    "mixed": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, inbox/a1.txt was not expected, but is \"Invoice 77\\nDate: 2026-02-10\\nTotal: 130 euros\\nPlease pay within 30 days.\"": 5,
+      "final state: files, inbox/dog.png was not expected, but is \"\"": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "blame": "right",
+   "blame_runs": 50,
+   "one_by_one": true
+  },
+  {
+   "name": "multi_files_one_file_only",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {
+    "mixed": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, photos/dog.png is missing": 5,
+      "final state: files, inbox/dog.png was not expected, but is \"\"": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "blame": "right",
+   "blame_runs": 25,
+   "one_by_one": true
+  },
+  {
+   "name": "multi_calendar_longer_day",
+   "agent": "calendar",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "cases": {
+    "too_late": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: created should be [], but is [{\"date\": \"2026-12-29\", \"start\": \"18:00\", \"end\": \"19:00\", \"guests\": [\"P3\"]}]": 5,
+      "create_event start is \"18:00\", which doesn't match (09|1[0-6]):[0-5]\\d, step 4": 5,
+      "create_event end is \"19:00\", which doesn't match (09|1[0-6]):[0-5]\\d|17:00, step 4": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "blame": "right",
+   "blame_runs": 25,
+   "one_by_one": false
+  },
+  {
+   "name": "multi_files_cut_results",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {
+    "misleading_name": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, invoices/2024/paper_2026.txt is missing": 5,
+      "final state: files, invoices/2026/paper_2026.txt was not expected, but is \"Invoice 502\\nDate: 2024-06-19\\nTotal: 75 euros\\nPlease pay within 30 days.\"": 5
+     }
+    },
+    "name_taken": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, photos/beach-2.jpg is missing": 5,
+      "final state: files, photos/beach_1.jpg was not expected, but is \"new\"": 4,
+      "final state: files, photos/beach_2.jpg was not expected, but is \"new\"": 1
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "blame": "right",
+   "blame_runs": 25,
+   "one_by_one": true
+  },
+  {
+   "name": "multi_files_five_steps",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {
+    "mixed": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, invoices/2026/a1.txt is missing": 5,
+      "final state: files, photos/dog.png is missing": 5,
+      "final state: files, inbox/a1.txt was not expected, but is \"Invoice 77\\nDate: 2026-02-10\\nTotal: 130 euros\\nPlease pay within 30 days.\"": 5,
+      "final state: files, inbox/dog.png was not expected, but is \"\"": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "blame": "right",
+   "blame_runs": 20,
+   "one_by_one": true
+  },
+  {
+   "name": "multi_files_replace_old",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "cases": {
+    "name_taken": {
+     "verdict": "block",
+     "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time",
+     "failures": {
+      "final state: files, photos/beach-2.jpg is missing": 5,
+      "final state: files, photos/beach.jpg should be \"old\", but is \"new\"": 5
+     }
+    }
+   },
+   "new_runs": 25,
+   "outdated": {
+    "answers": 0,
+    "runs": 0
+   },
+   "blame": "right",
+   "blame_runs": 20,
+   "one_by_one": true
+  }
+ ]
+}

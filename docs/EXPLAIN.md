@@ -221,17 +221,18 @@
 4. **You wrote a tuning rule and then didn't follow it. Why?** All candidates scored the same, so the rule fell back on "fewest runs". That rewards a tool for giving up early: in the simulation, the rule's choice would have passed 60% of 30-point drops, against 27% with the old limits. I kept the old limits, which are from before the benchmark existed. I decided it before the final test, and the lock file shows both. The lesson: a rule should also contain what must not get worse.
 
 ## T15: Final test
-**What was built so far**
+**What was built**
 - `bench/score.py`, which turns the saved runs of the final test into the published score, without a model
 - A list of every miss, false alarm, Unsure and wrong blame, with the facts of each
 - A check of the named step against the labelling runs, which Caveat never saw
 - Notes that always stand next to the score, such as how large the breaks are
 
-The final test itself has not been run yet, so there is no result.
+**The result:** Caveat blocked 36 of 40 breaks and none of the 20 harmless changes. It named the right edit in 18 of 20 changes with several edits. Three breaks were missed, all inside tools that only read, because replay never runs that code. One was Unsure. Every one is explained in `bench/RESULTS.md`.
 
 **Why:** a score is only worth something if others can check it. So the script judges every saved run again, compares that with what the test night said, and publishes any difference. It was written first, because it is easy to choose a flattering way of counting once the numbers are known.
 
 **Interview questions**
-1. **Why do you show two ranges?** 60 changes sound like a lot, but they were tested on only three agents, and all tests of one agent share its old runs. The simple range treats every change as its own test, so it is too sure of itself. The cautious one treats the agents as three groups and is much wider. The truth about new agents is closer to the cautious one.
-2. **What do you do with Unsure?** It has its own column. For a break, it isn't counted as caught. For a harmless change, it isn't counted as a false alarm. If I hid it, someone could get a perfect score by always saying Unsure.
-3. **How do you know the right step without asking a person?** From the 30 labelling runs of each version, which are separate from the test. The right step is the first one where the wrong runs differ from the original ones. The weak point is that the same comparison code finds both, so this shows that the answer is stable, not that a person would agree.
+1. **Simple methods caught 38 breaks and Caveat only 36. Why use Caveat?** Because of the false alarms. Comparing one run with one also stopped 17 of 20 harmless changes, and looking only at the final answer stopped 7. A check that often cries wolf gets ignored. Caveat stopped none, and it says which edit is guilty. The price is about six times as many runs.
+2. **Why do you show two ranges?** 60 changes sound like a lot, but they were tested on only three agents, and all tests of one agent share its old runs. The simple range treats every change as its own test, so it is too sure of itself. The cautious one treats the agents as three groups and is much wider. The truth about new agents is closer to the cautious one.
+3. **What do you do with Unsure?** It has its own column. For a break, it isn't counted as caught. For a harmless change, it isn't counted as a false alarm. If I hid it, someone could get a perfect score by always saying Unsure.
+4. **How do you know the right step without asking a person?** From the 30 labelling runs of each version, which are separate from the test. The right step is the first one where the wrong runs differ from the original ones. The weak point is that the same comparison code finds both, so this shows that the answer is stable, not that a person would agree.
