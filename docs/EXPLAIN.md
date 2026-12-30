@@ -256,3 +256,20 @@
 1. **How do you make sure that the website shows real results?** No measured result is typed into the page. A script writes them into one file from the benchmark results, and a test compares that file with the results on every push.
 2. **Why did you replace the 3D hero with flat layers?** The 3D version loaded a large library and still looked less real than the picture. The layers are about 320 KB, need no graphics card and work without JavaScript. The price is that the helpers can lean, but not turn. With reduced motion they stand still, and a test checks that.
 3. **Is this your own design?** The style follows a Framer template, and I say so. The colours and the basic shapes of the characters follow it too. The hero is cut out of a picture, and I modelled the smaller characters in code from reference pictures. The texts, the code and the contents are made for Caveat. I didn't copy the template, because its licence is limited and its customers and prices would be false here.
+
+## T17: The other four pages
+**What was built**
+- How it works: five cards that stack up, a chart about luck, and what Caveat can't do
+- Playground: guess which of six edits broke an agent, then play back how Caveat found it. Every run can be opened step by step
+- Benchmark: all 60 changes, the comparison with other methods, every miss with its reason, and the limits of the test
+- Get started: five steps with commands to copy and what they really printed
+- `scripts/first_run.py`, which follows Get started in a fresh clone, and `scripts/check_site.py`, which looks for invented numbers from the first design
+
+**Why:** a site about honest testing has to pass the same kind of test. So the pages get their results from files, the commands are run before they are shown, and the weak points stand next to the score.
+
+**What the checks found:** `pip install caveat` gives an old version that can't do what the page describes, so the page uses the repo. Some text on coloured cards was hard to read. On a phone, the Playground hid the old text of each edit, so nobody could have guessed.
+
+**Interview questions**
+1. **Why can't I mix the edits freely in the Playground?** Six edits can be mixed in 64 ways, and Caveat ran only 7 to 9 of them, because that was enough to find the guilty one. I could have calculated the rest, but then the page would show results that never happened.
+2. **How do you know that the commands on the site work?** A script clones the repo from GitHub into an empty folder and runs the same list of commands that the page shows. It stops at the first one that fails. The page shows the output of that run, and a test fails if the two lists differ. It doesn't test the model download, because the models were already on my PC.
+3. **Why do you show that simpler methods catch more breaks?** Because it's true, and people who compare tools would find it anyway. Those methods also block 7 to 17 of the 20 harmless changes. Caveat blocks none, but needs about six times as many runs. With both facts, readers can decide what matters to them.

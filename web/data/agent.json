@@ -1,0 +1,4 @@
+{
+ "record.py": "\"\"\"Connects the refund agent to Caveat. The agent itself is unchanged.\"\"\"\n\nfrom agents.refund.agent import PROMPT, run_agent\nfrom agents.refund.tools import Shop\n\n\ndef run(session, case):\n    shop = Shop([case[\"order\"]])\n    session.final_state_from(shop.final_state)\n    tools = session.tools(shop.call, fake=shop.call)\n    prompt = PROMPT.read_text(encoding=\"utf-8\")\n    run_agent(session.model, tools, case[\"request\"], seed=session.seed, prompt=prompt)",
+ "caveat.toml": "[agent]\nname = \"refund\"\nrun = \"agents.refund.record:run\"\ncases = \"agents/refund/cases.json\"\nrules = \"agents/refund/rules.toml\"\nfiles = [\"agents/refund\"]\n\n[model]\nname = \"Qwen3.5-4B\"\n\n[tools]\nfind_order = \"reads\"\nread_policy = \"reads\"\ncheck_date = \"reads\"\nissue_refund = \"fake\"\nsend_message = \"fake\""
+}

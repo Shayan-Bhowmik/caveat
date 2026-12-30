@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** T16 is built with the new design of 30 December: the website base and the Product page. The hero is now made of cut-outs from a picture. Shayan has confirmed the rights to that picture and still has to push it, deploy it on Vercel and try it on a phone. Next is T17, the other four pages in the same style. Version 0.0.1 is on PyPI as an early alpha.
+**Now:** T17 is built: How it works, Playground, Benchmark and Get started, with share pictures. Shayan still has to push it, deploy the site on Vercel, try it on a phone and let one person explain it back. Next is T18, the API and the database. Version 0.0.1 is on PyPI as an early alpha, from before `blame` and `report`.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
@@ -21,7 +21,7 @@
 | T14 | Tune and lock | 16 to 17 Jan | Done |
 | T15 | Final test | 18 to 19 Jan | Done |
 | T16 | Website base and Product page | 20 to 21 Jan | Built, not deployed yet |
-| T17 | The other four pages | 22 to 23 Jan | Not started |
+| T17 | The other four pages | 22 to 23 Jan | Built, not deployed yet |
 | T18 | API and database | 24 to 25 Jan | Not started |
 | T19 | Login and tokens | 26 to 27 Jan | Not started |
 | T20 | Shareable reports | 28 Jan | Not started |
@@ -209,9 +209,11 @@ Both Unsure results have one cause: the agent asked `check_path` about a path th
 - **For T15:** all tests of one recording reuse the same old runs, so their results are not independent. The published range must allow for that
 - **Before T22:** the package can't download the model or llama.cpp. Only this repo's scripts can. A new user needs a way to do that within the 10 minutes in the PRD
 - **For T20:** a recording holds a copy of the agent's files. Upload only `report.json`, never that copy. The report still shows every edit and up to three lines around the guilty one, so the user should see that before sharing. An error message in it can also contain a folder name from the PC
-- **For T17:** `web/app/[page]/page.tsx` holds the place of the four other pages and is deleted when they exist. `web/app/globals.css` has only the styles of the shared parts and the Product page.
-- **For T17:** the page contents come from the first design, the look from the new one (`docs/design/DESIGN.md`). The benchmark numbers and their limits belong on the Benchmark page. The Product page only names the kind of break that was missed
 - **For T22:** when the GitHub Action exists, the "Decide" stage of the tour can say again that GitHub holds the merge. Now it only says that the check fails
+- **Before T24:** the README still says that nothing is ready and that accuracy is not measured. The Get started page sends people to the repo, so this should change with the launch or earlier
+- **With the next PyPI version:** the Get started page says what version 0.0.1 is missing. Change that text together with the release
+- **After a change to a command of the tool:** push it, then run `python scripts/first_run.py` (about 12 minutes, uses the graphics card) and `python scripts/site_data.py`. A test fails if the page shows a command that was not run
+
 
 ## Tune and lock (T14)
 From `bench/results/tuning.json`: 30 tuning changes, 20 breaks and 10 harmless. All methods judged the same runs. **These settings were chosen on these changes, so this is not the score.** That comes from the final test.
@@ -268,3 +270,15 @@ Before it was published, the result was counted again from the raw runs by a sep
 `bench/score.py` was written before the final test, so the way of scoring couldn't follow the result. Tried on the 30 tuning changes, the scoring gave the same counts as `bench/results/tuning.json` for all five methods. It also found the 35 outdated answers in 13 runs that the review had counted, and it noticed a verdict that was changed on purpose. On the rehearsal, all four tests came out the same when judged again, blame included.
 
 All the "For T15" notes above are printed next to the score, with numbers that the script counts.
+
+## The first test, as the website describes it (T17)
+`python scripts/first_run.py` ran all commands of the Get started page in a fresh clone from GitHub on 30 December 2026. All of them worked. The numbers come from `bench/results/first_run.json`.
+
+| What | Result |
+| --- | --- |
+| Whole time, without downloading the model | 11 min 45 s |
+| `caveat record`, 8 cases | 3 min 40 s |
+| `caveat test` | 5 min 10 s, Block |
+| `caveat blame`, 2 edits | 59 s, the right edit |
+
+The two download scripts found the models that were already on this PC. So their download was not tested again and not timed.

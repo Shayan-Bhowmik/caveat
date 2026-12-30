@@ -1,0 +1,38 @@
+{
+ "steps": [
+  {
+   "name": "Get Caveat",
+   "why": "Clone the repo and open it in Git Bash. env.sh keeps every package, cache and model inside that folder, so deleting it removes everything.",
+   "commands": [
+    "git clone https://github.com/Shayan-Bhowmik/caveat",
+    "cd caveat",
+    "source env.sh",
+    "pip install -e ."
+   ]
+  },
+  {
+   "name": "Get the model",
+   "why": "The first command downloads the model server, about 660 MB. The second downloads two small models, about 4 GB. Both carry on where they stopped if the connection drops.",
+   "commands": ["bash scripts/get_llama.sh", "bash scripts/get_model.sh", "caveat doctor"]
+  },
+  {
+   "name": "Record an agent that works",
+   "why": "init creates a small refund agent to practise on. Its shop is made up. record saves how it behaves while it still works.",
+   "commands": ["mkdir first-test", "cd first-test", "caveat init", "caveat record"]
+  },
+  {
+   "name": "Change it, then test",
+   "why": "These two edits reword rule 1, which should be harmless, and break rule 6. You can also edit prompt.txt by hand. The test ends with Pass, Block or Unsure.",
+   "commands": [
+    "sed -i 's/^1\\..*/1. Look up the order with find_order first./' agents/refund/prompt.txt",
+    "sed -i 's/^6\\..*/6. If the order is too old, refund half of the amount./' agents/refund/prompt.txt",
+    "caveat test"
+   ]
+  },
+  {
+   "name": "Find the guilty edit",
+   "why": "blame tests smaller and smaller mixes of your edits. report turns the result into a web page that opens offline.",
+   "commands": ["caveat blame", "caveat report"]
+  }
+ ]
+}

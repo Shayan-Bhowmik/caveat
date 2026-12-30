@@ -167,7 +167,7 @@ export function Tour() {
                   </li>
                 ))}
               </ol>
-              <h4>Tests</h4>
+              <h3>Tests</h3>
               <Cases />
             </div>
             <div className="views">
@@ -202,7 +202,7 @@ function Cases() {
 function Team() {
   return (
     <div className="side team">
-      <h4>Team</h4>
+      <h3>Team</h3>
       {TEAM.map(({ id, name, does, stage }) => (
         <div className="mate" key={id} data-stage={stage} data-does={does}>
           <img src={`/crew/${id}.webp`} alt="" />
@@ -211,7 +211,7 @@ function Team() {
           <i />
         </div>
       ))}
-      <h4>Findings</h4>
+      <h3>Findings</h3>
       <ul className="found">
         {FINDINGS.map(([name, value], i) => (
           <li key={name} className={i === 2 ? "bad" : undefined}>

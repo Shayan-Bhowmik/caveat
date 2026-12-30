@@ -1,34 +1,8 @@
-import { expect, type Page, test as base } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 import data from "../data/product.json" with { type: "json" };
+import { PAGES, sideways, test } from "./clean";
 
-/** Every test also fails on a console error, a failed file or a request to another website. */
-const test = base.extend<{ clean: void }>({
-  clean: [
-    async ({ page, baseURL }, use) => {
-      const problems: string[] = [];
-      page.on("console", (message) => {
-        if (message.type() === "error") problems.push(message.text());
-      });
-      page.on("pageerror", (error) => problems.push(error.message));
-      page.on("request", (request) => {
-        const url = request.url();
-        if (url.startsWith("http") && !url.startsWith(baseURL!)) problems.push(`asked for ${url}`);
-      });
-      page.on("response", (response) => {
-        if (response.status() >= 400) problems.push(`${response.status()} ${response.url()}`);
-      });
-      await use();
-      expect(problems).toEqual([]);
-    },
-    { auto: true },
-  ],
-});
-
-const PAGES = ["/", "/how-it-works", "/playground", "/benchmark", "/get-started"];
 const STAGES = ["Record", "Compare", "Blame", "Decide"];
-
-const sideways = (page: Page) =>
-  page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
 /** Scrolls near the end of one of the four stages of the tour. */
 async function goToStage(page: Page, stage: number) {
@@ -52,17 +26,18 @@ for (const path of PAGES) {
   });
 }
 
-test("the headline is never cut off", async ({ page }) => {
-  await page.goto("/");
-  for (const width of [320, 390, 768, 900, 1024, 1101, 1280, 1440, 1920]) {
-    await page.setViewportSize({ width, height: 800 });
-    const hidden = await page.evaluate(() =>
-      [...document.querySelectorAll(".hero .l")].map((line) => line.scrollWidth - line.clientWidth),
-    );
-    expect(hidden, `at ${width} pixels`).toEqual([0, 0]);
-    expect(await sideways(page), `at ${width} pixels`).toBe(0);
-  }
-});
+for (const path of PAGES)
+  test(`the headline of ${path} is never cut off`, async ({ page }) => {
+    await page.goto(path);
+    for (const width of [320, 390, 768, 900, 1024, 1101, 1280, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 800 });
+      const hidden = await page.evaluate(() =>
+        [...document.querySelectorAll("h1 .l")].map((line) => line.scrollWidth - line.clientWidth),
+      );
+      expect(hidden, `at ${width} pixels`).toEqual([0, 0]);
+      expect(await sideways(page), `at ${width} pixels`).toBe(0);
+    }
+  });
 
 test("the helpers introduce themselves", async ({ page, isMobile }) => {
   await page.goto("/");
@@ -163,7 +138,7 @@ test("the menu changes the page and starts at the top", async ({ page }) => {
   await (await openMenu(page)).getByText("Benchmark").click();
   await expect(page).toHaveURL("/benchmark");
   await expect(page).toHaveTitle("Benchmark | Caveat");
-  await expect(page.locator("h1")).toHaveText("Benchmark");
+  await expect(page.locator("h1")).toContainText("caught.");
   await expect(page.locator("main")).toHaveCSS("opacity", "1");
   await expect(page.getByRole("button", { name: "Menu" })).toHaveAttribute(
     "aria-expanded",
@@ -208,14 +183,6 @@ test("everything works with the keyboard", async ({ page, isMobile }) => {
   await page.locator("#caps button").nth(2).focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("#caps li.on b")).toHaveText("Blame");
-});
-
-test("the command can be copied", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/");
-  await page.locator(".cmd").click();
-  await expect(page.locator(".cmd span")).toHaveText("Copied");
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("pip install caveat");
 });
 
 test("reduced motion shows still helpers and all the content", async ({ page }) => {

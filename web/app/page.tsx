@@ -1,6 +1,5 @@
 import { Bento } from "@/components/Bento";
 import { BigLine } from "@/components/BigLine";
-import { CopyCommand } from "@/components/CopyCommand";
 import { Crew } from "@/components/Crew";
 import { PageLink } from "@/components/PageLink";
 import { Tour } from "@/components/Tour";
@@ -160,8 +159,10 @@ export default function Product() {
           <span>Fix one line.</span> <span>Keep the rest.</span>
         </h2>
         <div className="row">
-          <CopyCommand command="pip install caveat" />
-          <PageLink className="btn" href="/how-it-works">
+          <PageLink className="btn" href="/get-started">
+            Get started
+          </PageLink>
+          <PageLink className="btn alt" href="/how-it-works">
             See how it works
           </PageLink>
         </div>

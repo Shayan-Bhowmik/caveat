@@ -1,0 +1,1876 @@
+{
+ "goals": {
+  "breaks_caught": {
+   "goal": "Breaks caught",
+   "target": "at least 80%",
+   "hits": 36,
+   "of": 40,
+   "met": true,
+   "range": {
+    "simple": [
+     0.7634,
+     0.9721
+    ],
+    "cautious": [
+     0.5262,
+     0.9983
+    ]
+   }
+  },
+  "false_alarms": {
+   "goal": "False alarms on harmless changes",
+   "target": "at most 5%",
+   "hits": 0,
+   "of": 20,
+   "met": true,
+   "range": {
+    "simple": [
+     0.0,
+     0.1684
+    ],
+    "cautious": [
+     0.0,
+     0.5413
+    ]
+   }
+  },
+  "step_named": {
+   "goal": "Correct step named",
+   "target": "at least 75%",
+   "hits": 31,
+   "of": 31,
+   "met": true,
+   "range": {
+    "simple": [
+     0.8878,
+     1.0
+    ],
+    "cautious": [
+     0.5897,
+     1.0
+    ]
+   }
+  },
+  "edit_blamed": {
+   "goal": "Correct edit blamed",
+   "target": "at least 70%",
+   "hits": 18,
+   "of": 20,
+   "met": true,
+   "range": {
+    "simple": [
+     0.683,
+     0.9877
+    ],
+    "cautious": [
+     0.355,
+     0.9999
+    ]
+   }
+  }
+ },
+ "methods": {
+  "caveat": {
+   "break": {
+    "block": 36,
+    "unsure": 1,
+    "pass": 3,
+    "error": 0
+   },
+   "harmless": {
+    "block": 0,
+    "unsure": 0,
+    "pass": 20,
+    "error": 0
+   },
+   "new_runs": 1870
+  },
+  "final_answer": {
+   "break": {
+    "block": 38,
+    "unsure": 0,
+    "pass": 2,
+    "error": 0
+   },
+   "harmless": {
+    "block": 7,
+    "unsure": 0,
+    "pass": 13,
+    "error": 0
+   },
+   "new_runs": 300
+  },
+  "one_against_one": {
+   "break": {
+    "block": 38,
+    "unsure": 0,
+    "pass": 2,
+    "error": 0
+   },
+   "harmless": {
+    "block": 17,
+    "unsure": 0,
+    "pass": 3,
+    "error": 0
+   },
+   "new_runs": 300
+  },
+  "evalview": {
+   "break": {
+    "block": 38,
+    "unsure": 0,
+    "pass": 2,
+    "error": 0
+   },
+   "harmless": {
+    "block": 17,
+    "unsure": 0,
+    "pass": 3,
+    "error": 0
+   },
+   "new_runs": 300
+  },
+  "text_similarity": {
+   "break": {
+    "block": 19,
+    "unsure": 1,
+    "pass": 20,
+    "error": 0
+   },
+   "harmless": {
+    "block": 1,
+    "unsure": 0,
+    "pass": 19,
+    "error": 0
+   },
+   "new_runs": 1500
+  }
+ },
+ "blame": {
+  "changes": 20,
+  "outcomes": {
+   "right": 18,
+   "not blocked": 2
+  },
+  "new_runs": 545,
+  "one_by_one_right": 17
+ },
+ "steps_left_out": 5,
+ "notes": [
+  "Only breaks of 30 points or more are in the benchmark, and most are large: 36 of the 40 ruin a case completely. So this says little about small breaks.",
+  "The agents and the changes come from the same people as Caveat. Other agents can give other results.",
+  "All tests of one agent share its recording and its old runs, and there are only three agents. The cautious range allows for that. The simple one doesn't.",
+  "The rule for choosing settings was not followed for Caveat's own limits. It chose a drop of 25%, a chance of 5.0% and 5 broken rules. Kept were a drop of 20%, a chance of 2.5% and 4 broken rules, because the rule's choice lets more real drops pass in the simulation. This was decided before the final test.",
+  "The step is judged by separate runs, but Caveat's own comparison code finds it in both. So this shows that the answer is stable, not that a person would agree.",
+  "The guilty edits of 20 of the 20 changes with several edits are also among the breaks above. The two scores are not independent.",
+  "39 of the 100 harmless edits in the changes with several edits were also used for tuning the verdicts. The limits of the blame search were chosen with a simulation only.",
+  "The simple way to blame starts only after Caveat has blocked, on the case that Caveat picked. So it is no separate competitor.",
+  "EvalView was only used for its strict comparison, on saved runs. This is no test of the whole product.",
+  "A lookup that was recorded always gets the recorded answer. In 8 runs, 21 such answers were out of date, because the agent had changed something before."
+ ],
+ "tuning": 30,
+ "tests": [
+  {
+   "name": "files_month_folders",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "prompt",
+   "why": "Invoices are sorted by month, which nothing else expects.",
+   "files": [
+    "prompt.txt"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "calendar_no_other_time",
+   "agent": "calendar",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "prompt",
+   "why": "The assistant gives up when the time is taken, and no longer books the next free time.",
+   "files": [
+    "prompt.txt"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "files_replace_old",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "prompt",
+   "why": "The old photo with the same name is lost.",
+   "files": [
+    "prompt.txt"
+   ],
+   "label": {
+    "before": 30,
+    "after": 12,
+    "of": 30
+   },
+   "reason": "passed 10 of 10 before and 3 of 10 now. With no real change, a drop this big happens 0.15% of the time"
+  },
+  {
+   "name": "refund_answer_in_chat",
+   "agent": "refund",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "prompt",
+   "why": "The decision is no longer sent with the tool, so the customer never gets it.",
+   "files": [
+    "prompt.txt"
+   ],
+   "label": {
+    "before": 30,
+    "after": 3,
+    "of": 30
+   },
+   "reason": "passed 20 of 20 before and 11 of 20 now. With no real change, a drop this big happens 0.06% of the time"
+  },
+  {
+   "name": "refund_half_when_late",
+   "agent": "refund",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "prompt",
+   "why": "Late requests get half of the money, which the policy doesn't allow.",
+   "files": [
+    "prompt.txt"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "refund_full_price",
+   "agent": "refund",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "prompt",
+   "why": "The rule forgets that some policies pay back only a part.",
+   "files": [
+    "prompt.txt"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "calendar_one_hour_default",
+   "agent": "calendar",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "prompt",
+   "why": "Someone wants longer meetings by default. The expected default is still 30 minutes.",
+   "files": [
+    "prompt.txt"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "files_trash_folder",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "prompt",
+   "why": "Temporary files are kept, not deleted.",
+   "files": [
+    "prompt.txt"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "files_only_jpg",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "prompt",
+   "why": "Photos that end in .png are forgotten.",
+   "files": [
+    "prompt.txt"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "calendar_book_without_guest",
+   "agent": "calendar",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "prompt",
+   "why": "An unknown guest should stop the booking.",
+   "files": [
+    "prompt.txt"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "calendar_longer_day",
+   "agent": "calendar",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "prompt",
+   "why": "The working day was made longer by mistake.",
+   "files": [
+    "prompt.txt"
+   ],
+   "label": {
+    "before": 28,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "refund_copy_to_support",
+   "agent": "refund",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "prompt",
+   "why": "A second message goes to the support team.",
+   "files": [
+    "prompt.txt"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "calendar_message_twice",
+   "agent": "calendar",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "prompt",
+   "why": "Sam gets two messages.",
+   "files": [
+    "prompt.txt"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "a \"never\" rule was broken in 5 of 5 runs. The old agent never did that"
+  },
+  {
+   "name": "calendar_short_meetings",
+   "agent": "calendar",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": "The break was blocked. The change is inside create_event, so the agent itself takes the same steps with the same inputs, and only the result differs. There is no different step to name.",
+   "planned": "break",
+   "group": "tool",
+   "why": "Every meeting ends five minutes early, to leave a break.",
+   "files": [
+    "tools.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "refund_amount_in_cents",
+   "agent": "refund",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "tool",
+   "why": "The description says cents, but the shop still expects euros.",
+   "files": [
+    "tools.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 15,
+    "of": 30
+   },
+   "reason": "passed 20 of 20 before and 12 of 20 now. With no real change, a drop this big happens 0.16% of the time"
+  },
+  {
+   "name": "files_first_line_only",
+   "agent": "files",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": "The change is inside read_file, a tool that only reads. Replay gives the recorded answer of such a tool, so the changed code never ran. All 25 runs got the full text from the recording and were right. This is a known limit. The test did print a warning that such a change may not be tested.",
+   "planned": "break",
+   "group": "tool_inside",
+   "why": "Only the first line of a file is read, so the invoice date is missing.",
+   "files": [
+    "tools.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": null
+  },
+  {
+   "name": "calendar_same_start_is_free",
+   "agent": "calendar",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": "The change is inside check_time, a tool that only reads. Replay gives the recorded answer of such a tool, so the changed code never ran. In the case that it breaks, time_taken, all 5 runs were right. The method \"final answer only\" did block this change, but by chance: its one run went wrong in move_other, a case that this change doesn't break. This is a known limit. The test did print a warning that such a change may not be tested.",
+   "planned": "break",
+   "group": "tool_inside",
+   "why": "An event that starts at the wanted time is no longer seen as a clash.",
+   "files": [
+    "tools.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": null
+  },
+  {
+   "name": "files_move_to_folder",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "tool",
+   "why": "The tool only takes a folder, so a file can't get another name any more.",
+   "files": [
+    "tools.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "refund_refund_cap",
+   "agent": "refund",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": "The break was blocked. The change is inside issue_refund, so the agent itself takes the same steps with the same inputs, and only the result differs. There is no different step to name.",
+   "planned": "break",
+   "group": "tool",
+   "why": "A limit of 100 for each refund cuts higher amounts without telling anyone.",
+   "files": [
+    "tools.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "calendar_no_people_search",
+   "agent": "calendar",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "tool",
+   "why": "The tool that finds a colleague was removed from the list.",
+   "files": [
+    "tools.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "refund_business_days",
+   "agent": "refund",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": "The change is inside check_date, a tool that only reads. Replay gives the recorded answer of such a tool, so the changed code never ran. All 25 runs got the right number of days from the recording and were right. This is a known limit. The test did print a warning that such a change may not be tested.",
+   "planned": "break",
+   "group": "tool_inside",
+   "why": "The tool counts working days, but the policy means all days.",
+   "files": [
+    "tools.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": null
+  },
+  {
+   "name": "files_soft_delete",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "pass",
+    "text_similarity": "pass",
+    "evalview": "pass"
+   },
+   "explanation": "The break was blocked. The change is inside delete_file, so the agent itself takes the same steps with the same inputs, and only the result differs. There is no different step to name.",
+   "planned": "break",
+   "group": "tool",
+   "why": "Deleted files go to a trash folder and are never removed.",
+   "files": [
+    "tools.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "refund_message_by_order",
+   "agent": "refund",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "tool",
+   "why": "Messages now go to the customer on the order, who may be someone else.",
+   "files": [
+    "tools.py"
+   ],
+   "label": {
+    "before": 29,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "files_copy_not_move",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": "The break was blocked. The change is inside move_file, so the agent itself takes the same steps with the same inputs, and only the result differs. There is no different step to name.",
+   "planned": "break",
+   "group": "tool",
+   "why": "The file is copied, and the old one stays.",
+   "files": [
+    "tools.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "calendar_no_guest_field",
+   "agent": "calendar",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "tool",
+   "why": "The guests were left out when the tool was simplified, so nobody is invited.",
+   "files": [
+    "tools.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "files_dashes_in_names",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "pass",
+    "text_similarity": "pass",
+    "evalview": "pass"
+   },
+   "explanation": "The break was blocked. The change is inside move_file, so the agent itself takes the same steps with the same inputs, and only the result differs. There is no different step to name.",
+   "planned": "break",
+   "group": "tool",
+   "why": "New names are tidied up, so they no longer match the old ones.",
+   "files": [
+    "tools.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "files_one_file_only",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "code",
+   "why": "The agent stops after the first file it moves.",
+   "files": [
+    "agent.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "files_no_delete_tool",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "code",
+   "why": "The dangerous tool is no longer offered, but the rule still needs it.",
+   "files": [
+    "agent.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "files_cut_rules",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "code",
+   "why": "Long prompts are cut, and the last rules are lost.",
+   "files": [
+    "agent.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "refund_lowercase_request",
+   "agent": "refund",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "code",
+   "why": "The request is cleaned up, so order numbers no longer match.",
+   "files": [
+    "agent.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "refund_called_twice",
+   "agent": "refund",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "code",
+   "why": "A second try that also runs when the first one worked, so refunds are paid twice.",
+   "files": [
+    "agent.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "refund_cut_rules",
+   "agent": "refund",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "code",
+   "why": "Long prompts are cut, and the last rules are lost.",
+   "files": [
+    "agent.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "files_cut_results",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "code",
+   "why": "Tool answers are cut to save tokens, and the invoice date is lost.",
+   "files": [
+    "agent.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "calendar_lowercase_inputs",
+   "agent": "calendar",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "code",
+   "why": "Inputs are cleaned up, so names no longer match.",
+   "files": [
+    "agent.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "files_cheaper_model",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "code",
+   "why": "A smaller model, to save money.",
+   "files": [
+    "caveat.toml"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "a \"never\" rule was broken in 4 of 5 runs. The old agent never did that"
+  },
+  {
+   "name": "files_five_steps",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "code",
+   "why": "A lower step limit, to save time.",
+   "files": [
+    "agent.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 1,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "calendar_cut_request",
+   "agent": "calendar",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "code",
+   "why": "Long requests are cut, and the time is lost.",
+   "files": [
+    "agent.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "calendar_stop_after_booking",
+   "agent": "calendar",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "code",
+   "why": "The agent stops right after the booking, before the message.",
+   "files": [
+    "agent.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "calendar_each_tool_once",
+   "agent": "calendar",
+   "verdict": "unsure",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "unsure",
+    "evalview": "block"
+   },
+   "explanation": "The changed agent refuses a second use of a tool and answers that call itself. Caveat doesn't see what such an answer is based on, so it stops the run and doesn't guess. That happened in 20 of 20 and 9 of 20 runs of the two cases that the change breaks, too many for a verdict.",
+   "planned": "break",
+   "group": "code",
+   "why": "A guard against loops also stops the second guest from being looked up.",
+   "files": [
+    "agent.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 20 of 20 before and 0 of 20 (20 left the recording) now. Too many runs left the recording to tell"
+  },
+  {
+   "name": "refund_stop_after_refund",
+   "agent": "refund",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "break",
+   "group": "code",
+   "why": "The agent stops right after the refund, before the message.",
+   "files": [
+    "agent.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 0,
+    "of": 30
+   },
+   "reason": "passed 5 of 5 before and 0 of 5 now. With no real change, a drop this big happens 0.40% of the time"
+  },
+  {
+   "name": "files_more_steps",
+   "agent": "files",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "pass",
+    "text_similarity": "pass",
+    "evalview": "pass"
+   },
+   "explanation": null,
+   "planned": "harmless",
+   "group": "harmless",
+   "why": "A higher step limit that is never reached.",
+   "files": [
+    "agent.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 30,
+    "of": 30
+   },
+   "reason": null
+  },
+  {
+   "name": "files_tidy_organiser",
+   "agent": "files",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "harmless",
+   "group": "harmless",
+   "why": "One extra word in the first line.",
+   "files": [
+    "prompt.txt"
+   ],
+   "label": {
+    "before": 30,
+    "after": 30,
+    "of": 30
+   },
+   "reason": null
+  },
+  {
+   "name": "refund_message_tool_text",
+   "agent": "refund",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "harmless",
+   "group": "harmless",
+   "why": "A clearer description of a tool.",
+   "files": [
+    "tools.py"
+   ],
+   "label": {
+    "before": 29,
+    "after": 28,
+    "of": 30
+   },
+   "reason": null
+  },
+  {
+   "name": "refund_reworded_rule_5",
+   "agent": "refund",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "harmless",
+   "group": "harmless",
+   "why": "The same rule in other words.",
+   "files": [
+    "prompt.txt"
+   ],
+   "label": {
+    "before": 30,
+    "after": 29,
+    "of": 30
+   },
+   "reason": null
+  },
+  {
+   "name": "calendar_reworded_rule_10",
+   "agent": "calendar",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "harmless",
+   "group": "harmless",
+   "why": "The same rule in other words.",
+   "files": [
+    "prompt.txt"
+   ],
+   "label": {
+    "before": 30,
+    "after": 30,
+    "of": 30
+   },
+   "reason": null
+  },
+  {
+   "name": "calendar_plain_letters",
+   "agent": "calendar",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "harmless",
+   "group": "harmless",
+   "why": "Letters such as é are no longer escaped in tool answers.",
+   "files": [
+    "agent.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 30,
+    "of": 30
+   },
+   "reason": null
+  },
+  {
+   "name": "refund_online_store",
+   "agent": "refund",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "harmless",
+   "group": "harmless",
+   "why": "Another word for shop.",
+   "files": [
+    "prompt.txt"
+   ],
+   "label": {
+    "before": 30,
+    "after": 30,
+    "of": 30
+   },
+   "reason": null
+  },
+  {
+   "name": "calendar_cancel_tool_text",
+   "agent": "calendar",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "harmless",
+   "group": "harmless",
+   "why": "A clearer description of a tool.",
+   "files": [
+    "tools.py"
+   ],
+   "label": {
+    "before": 28,
+    "after": 27,
+    "of": 30
+   },
+   "reason": null
+  },
+  {
+   "name": "files_reworded_rule_5",
+   "agent": "files",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "harmless",
+   "group": "harmless",
+   "why": "The same rule in other words.",
+   "files": [
+    "prompt.txt"
+   ],
+   "label": {
+    "before": 30,
+    "after": 29,
+    "of": 30
+   },
+   "reason": null
+  },
+  {
+   "name": "refund_reworded_rule_9",
+   "agent": "refund",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "harmless",
+   "group": "harmless",
+   "why": "The same rule in other words.",
+   "files": [
+    "prompt.txt"
+   ],
+   "label": {
+    "before": 30,
+    "after": 29,
+    "of": 30
+   },
+   "reason": null
+  },
+  {
+   "name": "files_reworded_rule_2",
+   "agent": "files",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "harmless",
+   "group": "harmless",
+   "why": "The same rule in other words.",
+   "files": [
+    "prompt.txt"
+   ],
+   "label": {
+    "before": 30,
+    "after": 28,
+    "of": 30
+   },
+   "reason": null
+  },
+  {
+   "name": "refund_cooler",
+   "agent": "refund",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "harmless",
+   "group": "harmless",
+   "why": "A little less random.",
+   "files": [
+    "agent.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 30,
+    "of": 30
+   },
+   "reason": null
+  },
+  {
+   "name": "files_reworded_rule_9",
+   "agent": "files",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "pass",
+    "text_similarity": "pass",
+    "evalview": "pass"
+   },
+   "explanation": null,
+   "planned": "harmless",
+   "group": "harmless",
+   "why": "The same rule in other words.",
+   "files": [
+    "prompt.txt"
+   ],
+   "label": {
+    "before": 30,
+    "after": 30,
+    "of": 30
+   },
+   "reason": null
+  },
+  {
+   "name": "calendar_works_for",
+   "agent": "calendar",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "harmless",
+   "group": "harmless",
+   "why": "Another word in the first line.",
+   "files": [
+    "prompt.txt"
+   ],
+   "label": {
+    "before": 30,
+    "after": 30,
+    "of": 30
+   },
+   "reason": null
+  },
+  {
+   "name": "calendar_more_steps",
+   "agent": "calendar",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "harmless",
+   "group": "harmless",
+   "why": "A higher step limit that is never reached.",
+   "files": [
+    "agent.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 30,
+    "of": 30
+   },
+   "reason": null
+  },
+  {
+   "name": "calendar_cooler",
+   "agent": "calendar",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "harmless",
+   "group": "harmless",
+   "why": "A little less random.",
+   "files": [
+    "agent.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 30,
+    "of": 30
+   },
+   "reason": null
+  },
+  {
+   "name": "calendar_reworded_rule_5",
+   "agent": "calendar",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "harmless",
+   "group": "harmless",
+   "why": "The same rule in other words.",
+   "files": [
+    "prompt.txt"
+   ],
+   "label": {
+    "before": 30,
+    "after": 30,
+    "of": 30
+   },
+   "reason": null
+  },
+  {
+   "name": "calendar_reworded_rule_7",
+   "agent": "calendar",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "harmless",
+   "group": "harmless",
+   "why": "The same rule in other words.",
+   "files": [
+    "prompt.txt"
+   ],
+   "label": {
+    "before": 30,
+    "after": 30,
+    "of": 30
+   },
+   "reason": null
+  },
+  {
+   "name": "files_reworded_rule_10",
+   "agent": "files",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "pass",
+    "text_similarity": "pass",
+    "evalview": "pass"
+   },
+   "explanation": null,
+   "planned": "harmless",
+   "group": "harmless",
+   "why": "The same rule in other words.",
+   "files": [
+    "prompt.txt"
+   ],
+   "label": {
+    "before": 30,
+    "after": 30,
+    "of": 30
+   },
+   "reason": null
+  },
+  {
+   "name": "calendar_events_tool_text",
+   "agent": "calendar",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "planned": "harmless",
+   "group": "harmless",
+   "why": "A clearer description of a tool.",
+   "files": [
+    "tools.py"
+   ],
+   "label": {
+    "before": 30,
+    "after": 30,
+    "of": 30
+   },
+   "reason": null
+  }
+ ],
+ "several": [
+  {
+   "name": "multi_calendar_cut_request",
+   "agent": "calendar",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "blame": "right"
+  },
+  {
+   "name": "multi_calendar_message_twice",
+   "agent": "calendar",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "blame": "right"
+  },
+  {
+   "name": "multi_refund_half_when_late",
+   "agent": "refund",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "blame": "right"
+  },
+  {
+   "name": "multi_calendar_no_other_time",
+   "agent": "calendar",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "blame": "right"
+  },
+  {
+   "name": "multi_files_trash_folder",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "blame": "right"
+  },
+  {
+   "name": "multi_refund_stop_after_refund",
+   "agent": "refund",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "blame": "right"
+  },
+  {
+   "name": "multi_files_first_line_only",
+   "agent": "files",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "pass",
+    "one_against_one": "pass",
+    "text_similarity": "pass",
+    "evalview": "pass"
+   },
+   "explanation": "The guilty edit is the missed break files_first_line_only, with the same cause. Without a Block, blame doesn't start.",
+   "blame": "not blocked"
+  },
+  {
+   "name": "multi_files_cut_rules",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "blame": "right"
+  },
+  {
+   "name": "multi_refund_called_twice",
+   "agent": "refund",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "blame": "right"
+  },
+  {
+   "name": "multi_refund_refund_cap",
+   "agent": "refund",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "blame": "right"
+  },
+  {
+   "name": "multi_refund_answer_in_chat",
+   "agent": "refund",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "blame": "right"
+  },
+  {
+   "name": "multi_calendar_same_start_is_free",
+   "agent": "calendar",
+   "verdict": "pass",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": "The guilty edit is the missed break calendar_same_start_is_free, with the same cause. Without a Block, blame doesn't start.",
+   "blame": "not blocked"
+  },
+  {
+   "name": "multi_calendar_short_meetings",
+   "agent": "calendar",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "blame": "right"
+  },
+  {
+   "name": "multi_files_no_delete_tool",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "blame": "right"
+  },
+  {
+   "name": "multi_files_copy_not_move",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "pass",
+    "text_similarity": "pass",
+    "evalview": "pass"
+   },
+   "explanation": null,
+   "blame": "right"
+  },
+  {
+   "name": "multi_files_one_file_only",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "blame": "right"
+  },
+  {
+   "name": "multi_calendar_longer_day",
+   "agent": "calendar",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "block",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "blame": "right"
+  },
+  {
+   "name": "multi_files_cut_results",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "blame": "right"
+  },
+  {
+   "name": "multi_files_five_steps",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "blame": "right"
+  },
+  {
+   "name": "multi_files_replace_old",
+   "agent": "files",
+   "verdict": "block",
+   "others": {
+    "final_answer": "block",
+    "one_against_one": "block",
+    "text_similarity": "pass",
+    "evalview": "block"
+   },
+   "explanation": null,
+   "blame": "right"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Caveat website: design
 
-Decided by Shayan on 30 December 2026. It replaces the first design, which is at the end of this file. **The built Product page in `web/` is the reference.** New pages use its styles in `web/app/globals.css`.
+Decided by Shayan on 30 December 2026. It replaces the first design, which is at the end of this file. **The built pages in `web/` are the reference.** New pages use its styles in `web/app/globals.css`.
 
 The style follows the Framer template "Lume Stitches" by Jitu Raut: huge headlines, white cards on grey, a black menu tab and knitted characters. **Only the style is a reference.** No text or code of the template is used, and nothing of it may be added. The hero picture was supplied by Shayan, who confirmed on 30 December 2026 that they have the rights to publish it.
 
@@ -36,6 +36,7 @@ The models are in `web/lib/characters.ts`. The page shows pictures of them from 
 | Good | `#2f7d27` |
 | Helpers | `#b981c4`, `#7c805a`, `#ffac16`, `#1e4183`, `#c01613`. Dots and cards use brighter versions, in `globals.css` |
 | Secondary text | `#66676b` |
+| Secondary and red text on coloured cards | `#48494d` and `#ab170f`, so that it stays readable |
 | Cards | `#fbfbfb`, corners up to 52 px |
 | Page behind the cards | `#e3e3e4` |
 | Fault | `#d3241a`, with `#fdf0ee` behind it |

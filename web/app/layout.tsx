@@ -17,7 +17,13 @@ const mono = localFont({
   weight: "100 900",
 });
 
+// Vercel sets this while it builds. Links to the share pictures need the whole address.
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(host ? `https://${host}` : "http://localhost:3000"),
+  openGraph: { siteName: "Caveat", type: "website" },
+  twitter: { card: "summary_large_image" },
   title: { default: "Caveat: know which edit broke your agent", template: "%s | Caveat" },
   description:
     "Caveat tests your AI agent after every change. When something breaks, it shows the step that failed and the exact line that caused it.",
