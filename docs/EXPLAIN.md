@@ -210,6 +210,8 @@
 
 **Why:** settings can be adjusted until the results look good. So the rule for choosing them was written down before any run, only 30 changes may be used for it, and the other 60 stay untouched until everything is locked.
 
+**A problem found while tuning:** the model sometimes hits its length limit in the middle of a tool call. The server then refuses the whole conversation. Caveat first blamed the server and stopped. Now the run counts as a crash of the agent, because the agent really can't go on. Real server problems still stop the test, so they are never counted against the agent.
+
 **Interview questions**
 1. **Why did you compare with simple methods?** Without them, a good score means little. If one run per case were just as good, nobody would need Caveat. Every method gets the same saved runs, so the difference comes from the method and not from luck.
 2. **Isn't the comparison with EvalView unfair?** It has limits, and I name them. I use its strict comparison on my saved runs, with up to five baselines, and its options are tuned by the same rule as Caveat's. I don't use its default mode, because that needs an AI judge or hand-written expectations. So I can't say that Caveat is better than EvalView as a whole.

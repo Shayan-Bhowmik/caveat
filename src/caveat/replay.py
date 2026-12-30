@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, NamedTuple
 
+from caveat.model import is_readable
 from caveat.record import Seeds, Session, ToolCaller, copy_json, make_redactor, run_all
 from caveat.redact import Redactor
 from caveat.runs import Run, Step, ToolStep, load_run
@@ -92,20 +93,12 @@ def answered_alone(
     for message in messages:
         if message.get("tool_calls"):
             calls = ((call.get("id"), call["function"]) for call in message["tool_calls"])
-            asked = {key: call["name"] for key, call in calls if _is_readable(call["arguments"])}
+            # An agent may answer an unreadable call itself, without using the tool.
+            asked = {key: call["name"] for key, call in calls if is_readable(call["arguments"])}
         elif message.get("role") == "tool":
             answers[asked.pop(message.get("tool_call_id"), None)] += 1
     seen = Counter(step.name for step in steps if step.type == "tool")
     return {name for name, count in answers.items() if name in kinds and count > seen[name]}
-
-
-def _is_readable(arguments: str) -> bool:
-    """An agent may answer an unreadable call itself, without using the tool."""
-    try:
-        json.loads(arguments)
-    except ValueError:
-        return False
-    return True
 
 
 class ReplaySession(Session):

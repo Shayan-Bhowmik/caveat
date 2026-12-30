@@ -13,6 +13,10 @@ class ModelError(Exception):
     """The message says what happened and what to do next."""
 
 
+class ConversationRefused(Exception):
+    """The agent sent a conversation that the server can't read. Its own failure, so it crashes."""
+
+
 @dataclass(frozen=True)
 class ToolCall:
     id: str
@@ -102,6 +106,11 @@ class Model:
             except httpx.TransportError as error:
                 problem = f"it could not be reached ({error}). Check it with 'caveat model status'"
                 continue
+            if response.status_code == 500 and _has_unfinished_call(body["messages"]):
+                raise ConversationRefused(
+                    "the model left a tool call unfinished, and the model server refused the "
+                    "conversation with that call in it"
+                )
             if response.status_code >= 500:
                 problem = f"it answered with error {response.status_code}: {response.text[:300]}"
                 continue
@@ -117,6 +126,20 @@ class Model:
                     f"The model server did not send JSON: {response.text[:300]}"
                 ) from error
         raise ModelError(f"No reply from the model after {self.retries + 1} tries: {problem}")
+
+
+def is_readable(arguments: str) -> bool:
+    try:
+        json.loads(arguments)
+    except ValueError:
+        return False
+    return True
+
+
+def _has_unfinished_call(messages: Sequence[dict[str, Any]]) -> bool:
+    """llama.cpp can write a call that was cut off, but always refuses to read it again."""
+    calls = (call for message in messages for call in message.get("tool_calls") or [])
+    return any(not is_readable(call["function"]["arguments"]) for call in calls)
 
 
 class ScriptedModel:

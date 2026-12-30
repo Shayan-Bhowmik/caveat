@@ -3,7 +3,14 @@ import json
 import httpx
 import pytest
 
-from caveat.model import Model, ModelError, ScriptedModel, text_reply, tool_reply
+from caveat.model import (
+    ConversationRefused,
+    Model,
+    ModelError,
+    ScriptedModel,
+    text_reply,
+    tool_reply,
+)
 
 HELLO = [{"role": "user", "content": "hello"}]
 GOOD = {
@@ -66,6 +73,28 @@ def test_gives_up_after_the_last_try():
     model, requests = model_with(*[httpx.ConnectError("refused")] * 3)
     with pytest.raises(ModelError, match="after 3 tries.*caveat model status"):
         model.chat(HELLO, seed=1)
+    assert len(requests) == 3
+
+
+def conversation(arguments):
+    call = {"id": "x1", "type": "function", "function": {"name": "pay", "arguments": arguments}}
+    return [*HELLO, {"role": "assistant", "content": None, "tool_calls": [call]}]
+
+
+def test_a_refused_unfinished_call_is_the_agents_failure():
+    model, requests = model_with(httpx.Response(500, text="Failed to parse tool call"))
+    with pytest.raises(ConversationRefused, match="left a tool call unfinished"):
+        model.chat(conversation('{"text": "I am sorry, but'), seed=1)
+    assert len(requests) == 1
+
+
+@pytest.mark.parametrize(
+    ("arguments", "status"), [('{"text": "Sorry"}', 500), ('{"text": "Sorry', 503)]
+)
+def test_other_server_errors_are_still_the_servers_failure(arguments, status):
+    model, requests = model_with(*[httpx.Response(status)] * 3)
+    with pytest.raises(ModelError, match="after 3 tries"):
+        model.chat(conversation(arguments), seed=1)
     assert len(requests) == 3
 
 

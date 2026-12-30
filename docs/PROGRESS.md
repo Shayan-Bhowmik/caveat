@@ -211,3 +211,5 @@ Both Unsure results have one cause: the agent asked `check_path` about a path th
 Tuning results: not measured yet. The rule, the candidates and the methods were written into `docs/DECISIONS.md` before the first tuning run.
 
 The path of the final script was tried on the real model with four tuning changes and provisional settings, on 29 December 2026. It worked, including a change to the 2B model and blame. That try doesn't count as a result.
+
+The tuning run stopped on 30 December 2026 after 17 of 30 changes. The model had left a tool call unfinished, the server refused the conversation, and Caveat took that for a server problem. Such a run now counts as a crash of the agent (see `docs/DECISIONS.md`). The same command carries on with the other 13 changes.

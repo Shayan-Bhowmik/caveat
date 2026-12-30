@@ -11,7 +11,7 @@ import pytest
 from typer.testing import CliRunner
 
 from caveat import cli, runs, server
-from caveat.model import ModelError, ScriptedModel, text_reply, tool_reply
+from caveat.model import ConversationRefused, ModelError, ScriptedModel, text_reply, tool_reply
 from caveat.record import Session, load_agent, record, run_once
 from caveat.redact import Redactor
 from caveat.replay import latest_recording, replay
@@ -148,6 +148,20 @@ def test_a_model_failure_is_never_a_run_even_if_the_agent_hides_it():
 
     with pytest.raises(ModelError):
         one_run(agent, ScriptedModel([]))
+
+
+def test_a_refused_conversation_is_a_crash_of_the_agent():
+    class Refusing:
+        def chat(self, messages, tools=(), **settings):
+            raise ConversationRefused("the model left a tool call unfinished")
+
+    def agent(session, case):
+        session.final_state_from(dict)
+        session.model.chat(ASK, seed=1)
+
+    run = one_run(agent, Refusing())
+    assert run.end.error == "ConversationRefused: the model left a tool call unfinished"
+    assert run.steps[-1].error == run.end.error
 
 
 def test_agent_must_give_a_final_state():
