@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** T14 is built and waits for the tuning run (`python bench/tune.py`, about 2 hours). Then the settings get locked. Version 0.0.1 is on PyPI as an early alpha.
+**Now:** T14 is done and the settings are locked. Next is T15, the final test. It runs once. Version 0.0.1 is on PyPI as an early alpha.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
@@ -18,7 +18,7 @@
 | T11 | Report | 9 to 10 Jan | Done |
 | T12 | Two more agents | 11 to 12 Jan | Done |
 | T13 | Build the benchmark | 13 to 15 Jan | Done |
-| T14 | Tune and lock | 16 to 17 Jan | Built, waiting for the tuning run |
+| T14 | Tune and lock | 16 to 17 Jan | Done |
 | T15 | Final test | 18 to 19 Jan | Not started |
 | T16 | Website base and Product page | 20 to 21 Jan | Not started |
 | T17 | The other four pages | 22 to 23 Jan | Not started |
@@ -192,24 +192,45 @@ Both Unsure results have one cause: the agent asked `check_path` about a path th
 
 **Split**, from `bench/split.json`: 20 breaks and 10 harmless changes for tuning, 40 and 20 for the final test, and 20 changes with six edits. All 20 guilty edits come from the final breaks. One more mix was tried and not used, because its result was unclear.
 
-**Main weakness: the breaks are mostly large.** In 48 of the 60, a case falls from (almost) always right to never right. The smallest drop is 15 of 30 runs. So the final score will say how well Caveat finds clear breaks, and little about small ones.
+**Main weakness: the breaks are mostly large.** In 51 of the 60, a case falls from (almost) always right to never right. The smallest drop is 15 of 30 runs. So the final score will say how well Caveat finds clear breaks, and little about small ones.
 
 **Run time:** 2.26 s per run on average, over 19,050 runs (`bench/results/label_speed.json`), about 12 hours in total. Testing all 110 changes once with Caveat should take about 1.9 to 7.7 hours. Tuning again and the comparison methods come on top.
 
 **The results of T08, T10 and T12 above were made with the old replay rule.** Since T13, a lookup that was never recorded is answered by the agent's fake, and the run no longer stops. Recordings from before T13 are refused, so record again before testing.
 
 ## To settle later
-- **For T15:** the score must say that only breaks of 30 points or more were measured, that 48 of the 60 breaks ruin a case completely, and that the changes and the agents come from the same people as Caveat
+- **For T15:** the score must say that only breaks of 30 points or more were measured, that 51 of the 60 breaks ruin a case completely, and that the changes and the agents come from the same people as Caveat
 - **For T15:** the guilty edits of the 20 multi-edit changes are also in the main score, so the two scores are not independent
-- **For T14:** the search limits (`FIRST`, `STEPS`, `SURE`) and the budget of 150 runs were chosen with the simulation only. Tune them on the tuning changes and lock them
+- **For T15:** 39 of the 100 harmless edits in the multi-edit changes come from the tuning changes, and each of the 20 has at least one. Blame was never tuned, but say it next to the blame score
+- **For T15:** the simple way to blame only runs after Caveat has blocked, on the case Caveat picked. So it is not a separate competitor, and the score must say so
+- **For T15:** a lookup that was recorded always gets the recorded answer, even if the agent changed something before it. In the tuning runs, 35 such answers in 13 runs were out of date, all in the breaks `files_no_path_check` and `calendar_cheaper_model`. Count them in the final test too, and check every miss and false alarm for them
+- **For T15:** the blame search limits (`FIRST`, `STEPS`, `SURE`, 150 runs) were chosen with the simulation only, because all changes with several edits are in the final test
+- **For T15 and the website:** say next to the score that the tuning rule was not followed for Caveat's own limits, and why
 - **For T15:** all tests of one recording reuse the same old runs, so their results are not independent. The published range must allow for that
 - **Before T22:** the package can't download the model or llama.cpp. Only this repo's scripts can. A new user needs a way to do that within the 10 minutes in the PRD
 - **For T20:** a recording holds a copy of the agent's files. Upload only `report.json`, never that copy. The report still shows every edit and up to three lines around the guilty one, so the user should see that before sharing. An error message in it can also contain a folder name from the PC
 - **For T16:** the report uses the font Geist only if the PC has it, otherwise Arial. The font files are not in the page. Decide whether to embed them when the website adds them
 
 ## Tune and lock (T14)
-Tuning results: not measured yet. The rule, the candidates and the methods were written into `docs/DECISIONS.md` before the first tuning run.
+From `bench/results/tuning.json`: 30 tuning changes, 20 breaks and 10 harmless. All methods judged the same runs. **These settings were chosen on these changes, so this is not the score.** That comes from the final test.
+
+| Method | Breaks blocked | False alarms | New runs |
+| --- | --- | --- | --- |
+| Caveat, with the locked limits | 19 of 20 | 0 of 10 | 1,005 |
+| Caveat, with the limits the rule chose | 19 of 20 | 0 of 10 | 935 |
+| Final answer only | 18 of 20 | 3 of 10 | 150 |
+| One run against one | 17 of 20 | 9 of 10 | 150 |
+| EvalView, strict comparison only | 17 of 20 | 8 of 10 | 150 |
+| Text similarity | 14 of 20 | 0 of 10 | 750 |
+
+**The rule was not followed for Caveat's limits.** They stay as they were in T07. The reason is in `docs/DECISIONS.md` (30 December 2026).
+
+**The missed break:** `files_brackets_for_copies` changes the inside of a tool that only reads. Replay gives the recorded answer of such a tool, so the changed code never runs, and all 20 runs of every case were right. No method on these runs could see it. Three more breaks of this kind are in the final test.
+
+The rule, the candidates and the methods were written into `docs/DECISIONS.md` before the first tuning run.
 
 The path of the final script was tried on the real model with four tuning changes and provisional settings, on 29 December 2026. It worked, including a change to the 2B model and blame. That try doesn't count as a result.
+
+The final script was rehearsed on 30 December 2026 with the locked settings, again on four tuning changes. The two breaks were blocked, the harmless change passed, and the change with four edits was blocked with the right edit blamed. This doesn't count as a result either. After the strict review, the settings were locked again and the rehearsal was repeated from scratch.
 
 The tuning run stopped on 30 December 2026 after 17 of 30 changes. The model had left a tool call unfinished, the server refused the conversation, and Caveat took that for a server problem. Such a run now counts as a crash of the agent (see `docs/DECISIONS.md`). The same command carries on with the other 13 changes.

@@ -1,5 +1,7 @@
 """Tests the comparison methods, the tuning rule and the lock. No model."""
 
+import os
+
 import arena
 import benchmark
 import final
@@ -179,8 +181,28 @@ def lock(tmp_path, monkeypatch):
     monkeypatch.setattr(arena, "LOCK", tmp_path / "settings.lock.json")
     monkeypatch.setattr(final, "RESULT", tmp_path / "final.json")
     monkeypatch.setattr(final, "run", lambda *given: pytest.fail("it started"))
+    # The real ones are several GB, and don't exist on GitHub.
+    monkeypatch.setattr(arena, "programs", lambda root: {"programs": {"model.gguf": "a"}})
     arena.write_lock({"limits": LIMITS.model_dump()}, ROOT)
     return arena.LOCK
+
+
+def test_the_lock_shows_that_the_rule_was_not_followed(lock, tmp_path, monkeypatch):
+    result = tmp_path / "tuning.json"
+    monkeypatch.setattr(tune, "RESULT", result)
+    monkeypatch.setattr(benchmark, "BENCH", tmp_path)  # The real final.json must not matter here.
+    monkeypatch.setattr(arena, "write_lock", lambda settings, root: tune.save(lock, settings))
+    chosen = LIMITS.model_dump() | {"drop": 0.25, "chance": 0.05, "never_repeats": 5}
+    tune.save(result, {"settings": {"limits": chosen, "text_limit": 0.55}})
+    tune.lock(ROOT)
+    assert benchmark.load(lock) == {
+        "limits": LIMITS.model_dump(),
+        "limits_by_the_rule": chosen,
+        "text_limit": 0.55,
+    }
+    monkeypatch.setattr(tune, "LIMITS", LIMITS.model_copy(update={"drop": 0.25}))
+    with pytest.raises(SettingsError, match="decided limits"):
+        tune.lock(ROOT)
 
 
 def test_the_lock_opens_only_if_nothing_changed(lock, monkeypatch):
@@ -194,12 +216,29 @@ def test_the_lock_opens_only_if_nothing_changed(lock, monkeypatch):
         lock.write_text(benchmark.json.dumps(edited), encoding="utf-8")
         with pytest.raises(SettingsError, match=name):
             arena.open_lock(ROOT)
-    lock.write_text(benchmark.json.dumps(saved | {"models": {}}), encoding="utf-8")
-    with pytest.raises(SettingsError, match="the model files"):
+    lock.write_text(benchmark.json.dumps(saved | {"programs": {}}), encoding="utf-8")
+    with pytest.raises(SettingsError, match="model.gguf"):
         arena.open_lock(ROOT)
     lock.unlink()
     with pytest.raises(SettingsError, match="not locked yet"):
         arena.open_lock(ROOT)
+
+
+def test_the_lock_covers_programs_and_packages(tmp_path):
+    tool = tmp_path / ".tools" / "llama" / "llama-server.exe"
+    model = tmp_path / "models" / f"{arena.server.MODELS[0]}.gguf"
+    for file in (tool, model):
+        file.parent.mkdir(parents=True)
+        file.write_text("one")
+    before = arena.programs(tmp_path)
+    assert len(before["programs"]) == 2 and "scipy" in before["packages"]
+    assert before["evalview"] == {}
+    assert arena.programs(tmp_path) == before
+    model.write_text("two")  # The same size and name.
+    os.utime(model, ns=(1, 1))
+    after = arena.programs(tmp_path)
+    changed = {n for n in before["programs"] if before["programs"][n] != after["programs"][n]}
+    assert changed == {f"models/{model.name}"}
 
 
 def test_the_final_script_refuses_to_start(lock, monkeypatch, capsys):

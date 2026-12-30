@@ -212,7 +212,10 @@
 
 **A problem found while tuning:** the model sometimes hits its length limit in the middle of a tool call. The server then refuses the whole conversation. Caveat first blamed the server and stopped. Now the run counts as a crash of the agent, because the agent really can't go on. Real server problems still stop the test, so they are never counted against the agent.
 
+**What the review found:** two ways in which a test could still do something real. Code that runs while the agent loads was not guarded, and `asyncio` on Windows connects in a way that Python doesn't report. Both are closed, with tests that try exactly that. The lock now also covers the model files, llama.cpp and all installed packages.
+
 **Interview questions**
 1. **Why did you compare with simple methods?** Without them, a good score means little. If one run per case were just as good, nobody would need Caveat. Every method gets the same saved runs, so the difference comes from the method and not from luck.
 2. **Isn't the comparison with EvalView unfair?** It has limits, and I name them. I use its strict comparison on my saved runs, with up to five baselines, and its options are tuned by the same rule as Caveat's. I don't use its default mode, because that needs an AI judge or hand-written expectations. So I can't say that Caveat is better than EvalView as a whole.
 3. **How do I know that you ran the final test only once?** The settings and labels are in the public repo before the result. The script refuses a second run and notices edited files. I could still cheat on my own PC, so the honest answer is that the public dates and the saved runs make it checkable, not impossible.
+4. **You wrote a tuning rule and then didn't follow it. Why?** All candidates scored the same, so the rule fell back on "fewest runs". That rewards a tool for giving up early: in the simulation, the rule's choice would have passed 60% of 30-point drops, against 27% with the old limits. I kept the old limits, which are from before the benchmark existed. I decided it before the final test, and the lock file shows both. The lesson: a rule should also contain what must not get worse.

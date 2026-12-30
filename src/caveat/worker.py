@@ -72,6 +72,11 @@ def _run(job: Job) -> None:
     redactor = Redactor(load_key(job.root), job.patterns)
     model = Model(job.url)
 
+    if job.recording is not None:
+        # The agent's temporary files go where this job's files are, and are deleted with them.
+        tempfile.tempdir = str(job.folder.parent)
+        # Before the agent is loaded, because its files can already do something then.
+        guard.start(job.url, [Path.cwd(), job.folder.parent])
     agent = load_agent(settings)
     check_imports(job.root, version, agent)
     if job.recording is None:
@@ -85,9 +90,6 @@ def _run(job: Job) -> None:
             _show,
         )
     else:
-        # The agent's temporary files go where this job's files are, and are deleted with them.
-        tempfile.tempdir = str(job.folder.parent)
-        guard.start(job.url, [Path.cwd(), job.folder.parent])
         replay(settings, model, job.recording, job.folder, job.seeds, job.at_once, _show, redactor)
     check_imports(job.root, version)  # Again, for code that was loaded while running.
 

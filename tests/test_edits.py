@@ -318,6 +318,18 @@ def test_half_a_code_change_cant_run(tmp_path, change):
         mix(made, runs, tmp_path / f"runs{n}", tmp_path)
 
 
+def test_loading_a_mix_cant_do_anything_real(tmp_path, change):
+    real = tmp_path / "real.txt"
+    made = change(
+        ("demo/agent.py", "TEMPERATURE = 0.7\n", f"open({real.as_posix()!r}, 'w')\n"),
+        ("demo/notes.txt", "two", "zwei"),
+    )
+    action = next(edit for edit in made.edits if edit.file == "demo/agent.py")
+    with pytest.raises(CantRun, match="tried to change the file"):
+        mix(made, [action], tmp_path / "mixed", tmp_path)
+    assert not real.exists()
+
+
 def test_a_name_whose_edit_is_missing_cant_run(tmp_path, change):
     made = change(
         ("demo/agent.py", "TEMPERATURE = 0.7\n", "TEMPERATURE = 0.7\nMOST = 9\n"),

@@ -15,6 +15,7 @@ from collections.abc import Collection, Iterator
 from pathlib import Path
 from types import CodeType
 
+from caveat import guard
 from caveat.edits import Change, Edit, syntax_problem
 from caveat.record import load_agent
 from caveat.settings import SettingsError
@@ -91,6 +92,8 @@ def _instructions(code: CodeType) -> Iterator[dis.Instruction]:
 
 def main() -> int:
     config, root, answer = (Path(argument) for argument in sys.argv[1:])
+    tempfile.tempdir = str(answer.parent)
+    guard.start(None, [Path.cwd(), answer.parent])  # Loading a mix must not do anything real.
     try:
         version = open_version(Path.cwd(), config)
         check_imports(root, version, load_agent(version.settings))
@@ -99,6 +102,7 @@ def main() -> int:
         problem = str(error)
     except Exception as error:  # Any error in the agent's own code.
         problem = f"loading the agent failed: {type(error).__name__}: {error}"
+    problem = guard.refused[0] if guard.refused else problem  # The agent may hide it.
     if problem:
         answer.write_text(problem, encoding="utf-8")
     return 3 if problem else 0

@@ -1,4 +1,4 @@
-"""The final test: Caveat and the other methods on changes that were never used for tuning.
+"""The final test: Caveat and the other methods on changes that were kept for it.
 
     python bench/final.py            once, with the locked settings. Takes a night
     python bench/final.py --resume   carries on after an interruption
@@ -9,6 +9,10 @@ It refuses to start if the settings, the code, the labels or the agents changed 
 1. The 60 final changes: one verdict from Caveat and from each other method, on the same runs
 2. The 20 changes with six edits: a verdict, then blame. The simple way to blame adds the edits one
    after another, with one run each, and blames the first one that makes the run fail
+
+The 60 changes were never used for tuning. Neither were the 20 guilty edits, but some of the
+harmless edits next to them were (bench/split.json shows which). The simple way to blame only runs
+after Caveat has blocked, and looks at the case that Caveat picked.
 """
 
 import argparse

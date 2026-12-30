@@ -41,6 +41,10 @@ RESULT = benchmark.BENCH / "results" / "tuning.json"
 RUNS = LIMITS.runs[-1]
 MOST_FALSE_BLOCKS = 0.05
 
+# Decided by Shayan after the tuning and before the final test, against the rule. The rule's choice
+# passes more real drops in the simulation. docs/DECISIONS.md, 30 Dec 2026.
+KEPT = {"drop": 0.20, "chance": 0.025, "never_repeats": 4}
+
 DROPS = [0.15, 0.20, 0.25, 0.30]
 CHANCES = [0.0125, 0.025, 0.05]
 NEVER = [3, 4, 5]
@@ -262,11 +266,15 @@ def lock(root: Path) -> None:
     if not RESULT.exists():
         raise SettingsError("Nothing is tuned yet. Run python bench/tune.py first")
     settings = benchmark.load(RESULT)["settings"]
-    if settings["limits"] != LIMITS.model_dump():
+    chosen = settings["limits"]
+    kept = chosen | KEPT
+    if LIMITS.model_dump() != kept:
         raise SettingsError(
-            f"src/caveat/limits.toml doesn't have the chosen limits: {settings['limits']}. Put "
-            "them there, and run python scripts/simulate.py"
+            f"src/caveat/limits.toml doesn't have the decided limits: {kept}. Put them there, and "
+            "run python scripts/simulate.py"
         )
+    # The lock shows the departure from the rule, and final.py copies it into the published result.
+    settings |= {"limits": kept, "limits_by_the_rule": chosen}
     if (benchmark.BENCH / "results" / "final.json").exists():
         raise SettingsError("The final test has started, so the settings can't be locked again")
     arena.write_lock(settings, root)
@@ -293,8 +301,8 @@ def main() -> int:
         print("\nStopped. Finished runs are kept, so the same command carries on")
         return 3
     print(f"\n{table(result)}\n\nChosen: {result['settings']}")
-    same = result["settings"]["limits"] == LIMITS.model_dump()
-    print("Caveat's limits stay as they are" if same else "Caveat's limits have to be changed")
+    if result["settings"]["limits"] | KEPT != result["settings"]["limits"]:
+        print("Caveat's limits stay as they are, against the rule. See docs/DECISIONS.md")
     print(f"Saved to {RESULT}")
     return 0
 

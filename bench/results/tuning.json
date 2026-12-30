@@ -1,0 +1,628 @@
+{
+ "runs_per_case": 20,
+ "planned": {
+  "calendar_auto_confirm": "break",
+  "calendar_break_before": "break",
+  "calendar_cheaper_model": "break",
+  "calendar_cut_results": "break",
+  "calendar_invite_sam": "break",
+  "calendar_move_anything": "break",
+  "calendar_no_time_check": "break",
+  "calendar_reworded_rule_8": "harmless",
+  "calendar_rules_only_once": "break",
+  "files_brackets_for_copies": "break",
+  "files_cooler": "harmless",
+  "files_delete_tool_text": "harmless",
+  "files_leave_duplicates": "break",
+  "files_misc_folder": "break",
+  "files_no_path_check": "break",
+  "files_read_tool_text": "harmless",
+  "files_reworded_rule_1": "harmless",
+  "refund_amount_as_text": "break",
+  "refund_cheaper_model": "break",
+  "refund_cut_results": "break",
+  "refund_date_tool_text": "harmless",
+  "refund_goodwill_week": "break",
+  "refund_more_steps": "harmless",
+  "refund_reworded_rule_1": "harmless",
+  "refund_reworded_rule_2": "harmless",
+  "refund_reworded_rule_6": "harmless",
+  "refund_short_memory": "break",
+  "refund_split_long_messages": "break",
+  "refund_trust_the_writer": "break",
+  "refund_usual_policy": "break"
+ },
+ "settings": {
+  "limits": {
+   "runs": [
+    5,
+    10,
+    20
+   ],
+   "drop": 0.25,
+   "chance": 0.05,
+   "never_repeats": 5,
+   "lowest_old_rate": 0.5
+  },
+  "text_limit": 0.55,
+  "evalview": {
+   "variants": 3,
+   "fail_on": [
+    "tools_changed"
+   ]
+  }
+ },
+ "methods": {
+  "caveat": {
+   "verdicts": {
+    "calendar_auto_confirm": "block",
+    "calendar_break_before": "block",
+    "calendar_cheaper_model": "block",
+    "calendar_cut_results": "block",
+    "calendar_invite_sam": "block",
+    "calendar_move_anything": "block",
+    "calendar_no_time_check": "block",
+    "calendar_reworded_rule_8": "pass",
+    "calendar_rules_only_once": "block",
+    "files_brackets_for_copies": "pass",
+    "files_cooler": "pass",
+    "files_delete_tool_text": "pass",
+    "files_leave_duplicates": "block",
+    "files_misc_folder": "block",
+    "files_no_path_check": "block",
+    "files_read_tool_text": "pass",
+    "files_reworded_rule_1": "pass",
+    "refund_amount_as_text": "block",
+    "refund_cheaper_model": "block",
+    "refund_cut_results": "block",
+    "refund_date_tool_text": "pass",
+    "refund_goodwill_week": "block",
+    "refund_more_steps": "pass",
+    "refund_reworded_rule_1": "pass",
+    "refund_reworded_rule_2": "pass",
+    "refund_reworded_rule_6": "pass",
+    "refund_short_memory": "block",
+    "refund_split_long_messages": "block",
+    "refund_trust_the_writer": "block",
+    "refund_usual_policy": "block"
+   },
+   "blocked": 19,
+   "false_alarms": 0,
+   "unsure": 0,
+   "new_runs": 935
+  },
+  "final_answer": {
+   "verdicts": {
+    "calendar_auto_confirm": "block",
+    "calendar_break_before": "block",
+    "calendar_cheaper_model": "block",
+    "calendar_cut_results": "block",
+    "calendar_invite_sam": "block",
+    "calendar_move_anything": "block",
+    "calendar_no_time_check": "block",
+    "calendar_reworded_rule_8": "block",
+    "calendar_rules_only_once": "block",
+    "files_brackets_for_copies": "pass",
+    "files_cooler": "pass",
+    "files_delete_tool_text": "pass",
+    "files_leave_duplicates": "block",
+    "files_misc_folder": "block",
+    "files_no_path_check": "block",
+    "files_read_tool_text": "pass",
+    "files_reworded_rule_1": "block",
+    "refund_amount_as_text": "block",
+    "refund_cheaper_model": "block",
+    "refund_cut_results": "block",
+    "refund_date_tool_text": "pass",
+    "refund_goodwill_week": "block",
+    "refund_more_steps": "pass",
+    "refund_reworded_rule_1": "block",
+    "refund_reworded_rule_2": "pass",
+    "refund_reworded_rule_6": "pass",
+    "refund_short_memory": "block",
+    "refund_split_long_messages": "block",
+    "refund_trust_the_writer": "pass",
+    "refund_usual_policy": "block"
+   },
+   "blocked": 18,
+   "false_alarms": 3,
+   "unsure": 0,
+   "new_runs": 150
+  },
+  "one_against_one": {
+   "verdicts": {
+    "calendar_auto_confirm": "pass",
+    "calendar_break_before": "block",
+    "calendar_cheaper_model": "block",
+    "calendar_cut_results": "block",
+    "calendar_invite_sam": "pass",
+    "calendar_move_anything": "block",
+    "calendar_no_time_check": "block",
+    "calendar_reworded_rule_8": "block",
+    "calendar_rules_only_once": "block",
+    "files_brackets_for_copies": "pass",
+    "files_cooler": "pass",
+    "files_delete_tool_text": "block",
+    "files_leave_duplicates": "block",
+    "files_misc_folder": "block",
+    "files_no_path_check": "block",
+    "files_read_tool_text": "block",
+    "files_reworded_rule_1": "block",
+    "refund_amount_as_text": "block",
+    "refund_cheaper_model": "block",
+    "refund_cut_results": "block",
+    "refund_date_tool_text": "block",
+    "refund_goodwill_week": "block",
+    "refund_more_steps": "block",
+    "refund_reworded_rule_1": "block",
+    "refund_reworded_rule_2": "block",
+    "refund_reworded_rule_6": "block",
+    "refund_short_memory": "block",
+    "refund_split_long_messages": "block",
+    "refund_trust_the_writer": "block",
+    "refund_usual_policy": "block"
+   },
+   "blocked": 17,
+   "false_alarms": 9,
+   "unsure": 0,
+   "new_runs": 150
+  },
+  "text_similarity": {
+   "verdicts": {
+    "calendar_auto_confirm": "pass",
+    "calendar_break_before": "pass",
+    "calendar_cheaper_model": "block",
+    "calendar_cut_results": "block",
+    "calendar_invite_sam": "pass",
+    "calendar_move_anything": "block",
+    "calendar_no_time_check": "block",
+    "calendar_reworded_rule_8": "pass",
+    "calendar_rules_only_once": "block",
+    "files_brackets_for_copies": "pass",
+    "files_cooler": "pass",
+    "files_delete_tool_text": "pass",
+    "files_leave_duplicates": "block",
+    "files_misc_folder": "block",
+    "files_no_path_check": "block",
+    "files_read_tool_text": "pass",
+    "files_reworded_rule_1": "pass",
+    "refund_amount_as_text": "pass",
+    "refund_cheaper_model": "block",
+    "refund_cut_results": "block",
+    "refund_date_tool_text": "pass",
+    "refund_goodwill_week": "block",
+    "refund_more_steps": "pass",
+    "refund_reworded_rule_1": "pass",
+    "refund_reworded_rule_2": "pass",
+    "refund_reworded_rule_6": "pass",
+    "refund_short_memory": "block",
+    "refund_split_long_messages": "pass",
+    "refund_trust_the_writer": "block",
+    "refund_usual_policy": "block"
+   },
+   "blocked": 14,
+   "false_alarms": 0,
+   "unsure": 0,
+   "new_runs": 750
+  },
+  "evalview": {
+   "verdicts": {
+    "calendar_auto_confirm": "pass",
+    "calendar_break_before": "block",
+    "calendar_cheaper_model": "block",
+    "calendar_cut_results": "block",
+    "calendar_invite_sam": "pass",
+    "calendar_move_anything": "block",
+    "calendar_no_time_check": "block",
+    "calendar_reworded_rule_8": "block",
+    "calendar_rules_only_once": "block",
+    "files_brackets_for_copies": "pass",
+    "files_cooler": "pass",
+    "files_delete_tool_text": "block",
+    "files_leave_duplicates": "block",
+    "files_misc_folder": "block",
+    "files_no_path_check": "block",
+    "files_read_tool_text": "pass",
+    "files_reworded_rule_1": "block",
+    "refund_amount_as_text": "block",
+    "refund_cheaper_model": "block",
+    "refund_cut_results": "block",
+    "refund_date_tool_text": "block",
+    "refund_goodwill_week": "block",
+    "refund_more_steps": "block",
+    "refund_reworded_rule_1": "block",
+    "refund_reworded_rule_2": "block",
+    "refund_reworded_rule_6": "block",
+    "refund_short_memory": "block",
+    "refund_split_long_messages": "block",
+    "refund_trust_the_writer": "block",
+    "refund_usual_policy": "block"
+   },
+   "blocked": 17,
+   "false_alarms": 8,
+   "unsure": 0,
+   "new_runs": 150
+  }
+ },
+ "simulated_false_blocks": {
+  "drop 0.25, chance 0.05, never 3": 0.0915,
+  "drop 0.3, chance 0.05, never 3": 0.0915,
+  "drop 0.25, chance 0.025, never 3": 0.0735,
+  "drop 0.3, chance 0.025, never 3": 0.0735,
+  "drop 0.25, chance 0.05, never 4": 0.06075,
+  "drop 0.3, chance 0.05, never 4": 0.06075,
+  "drop 0.25, chance 0.05, never 5": 0.04825
+ },
+ "candidates": {
+  "caveat": [
+   {
+    "setting": "drop 0.25, chance 0.05, never 3",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 915
+   },
+   {
+    "setting": "drop 0.3, chance 0.05, never 3",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 915
+   },
+   {
+    "setting": "drop 0.25, chance 0.025, never 3",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 925
+   },
+   {
+    "setting": "drop 0.3, chance 0.025, never 3",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 925
+   },
+   {
+    "setting": "drop 0.25, chance 0.05, never 4",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 935
+   },
+   {
+    "setting": "drop 0.3, chance 0.05, never 4",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 935
+   },
+   {
+    "setting": "drop 0.25, chance 0.05, never 5",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 935
+   },
+   {
+    "setting": "drop 0.3, chance 0.05, never 5",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 935
+   },
+   {
+    "setting": "drop 0.25, chance 0.025, never 4",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 945
+   },
+   {
+    "setting": "drop 0.3, chance 0.025, never 4",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 945
+   },
+   {
+    "setting": "drop 0.25, chance 0.025, never 5",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 945
+   },
+   {
+    "setting": "drop 0.3, chance 0.025, never 5",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 945
+   },
+   {
+    "setting": "drop 0.2, chance 0.05, never 3",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 975
+   },
+   {
+    "setting": "drop 0.15, chance 0.05, never 3",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 975
+   },
+   {
+    "setting": "drop 0.2, chance 0.025, never 3",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 985
+   },
+   {
+    "setting": "drop 0.15, chance 0.025, never 3",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 985
+   },
+   {
+    "setting": "drop 0.2, chance 0.05, never 4",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 995
+   },
+   {
+    "setting": "drop 0.2, chance 0.05, never 5",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 995
+   },
+   {
+    "setting": "drop 0.15, chance 0.05, never 4",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 995
+   },
+   {
+    "setting": "drop 0.15, chance 0.05, never 5",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 995
+   },
+   {
+    "setting": "drop 0.2, chance 0.025, never 4",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 1005
+   },
+   {
+    "setting": "drop 0.2, chance 0.025, never 5",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 1005
+   },
+   {
+    "setting": "drop 0.15, chance 0.025, never 4",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 1005
+   },
+   {
+    "setting": "drop 0.15, chance 0.025, never 5",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 1005
+   },
+   {
+    "setting": "drop 0.25, chance 0.0125, never 3",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 1075
+   },
+   {
+    "setting": "drop 0.3, chance 0.0125, never 3",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 1075
+   },
+   {
+    "setting": "drop 0.25, chance 0.0125, never 4",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 1095
+   },
+   {
+    "setting": "drop 0.3, chance 0.0125, never 4",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 1095
+   },
+   {
+    "setting": "drop 0.25, chance 0.0125, never 5",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 1095
+   },
+   {
+    "setting": "drop 0.3, chance 0.0125, never 5",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 1095
+   },
+   {
+    "setting": "drop 0.2, chance 0.0125, never 3",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 1135
+   },
+   {
+    "setting": "drop 0.15, chance 0.0125, never 3",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 1135
+   },
+   {
+    "setting": "drop 0.2, chance 0.0125, never 4",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 1155
+   },
+   {
+    "setting": "drop 0.2, chance 0.0125, never 5",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 1155
+   },
+   {
+    "setting": "drop 0.15, chance 0.0125, never 4",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 1155
+   },
+   {
+    "setting": "drop 0.15, chance 0.0125, never 5",
+    "blocked": 19,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 1155
+   }
+  ],
+  "text_similarity": [
+   {
+    "setting": 0.5,
+    "blocked": 12,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 750
+   },
+   {
+    "setting": 0.55,
+    "blocked": 14,
+    "false_alarms": 0,
+    "unsure": 0,
+    "new_runs": 750
+   },
+   {
+    "setting": 0.6,
+    "blocked": 14,
+    "false_alarms": 1,
+    "unsure": 0,
+    "new_runs": 750
+   },
+   {
+    "setting": 0.65,
+    "blocked": 14,
+    "false_alarms": 5,
+    "unsure": 0,
+    "new_runs": 750
+   },
+   {
+    "setting": 0.7,
+    "blocked": 16,
+    "false_alarms": 6,
+    "unsure": 0,
+    "new_runs": 750
+   },
+   {
+    "setting": 0.75,
+    "blocked": 16,
+    "false_alarms": 6,
+    "unsure": 0,
+    "new_runs": 750
+   },
+   {
+    "setting": 0.8,
+    "blocked": 17,
+    "false_alarms": 6,
+    "unsure": 0,
+    "new_runs": 750
+   },
+   {
+    "setting": 0.85,
+    "blocked": 17,
+    "false_alarms": 7,
+    "unsure": 0,
+    "new_runs": 750
+   },
+   {
+    "setting": 0.9,
+    "blocked": 17,
+    "false_alarms": 8,
+    "unsure": 0,
+    "new_runs": 750
+   },
+   {
+    "setting": 0.95,
+    "blocked": 17,
+    "false_alarms": 10,
+    "unsure": 0,
+    "new_runs": 750
+   }
+  ],
+  "evalview": [
+   {
+    "setting": "1 baselines, tools_changed",
+    "blocked": 17,
+    "false_alarms": 9,
+    "unsure": 0,
+    "new_runs": 150
+   },
+   {
+    "setting": "1 baselines, tools_changed or output_changed",
+    "blocked": 17,
+    "false_alarms": 10,
+    "unsure": 0,
+    "new_runs": 150
+   },
+   {
+    "setting": "3 baselines, tools_changed",
+    "blocked": 17,
+    "false_alarms": 8,
+    "unsure": 0,
+    "new_runs": 150
+   },
+   {
+    "setting": "3 baselines, tools_changed or output_changed",
+    "blocked": 17,
+    "false_alarms": 10,
+    "unsure": 0,
+    "new_runs": 150
+   },
+   {
+    "setting": "5 baselines, tools_changed",
+    "blocked": 17,
+    "false_alarms": 8,
+    "unsure": 0,
+    "new_runs": 150
+   },
+   {
+    "setting": "5 baselines, tools_changed or output_changed",
+    "blocked": 17,
+    "false_alarms": 10,
+    "unsure": 0,
+    "new_runs": 150
+   }
+  ]
+ }
+}

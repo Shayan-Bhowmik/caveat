@@ -1,9 +1,13 @@
 """Runs benchmark changes under replay. The tuning and the final test share this."""
 
+import hashlib
 import json
+import platform
 import shutil
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
+from functools import cache
+from importlib.metadata import distributions
 from pathlib import Path
 from typing import Any
 
@@ -24,7 +28,6 @@ from caveat.suite import (
     find_old,
     judging_settings,
     missing_seeds,
-    model_identity,
     open_recording,
 )
 from caveat.versions import fingerprint
@@ -133,8 +136,31 @@ def locked_files(root: Path) -> dict[str, Any]:
     files = [*package.rglob("*.py"), *package.rglob("*.toml"), benchmark.SPLIT]
     files += [benchmark.BENCH / f"{name}.py" for name in SCRIPTS]
     found = {file.relative_to(root).as_posix(): fingerprint(file) for file in files}
-    models = {name: model_identity(root, name) for name in server.MODELS}
-    return {"files": dict(sorted((benchmark.fingerprints() | found).items())), "models": models}
+    return {"files": dict(sorted((benchmark.fingerprints() | found).items())), **programs(root)}
+
+
+def programs(root: Path) -> dict[str, dict[str, str]]:
+    """What runs the test, but isn't in Git: the models, their server and the installed packages."""
+    models = [file for name in server.MODELS if (file := server.find_model(root, name))]
+    llama = [file for file in (root / ".tools" / "llama").rglob("*") if file.is_file()]
+    marks = {file: _whole_file(file, file.stat().st_mtime_ns) for file in [*models, *llama]}
+    evalview = (root / methods.EVALVIEW / "venv" / "Lib" / "site-packages").resolve()
+    return {
+        "programs": {file.relative_to(root).as_posix(): marks[file] for file in sorted(marks)},
+        "packages": {"python": platform.python_version()} | _versions(distributions()),
+        "evalview": _versions(distributions(path=[str(evalview)])),
+    }
+
+
+@cache
+def _whole_file(file: Path, changed: int) -> str:
+    """Several GB, so it is read only once unless the file changed."""
+    with file.open("rb") as opened:
+        return hashlib.file_digest(opened, "sha256").hexdigest()
+
+
+def _versions(found: Iterable) -> dict[str, str]:
+    return dict(sorted((each.metadata["Name"], each.version) for each in found))
 
 
 def write_lock(settings: dict[str, Any], root: Path) -> None:
@@ -149,10 +175,10 @@ def open_lock(root: Path) -> dict[str, Any]:
         raise SettingsError("The settings are not locked yet. Run python bench/tune.py --lock")
     lock = json.loads(LOCK.read_text(encoding="utf-8"))
     now = locked_files(root)
-    old, new = lock["files"], now["files"]
-    edited = sorted(name for name in old.keys() | new.keys() if old.get(name) != new.get(name))
-    if lock["models"] != now["models"]:
-        edited.append("the model files")
+    edited = []
+    for part, new in now.items():
+        old = lock.get(part, {})
+        edited += sorted(n for n in old.keys() | new.keys() if old.get(n) != new.get(n))
     if edited:
         raise SettingsError(
             f"These changed after the settings were locked: {', '.join(edited)}. Put them back. "

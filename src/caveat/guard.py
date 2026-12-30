@@ -8,7 +8,8 @@ written to get around it, or a library that does these things without Python.
 import os
 import socket
 import sys
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
+from functools import wraps
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -24,15 +25,17 @@ PROGRAMS = (
     "os.spawn",
     "os.posix_spawn",
 )
-FILES = {"os.remove", "os.rename", "os.mkdir", "os.rmdir", "os.truncate", "sqlite3.connect"}
+TWO_PATHS = {"os.rename", "os.link", "os.symlink"}
+FILES = {"os.remove", "os.mkdir", "os.rmdir", "os.truncate", "os.chmod", "sqlite3.connect"}
+FILES |= TWO_PATHS
 WRITES = os.O_WRONLY | os.O_RDWR | os.O_APPEND | os.O_CREAT | os.O_TRUNC
 
 refused: list[str] = []  # Kept, because the agent may hide the error.
 
 
-def start(url: str, folders: Sequence[Path]) -> None:
+def start(url: str | None, folders: Sequence[Path]) -> None:
     """For the rest of this process, allows only the model server and changes in these folders."""
-    model = (urlsplit(url).hostname, urlsplit(url).port)
+    model = (urlsplit(url).hostname, urlsplit(url).port) if url else None
     own = [os.path.normcase(os.path.abspath(folder)) for folder in folders]
 
     def inside(path: Any) -> bool:
@@ -54,7 +57,7 @@ def start(url: str, folders: Sequence[Path]) -> None:
             writes = flags & WRITES or any(letter in (mode or "") for letter in "wax+")
             return f"change the file {path}" if writes and not inside(path) else None
         if event in FILES:
-            paths = details[:2] if event == "os.rename" else details[:1]
+            paths = details[:2] if event in TWO_PATHS else details[:1]
             outside = [path for path in paths if path != ":memory:" and not inside(path)]
             return f"change {outside[0]}" if outside else None
         return None
@@ -63,12 +66,36 @@ def start(url: str, folders: Sequence[Path]) -> None:
         if found := problem(event, details):
             message = (
                 f"The agent tried to {found}. That could be real, so the test was stopped. Send "
-                "this action through session.tools(), so that the recording or a fake can answer it"
+                "this action through session.tools(), so that the recording or a fake can answer "
+                "it. Code that runs while the agent is loaded must not do it either"
             )
             refused.append(message)
             raise SettingsError(message)
 
+    _report_asyncio()
     sys.addaudithook(watch)
+
+
+def _report_asyncio() -> None:
+    """On Windows, asyncio connects in its own way, and Python doesn't report that."""
+    if sys.platform != "win32":
+        return
+    from asyncio.windows_events import IocpProactor
+
+    def reported(name: str, place: int) -> Callable:
+        original = getattr(IocpProactor, name)
+
+        @wraps(original)
+        def call(self: Any, *given: Any, **named: Any) -> Any:
+            address = given[place] if len(given) > place else named.get("addr")
+            if address is not None:  # None: the socket was connected before, and that was checked.
+                sys.audit("socket.connect", None, address)
+            return original(self, *given, **named)
+
+        return call
+
+    for name, place in (("connect", 1), ("sendto", 3), ("connect_pipe", 0)):
+        setattr(IocpProactor, name, reported(name, place))
 
 
 def _is_socketpair() -> bool:

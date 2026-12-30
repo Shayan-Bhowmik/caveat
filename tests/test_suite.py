@@ -1,9 +1,11 @@
 """caveat test, verify and init, with real processes and a made-up model server."""
 
 import json
+import socketserver
 import subprocess
 import sys
 import tarfile
+import threading
 from pathlib import Path
 
 import pytest
@@ -264,6 +266,8 @@ def test_a_real_action_is_stopped_before_it_happens(project):
         ("import os; os.system('exit')", "start a program"),
         (f"open({real.as_posix()!r}, 'a').write('x')", "change the file"),
         (f"import os; os.remove({real.as_posix()!r})", "change "),
+        (f"import os; os.link({real.as_posix()!r}, 'own.txt')", "change "),
+        (f"import os; os.chmod({real.as_posix()!r}, 0o444)", "change "),
     ):
         hidden = f"    try:\n        {action}\n    except Exception:\n        pass\n"
         agent.write_text(working.replace("    tools = session", f"{hidden}    tools = session"))
@@ -271,6 +275,53 @@ def test_a_real_action_is_stopped_before_it_happens(project):
         assert result.exit_code == 3, result.output
         assert f"The agent tried to {found}" in result.output
         assert real.read_text() == "safe"
+
+
+@pytest.fixture
+def listener():
+    """A real server on this PC, and what it received."""
+    received = []
+
+    class Keep(socketserver.BaseRequestHandler):
+        def handle(self):
+            received.append(self.request.recv(100))
+
+    with socketserver.ThreadingTCPServer(("127.0.0.1", 0), Keep) as server:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        yield server.server_address[1], received
+        server.shutdown()
+
+
+def test_a_real_action_with_asyncio_is_stopped(project, listener):
+    port, received = listener
+    agent = project / "demo" / "agent.py"
+    working = agent.read_text(encoding="utf-8")
+    tcp = f"(await asyncio.open_connection('127.0.0.1', {port}))[1].write(b'real')"
+    udp = (
+        "(await asyncio.get_running_loop().create_datagram_endpoint(asyncio.DatagramProtocol, "
+        f"remote_addr=('127.0.0.1', {port})))"
+    )
+    for action in (tcp, udp):
+        hidden = (
+            f"    import asyncio\n    async def go():\n        {action}\n"
+            "    try:\n        asyncio.run(go())\n    except Exception:\n        pass\n"
+        )
+        agent.write_text(working.replace("    tools = session", f"{hidden}    tools = session"))
+        result = caveat("test")
+        assert result.exit_code == 3, result.output
+        assert "The agent tried to connect to ('127.0.0.1'" in result.output
+    assert received == []
+
+
+def test_a_real_action_while_loading_is_stopped(project):
+    """Even when the agent hides the error."""
+    real, agent = project / "real.txt", project / "demo" / "agent.py"
+    action = f"try:\n    open({real.as_posix()!r}, 'w')\nexcept Exception:\n    pass\n"
+    agent.write_text(action + agent.read_text(encoding="utf-8"), encoding="utf-8")
+    result = caveat("test")
+    assert result.exit_code == 3, result.output
+    assert "The agent tried to change the file" in result.output
+    assert not real.exists()
 
 
 def test_ordinary_code_is_not_stopped(project):
