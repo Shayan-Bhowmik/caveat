@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** T14 is done and the settings are locked. Next is T15, the final test. It runs once. Version 0.0.1 is on PyPI as an early alpha.
+**Now:** T15 has started. The scoring is written and tested, and the final test itself is next. It runs once. Version 0.0.1 is on PyPI as an early alpha.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
@@ -19,7 +19,7 @@
 | T12 | Two more agents | 11 to 12 Jan | Done |
 | T13 | Build the benchmark | 13 to 15 Jan | Done |
 | T14 | Tune and lock | 16 to 17 Jan | Done |
-| T15 | Final test | 18 to 19 Jan | Not started |
+| T15 | Final test | 18 to 19 Jan | Started. The scoring is ready, the final test has not been run |
 | T16 | Website base and Product page | 20 to 21 Jan | Not started |
 | T17 | The other four pages | 22 to 23 Jan | Not started |
 | T18 | API and database | 24 to 25 Jan | Not started |
@@ -234,3 +234,13 @@ The path of the final script was tried on the real model with four tuning change
 The final script was rehearsed on 30 December 2026 with the locked settings, again on four tuning changes. The two breaks were blocked, the harmless change passed, and the change with four edits was blocked with the right edit blamed. This doesn't count as a result either. After the strict review, the settings were locked again and the rehearsal was repeated from scratch.
 
 The tuning run stopped on 30 December 2026 after 17 of 30 changes. The model had left a tool call unfinished, the server refused the conversation, and Caveat took that for a server problem. Such a run now counts as a crash of the agent (see `docs/DECISIONS.md`). The same command carries on with the other 13 changes.
+
+## Final test (T15)
+**Results: not measured yet.** `bench/score.py` was written before the final test, so the way of scoring can't follow the result. The order is:
+1. `python bench/final.py`, once, with `--resume` after a stop
+2. `python bench/score.py`, which judges all saved runs again and writes `bench/results/score.json` and `bench/RESULTS.md`
+3. A short explanation of each miss in `bench/explanations.json`, then `python bench/score.py` again. A test fails while one is missing
+
+Tried on the 30 tuning changes, the scoring gave the same counts as `bench/results/tuning.json` for all five methods. It also found the 35 outdated answers in 13 runs that the review had counted, and it noticed a verdict that was changed on purpose. On the rehearsal, all four tests came out the same when judged again, blame included.
+
+All the "For T15" notes above are printed next to the score, with numbers that the script counts.
