@@ -14,6 +14,19 @@ from caveat.versions import LOCK, Version
 AGAIN = "Run 'caveat test' again"
 
 
+class Place(BaseModel):
+    """Where a guilty edit is. Never its text, because this file is committed."""
+
+    file: str
+    line: int | None  # None for a whole file.
+    lines: int  # How many lines it has now. 0 if they were removed.
+
+
+class Cause(BaseModel):
+    title: str
+    places: list[Place]  # Empty if Caveat couldn't tell.
+
+
 class Lock(BaseModel):
     caveat: str  # The Caveat version that ran the test.
     agent: str
@@ -21,13 +34,20 @@ class Lock(BaseModel):
     tested: str
     model: dict[str, Any]
     files: dict[str, str]
+    cause: Cause | None = None  # Only after `caveat blame`.
 
 
 def lock_file(version: Version, root: Path) -> Path:
     return root / version.config.with_name(LOCK)
 
 
-def write_lock(file: Path, tested: Version, model: dict[str, Any], result: dict[str, Any]) -> None:
+def write_lock(
+    file: Path,
+    tested: Version,
+    model: dict[str, Any],
+    result: dict[str, Any],
+    cause: Cause | None = None,
+) -> None:
     lock = Lock(
         caveat=package_version("caveat"),
         agent=result["agent"],
@@ -35,6 +55,7 @@ def write_lock(file: Path, tested: Version, model: dict[str, Any], result: dict[
         tested=result["tested"],
         model=model,
         files=tested.files,
+        cause=cause,
     )
     text = json.dumps(lock.model_dump(), indent=1) + "\n"
     file.write_text(text, encoding="utf-8", newline="\n")

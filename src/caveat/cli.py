@@ -10,8 +10,8 @@ import typer
 
 from caveat import blame as blaming
 from caveat import doctor as pc
+from caveat import github, server, starter
 from caveat import report as reporting
-from caveat import server, starter
 from caveat import share as sharing
 from caveat.lock import AGAIN, changes_since, lock_file, read_lock, write_lock
 from caveat.model import Model, ModelError
@@ -198,6 +198,9 @@ def blame(
             typer.echo(f"\nThe verdict is {result['verdict'].upper()}. Blame needs a BLOCK")
             raise typer.Exit(EXIT[result["verdict"]])
         found = blaming.blame(folder, old, new, result, root, budget)
+        model = model_identity(root, new.version.settings.model.name)
+        file = lock_file(new.version, Path.cwd())
+        write_lock(file, new.version, model, result, blaming.cause(found))
     except PROBLEMS as error:
         _fail(error)
     except KeyboardInterrupt:
@@ -268,7 +271,12 @@ def share(config: Config = Path("caveat.toml")) -> None:
 
 
 @app.command()
-def verify(config: Config = Path("caveat.toml")) -> None:
+def verify(
+    config: Config = Path("caveat.toml"),
+    on_github: Annotated[
+        bool, typer.Option("--github", help="Also write a summary for a pull request.")
+    ] = False,
+) -> None:
     """Check that caveat.lock belongs to the files as they are now, and that the test passed."""
     try:
         now = working_version(config)
@@ -276,7 +284,11 @@ def verify(config: Config = Path("caveat.toml")) -> None:
         model = model_identity(pc.project_root(), now.settings.model.name)
         changes = changes_since(lock, now, model)
     except PROBLEMS as error:
+        if on_github:
+            github.show_problem(str(error))
         _fail(error)
+    if on_github:
+        github.show_changes(changes) if changes else github.show_result(lock, now)
     if changes:
         _fail(RuntimeError("Changed after the test:\n  " + "\n  ".join(changes) + f"\n{AGAIN}"))
     typer.echo(f"Tested on {lock.tested} and unchanged since. Verdict: {lock.verdict.upper()}")

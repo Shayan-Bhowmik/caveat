@@ -200,3 +200,11 @@ Earlier choices are in "Decisions so far" in `PLAN.md`.
 | 2 Jan 2027 | T21 | A recording remembers the version of the model server, and another version is refused. Older recordings without it still work | Another version can give other replies to the same seed, and that would look like a broken agent |
 | 2 Jan 2027 | T21 | The API refuses reports whose numbers contradict each other. It can't tell whether a report is genuine, so the page says that nobody checked it | Anyone can edit a file before uploading it. Proof would need the test to run on our server |
 | 2 Jan 2027 | T21 | The website's security policy allows scripts inside the page itself | Next.js puts some into finished pages. Without them, every page would have to be made anew for each visit |
+| 2 Jan 2027 | T22 | The action installs Caveat from its own files, not from PyPI | The version on PyPI is from before `blame`. This way, the action and the tool always fit together |
+| 2 Jan 2027 | T22 | Unsure makes the check red, like Block | An Unsure must never look like a Pass |
+| 2 Jan 2027 | T22 | `caveat.lock` holds the file and the line of the guilty edit, but not its text. The summary reads the text from the pull request | The lock is committed, and the text could hold a secret |
+| 2 Jan 2027 | T22 | The action only compares files. It never runs or loads the agent, and uses `pull_request`, not `pull_request_target` | A pull request can come from a stranger |
+| 2 Jan 2027 | T22 | LangGraph agents must run their tools one after another. Caveat stops if they don't | LangGraph starts several calls at once. Their order would be luck, and a replay depends on the order |
+| 2 Jan 2027 | T22 | A call with wrong inputs, which LangGraph answers itself, counts as "left the recording" | Caveat doesn't see that answer. Unsure is the honest result |
+| 2 Jan 2027 | T22 | `langgraph` 1.3.6 is an optional extra, and part of the developer installation for the tests | A normal installation stays small |
+| 2 Jan 2027 | T22 | The example has its own copy of the prompt | The test pull requests change a prompt. The benchmark's agents must stay as they are |

@@ -12,6 +12,7 @@ from caveat import mix as mixing
 from caveat import server
 from caveat.checks import Checker, Result
 from caveat.edits import Change, Edit, split
+from caveat.lock import Cause, Place
 from caveat.record import make_redactor
 from caveat.replay import load_runs
 from caveat.runs import move
@@ -281,16 +282,36 @@ def _describe(edit: Edit | dict[str, Any]) -> str:
     return f"{edit['place']}: {line[:90]}{'...' if len(line) > 90 else ''}"
 
 
-def report_lines(answer: dict[str, Any]) -> list[str]:
-    titles = {
-        "one": "CAUSE: this edit broke the agent",
-        "together": "CAUSE: these two edits broke the agent together",
-        "each": "CAUSE: each of these two edits breaks the agent",
-        "unknown": "COULDN'T TELL which edit broke the agent",
-    }
-    lines = [titles[answer["ending"]]]
+def title(answer: dict[str, Any]) -> str:
     if answer["guilty"] in answer["need_each_other"]:
-        lines = ["CAUSE: this change broke the agent. Its edits can't run without each other"]
+        return "this change broke the agent. Its edits can't run without each other"
+    return {
+        "one": "this edit broke the agent",
+        "together": "these two edits broke the agent together",
+        "each": "each of these two edits breaks the agent",
+        "unknown": "couldn't tell which edit broke the agent",
+    }[answer["ending"]]
+
+
+def cause(answer: dict[str, Any]) -> Cause:
+    """For caveat.lock."""
+    edits = [answer["edits"][number - 1] for number in answer["guilty"]]
+    return Cause(
+        title=title(answer),
+        places=[
+            Place(
+                file=edit["file"],
+                line=edit["line"] if edit["lines"] else None,
+                lines=edit["after"].count("\n") + 1 if edit["after"] is not None else 0,
+            )
+            for edit in edits
+        ],
+    )
+
+
+def report_lines(answer: dict[str, Any]) -> list[str]:
+    unknown = answer["ending"] == "unknown"
+    lines = ["COULDN'T TELL which edit broke the agent" if unknown else f"CAUSE: {title(answer)}"]
     for number in answer["guilty"]:
         edit = answer["edits"][number - 1]
         lines.append(f"\n{edit['place']} (edit {number})")
