@@ -119,18 +119,16 @@ def read_report(db: Connection, link: str, user: UUID | None) -> dict[str, Any] 
     )
 
 
-# The new agent's runs. One that left the recording has no known result, so it is not judged.
-# An upload can claim any number, so they are kept in a range that can be shown.
+# How many percent of the new agent's runs were right, and of how many nobody knows it, because they
+# left the recording. Every case counts the same: unclear cases get more runs than clear ones, so
+# adding up all runs would make an agent look worse for failing less. Rounded so that 100 is exact.
 _RUNS = """cross join lateral (
-      select {} as passed, {} as judged, {} as unknown
+      select coalesce(floor(100 * avg(passed / runs)), 0)::int as "right",
+        coalesce(ceil(100 * avg("left" / runs)), 0)::int as unknown
       from jsonb_array_elements(data->'cases') as c,
         jsonb_to_record(c->'new') as new(runs numeric, passed numeric, "left" numeric)
-    ) as counted""".format(
-    *(
-        f"greatest(0, least(1000000, coalesce(sum({what}), 0)))::int"
-        for what in ("new.passed", 'new.runs - new."left"', 'new."left"')
-    )
-)
+      where runs > 0
+    ) as counted"""
 
 
 def list_projects(db: Connection, user: UUID, page: int) -> dict[str, Any]:
@@ -178,7 +176,7 @@ def list_reports(
         and (%(until)s::timestamptz is null or tested < %(until)s)"""
     items = _all(
         db,
-        f"""select link, visibility, verdict, tested, passed, judged, unknown
+        f"""select link, visibility, verdict, tested, "right", unknown
         {found.format(_RUNS)}
         order by tested desc, reports.created_at desc, reports.id
         limit %(page)s offset %(skip)s""",
@@ -191,7 +189,7 @@ def charts(db: Connection, user: UUID, project: UUID) -> dict[str, Any]:
     """The latest tests, oldest first, and the files that were proven guilty most often."""
     tests = _all(
         db,
-        f"""select tested, verdict, passed, judged, unknown
+        f"""select tested, verdict, "right", unknown
         from reports join projects on projects.id = project_id {_RUNS}
         where user_id = %s and project_id = %s
         order by tested desc, reports.created_at desc, reports.id limit %s""",

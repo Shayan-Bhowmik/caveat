@@ -27,6 +27,10 @@ const PROBLEMS: Record<Problem, { title: [string, string]; text: ReactNode }> = 
     title: ["Still", "asleep."],
     text: "The server works, but its database is paused or can’t be reached. Try again later.",
   },
+  unreadable: {
+    title: ["Can’t show", "this one."],
+    text: "The data of this report doesn’t fit together, so there is nothing we can show. Ask the person who sent the link to make the report again.",
+  },
   busy: {
     title: ["One", "moment."],
     text: "Too many requests came from your connection. Wait a minute, then try again.",
@@ -36,7 +40,8 @@ const PROBLEMS: Record<Problem, { title: [string, string]; text: ReactNode }> = 
 const WHO = {
   sample:
     "A real test of our sample agent, from the benchmark. This page is stored in the website.",
-  unlisted: "Anyone with this link can read this report.",
+  unlisted:
+    "A Caveat user uploaded this report. We didn’t check that the result is real. Anyone with this link can read it.",
   private: "This report is private. Only you can see it.",
 };
 
@@ -67,7 +72,7 @@ export function SharedReport({ id, sample }: { id: string; sample?: object }) {
 
   const shared = typeof found === "object" ? found : undefined;
   useEffect(() => {
-    if (shared) show(host.current!, shared.report).catch(() => setFound("server"));
+    if (shared) show(host.current!, shared.report).then((problem) => problem && setFound(problem));
   }, [shared]);
 
   if (shared)
@@ -95,7 +100,7 @@ export function SharedReport({ id, sample }: { id: string; sample?: object }) {
       </div>
       {problem && (
         <div className="row">
-          {found !== "missing" && (
+          {found !== "missing" && found !== "unreadable" && (
             <button
               className="btn"
               onClick={() => {

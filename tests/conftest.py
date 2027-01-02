@@ -38,8 +38,11 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(answer)
 
     def do_GET(self):
-        self.send_response(200)  # /health
+        answer = json.dumps({"build_info": self.server.build}).encode()  # /health and /props
+        self.send_response(200)
+        self.send_header("Content-Length", str(len(answer)))
         self.end_headers()
+        self.wfile.write(answer)
 
     def log_message(self, *arguments):
         pass
@@ -49,6 +52,7 @@ class Handler(BaseHTTPRequestHandler):
 def borrowed(monkeypatch):
     """Lends the made-up server, and remembers which models were asked for."""
     http = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    http.build = "b1-made-up"
     threading.Thread(target=http.serve_forever, args=(0.02,), daemon=True).start()
     asked = []
 
@@ -56,6 +60,8 @@ def borrowed(monkeypatch):
     def lend(root, model):
         asked.append(model)
         yield SimpleNamespace(url=f"http://127.0.0.1:{http.server_port}", runs_at_once=4)
+
+    lend.http = http
 
     monkeypatch.setattr(server, "borrowed", lend)
     yield asked

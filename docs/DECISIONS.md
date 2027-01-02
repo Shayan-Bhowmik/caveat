@@ -188,7 +188,7 @@ Earlier choices are in "Decisions so far" in `PLAN.md`.
 | 2 Jan 2027 | T20 | The report page is the same empty page for every link, and the browser gets the report from the API | Vercel never stores a report, and making one private works at once |
 | 2 Jan 2027 | T20 | `.caveat/` gets its own `.gitignore` | The token stays out of Git also in projects that were not made with `caveat init` |
 | 2 Jan 2027 | T21 | The dashboard shows one project at a time | A pass rate over different agents would mean nothing |
-| 2 Jan 2027 | T21 | Runs that left the recording are not part of the pass rate. Their number is shown, and a test with only such runs is a gap in the chart | Nobody knows if they were right. Counting them as right or wrong would be a guess |
+| 2 Jan 2027 | T21 | The pass rate is the average over the cases. Runs that left the recording are a part of their own in each column. This replaces adding up all runs with a known result | Unclear cases get up to 20 runs and clear ones 5. Added up, an agent that fails a case less often could look worse, and a test with many unknown runs could show 100% |
 | 2 Jan 2027 | T21 | Only files with an edit that was proven guilty count as blamed, once for each report | A suspect is not a result |
 | 2 Jan 2027 | T21 | The numbers are worked out from the stored reports at each request, not saved in columns | With at most 100 reports for each user this is fast enough, and the live database needs no change |
 | 2 Jan 2027 | T21 | `GET /reports` is replaced by lists for each project, in pages of 10 | Nothing used it, and it sent everything at once |
@@ -196,3 +196,7 @@ Earlier choices are in "Decisions so far" in `PLAN.md`.
 | 2 Jan 2027 | T21 | Making a report private happens at once. Sharing it again and deleting it ask first | Only the last two can expose or lose something. The old link works again after sharing, and the question says so |
 | 2 Jan 2027 | T21 | Messages on the dashboard float at the bottom of the screen | The buttons are far down the page. On the Account page, a message at the top was missed |
 | 2 Jan 2027 | T21 | The website stays as it is for Brave with Shields on | Shayan's choice. Switching Shields off for the site solves it |
+| 2 Jan 2027 | T21 | An agent can't start helper processes during a test, not even harmless ones | Caveat can't see what another process does. An agent that needs them can't be tested for now |
+| 2 Jan 2027 | T21 | A recording remembers the version of the model server, and another version is refused. Older recordings without it still work | Another version can give other replies to the same seed, and that would look like a broken agent |
+| 2 Jan 2027 | T21 | The API refuses reports whose numbers contradict each other. It can't tell whether a report is genuine, so the page says that nobody checked it | Anyone can edit a file before uploading it. Proof would need the test to run on our server |
+| 2 Jan 2027 | T21 | The website's security policy allows scripts inside the page itself | Next.js puts some into finished pages. Without them, every page would have to be made anew for each visit |

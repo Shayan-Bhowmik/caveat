@@ -291,7 +291,19 @@ def test_strange_filters_are_refused(client, people, query):
 def test_runs_without_a_known_result_are_not_counted_as_right_or_wrong(client, people):
     send(client, people[0], cases=[case(5), case(1, left=2)], verdict="unsure")
     for row in (charts(client, people[0])["tests"][0], history(client, people[0])["items"][0]):
-        assert (row["passed"], row["judged"], row["unknown"]) == (6, 8, 2)
+        assert (row["right"], row["unknown"]) == (60, 20)
+
+
+def test_an_agent_that_fails_less_never_looks_worse(client, people):
+    """Unclear cases get more runs, so adding up all runs would turn these two around."""
+    send(client, people[0], tested=on(1), cases=[*[case(5)] * 4, case(0)])
+    send(client, people[0], tested=on(2), cases=[*[case(5)] * 4, case(8, runs=20)])
+    assert [test["right"] for test in charts(client, people[0])["tests"]] == [80, 88]
+    # Never rounded up to 100, or down to nothing unknown.
+    send(client, people[0], tested=on(3), cases=[*[case(5)] * 9, case(19, runs=20)])
+    send(client, people[0], tested=on(4), cases=[*[case(5)] * 9, case(19, runs=20, left=1)])
+    found = charts(client, people[0])["tests"][2:]
+    assert [(test["right"], test["unknown"]) for test in found] == [(99, 0), (99, 1)]
 
 
 def test_the_chart_has_the_latest_tests_of_one_project_oldest_first(client, people, monkeypatch):
@@ -299,7 +311,7 @@ def test_the_chart_has_the_latest_tests_of_one_project_oldest_first(client, peop
     for day in (4, 1, 3, 2):
         send(client, people[0], tested=on(day), cases=[case(day)])
     send(client, people[0], agent="other", tested="2026-11-01T12:00:00Z")
-    assert [test["passed"] for test in charts(client, people[0])["tests"]] == [2, 3, 4]
+    assert [test["right"] for test in charts(client, people[0])["tests"]] == [40, 60, 80]
 
 
 def test_only_proven_edits_count_as_blamed(client, people):
@@ -319,13 +331,41 @@ def test_only_proven_edits_count_as_blamed(client, people):
     ]
 
 
-def test_absurd_numbers_in_an_upload_do_not_break_the_dashboard(client, people):
-    cases = [case(-(10**30), runs=10**30), case(10**30, left=5.0)]
-    for some in (cases, [], [case(0, runs=0)]):
+def test_tests_without_any_runs_do_not_break_the_dashboard(client, people):
+    for some in ([], [case(0, runs=0)]):
         send(client, people[0], cases=some)
-    for test in charts(client, people[0])["tests"]:
-        assert all(0 <= test[part] <= 1_000_000 for part in ("passed", "judged", "unknown"))
-    assert history(client, people[0])["total"] == 3
+    assert [(each["right"], each["unknown"]) for each in charts(client, people[0])["tests"]] == [
+        (0, 0),
+        (0, 0),
+    ]
+
+
+def mix(edits, **counts):
+    counts = {"runs": 5, "passed": 5, "left": 0, "broke_never": 0} | counts
+    return {"evidence": [{"mix": "a", "edits": edits, "counts": counts, "text": ""}]}
+
+
+@pytest.mark.parametrize(
+    ("changes", "problem"),
+    [
+        ({"cases": [case(30_000_000, runs=30_000_000)]}, "more than 1,000 runs"),
+        ({"cases": [case(9)]}, "don't add up"),
+        ({"cases": [case(4, left=2)]}, "don't add up"),
+        ({"cases": [case(-(10**30), runs=10**30)]}, "don't add up"),
+        ({"cases": [case(0) | {"old": case(9)["new"]}]}, "don't add up"),
+        (blamed([99], [], "a"), "an edit that isn't there"),
+        (blamed([0], [], "a"), "an edit that isn't there"),
+        (blamed([], [2], "a"), "an edit that isn't there"),
+        ({"blame": blamed([1], [], "a")["blame"] | mix([2])}, "an edit that isn't there"),
+        ({"blame": blamed([1], [], "a")["blame"] | mix([1], runs=2000)}, "more than 1,000 runs"),
+        ({"edits": blamed([1], [], "a", "b")["edits"][::-1]}, "not numbered from 1"),
+    ],
+)
+def test_a_report_that_contradicts_itself_is_refused(client, people, changes, problem):
+    base = blamed([1], [], "a") if "blame" in changes and "edits" not in changes else {}
+    answer = client.post("/reports", headers=people[0].upload, json=report(**(base | changes)))
+    assert answer.status_code == 422, answer.text
+    assert problem in answer.json()["detail"]
 
 
 # Users are kept apart

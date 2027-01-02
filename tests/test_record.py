@@ -271,6 +271,7 @@ def test_command(project, monkeypatch):
     monkeypatch.setenv("CAVEAT", str(project))
     state = SimpleNamespace(url="http://unused", runs_at_once=2)
     monkeypatch.setattr(server, "borrowed", lambda root, model: nullcontext(state))
+    monkeypatch.setattr(server, "build", lambda url: "b1")
     model = EveryRun(text_reply("ok"))
     monkeypatch.setattr(cli, "Model", lambda url: model)
 

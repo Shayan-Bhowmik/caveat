@@ -1,8 +1,8 @@
 """Stops an agent from reaching the outside world during a test, even without session.tools().
 
-It refuses the network, other programs, and changes to files outside the test's own folders. Python
-reports these actions before they happen. This catches mistakes. It can't hold back code that is
-written to get around it, or a library that does these things without Python.
+It refuses the network, other programs and processes, and changes to files outside the test's own
+folders. Python reports these actions before they happen. This catches mistakes. It can't hold back
+code that is written to get around it, or a library that does these things without Python.
 """
 
 import os
@@ -10,6 +10,7 @@ import socket
 import sys
 from collections.abc import Callable, Sequence
 from functools import wraps
+from multiprocessing.process import BaseProcess
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -17,6 +18,8 @@ from urllib.parse import urlsplit
 from caveat.settings import SettingsError
 
 NETWORK = {"socket.connect", "socket.getaddrinfo", "socket.sendto", "socket.sendmsg"}
+HELPER = "caveat.helper_process"
+PROCESSES = {HELPER, "_winapi.CreateProcess", "os.fork", "os.forkpty"}
 PROGRAMS = (
     "subprocess.Popen",
     "os.system",
@@ -52,6 +55,8 @@ def start(url: str | None, folders: Sequence[Path]) -> None:
             return None if _is_socketpair() else f"connect to {address}"
         if event.startswith(PROGRAMS):
             return f"start a program: {details[0]}"
+        if event in PROCESSES:
+            return "start a helper process, where Caveat can't see what it does"
         if event == "open":
             path, mode, flags = details
             writes = flags & WRITES or any(letter in (mode or "") for letter in "wax+")
@@ -73,7 +78,20 @@ def start(url: str | None, folders: Sequence[Path]) -> None:
             raise SettingsError(message)
 
     _report_asyncio()
+    _report_helpers()
     sys.addaudithook(watch)
+
+
+def _report_helpers() -> None:
+    """A process of multiprocessing starts without this guard. Not every system reports it."""
+    original = BaseProcess.start
+
+    @wraps(original)
+    def start(self: BaseProcess) -> None:
+        sys.audit(HELPER)
+        original(self)
+
+    BaseProcess.start = start
 
 
 def _report_asyncio() -> None:

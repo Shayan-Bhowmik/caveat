@@ -186,6 +186,18 @@ def borrowed(root: Path, model: str) -> Iterator[Running]:
             stop(root)
 
 
+def build(url: str) -> str:
+    """The version of the running server. Another one can give other replies to the same seed."""
+    try:
+        answer = httpx.get(f"{url}/props", timeout=10, trust_env=False)
+        return str(answer.raise_for_status().json()["build_info"])
+    except (httpx.HTTPError, ValueError, KeyError, TypeError) as error:
+        raise ServerError(
+            "The model server doesn't say which version it is. Run 'caveat model stop', then try "
+            "again"
+        ) from error
+
+
 def _port_in_use(port: int) -> bool:
     with socket.socket() as test:
         test.settimeout(1)

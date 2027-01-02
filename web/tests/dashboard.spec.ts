@@ -16,9 +16,8 @@ const reports = (days: number, id = 0) =>
     visibility: "unlisted",
     verdict: (["pass", "block", "unsure"] as Verdict[])[i % 3],
     tested: new Date(2026, 11, 28 - i, 12).toISOString(),
-    passed: i % 3 === 1 ? 10 : 25,
-    judged: 25,
-    unknown: i % 3 === 2 ? 2 : 0,
+    right: [100, 40, 90][i % 3],
+    unknown: i % 3 === 2 ? 10 : 0,
   }));
 
 /** Signs in and answers like the API, with its pages and filters. */
@@ -186,26 +185,38 @@ test("it shows the project that was tested last", async ({ page, baseURL }) => {
   await expect(page.getByText("24 of 100 reports used.")).toBeVisible();
   await expect(rows(page)).toHaveCount(10);
   await expect(rows(page).nth(1)).toContainText("Blocked");
-  await expect(rows(page).nth(1)).toContainText("10 of 25 runs right");
-  await expect(rows(page).nth(2)).toContainText("25 of 25 runs right, 2 unknown");
+  await expect(rows(page).nth(1)).toContainText("40% right");
+  await expect(rows(page).nth(2)).toContainText("90% right, 10% unknown");
   await expect(page.locator(".blamed li")).toHaveText([/prompt\.txt3 tests/, /<img.*1 test$/]);
-  await expect(page.locator(".key li")).toHaveText(["Blocked", "Unsure", "Passed"]);
-  // Twenty columns, and the blocked test has one of 10 in 25.
+  await expect(page.locator(".key li")).toHaveText([
+    "Blocked",
+    "Unsure",
+    "Passed",
+    "Result unknown",
+  ]);
+  // Twenty columns, and the blocked test has one of 40%.
   await expect(page.locator(".rate li")).toHaveCount(20);
-  await expect(page.locator(".rate li i").nth(18)).toHaveAttribute("style", "height: 40%;");
+  await expect(page.locator(".rate li").nth(18).locator("i")).toHaveAttribute(
+    "style",
+    "height: 40%;",
+  );
   await expect(page.locator(".shown")).toContainText("28 Dec 2026");
   await page.locator(".rate li").nth(18).click();
-  await expect(page.locator(".shown")).toContainText("27 Dec 2026 Blocked, 10 of 25 runs right");
+  await expect(page.locator(".shown")).toContainText("27 Dec 2026 Blocked, 40% right");
   await fitsEverywhere(page);
 });
 
-test("a test without a known result is a gap, not a zero", async ({ page, baseURL }) => {
+test("runs without a known result are drawn apart, not as right or wrong", async ({
+  page,
+  baseURL,
+}) => {
   const world = await pretend(page, baseURL!, { refund: 2 });
-  Object.assign(world.projects[0].reports[0], { passed: 0, judged: 0, unknown: 25 });
+  Object.assign(world.projects[0].reports[0], { right: 0, unknown: 100 });
   await page.goto("/dashboard");
   await expect(page.locator(".rate li")).toHaveCount(2);
-  await expect(page.locator(".rate li i")).toHaveCount(1);
-  await expect(page.locator(".shown")).toContainText("No run with a known result, 25 unknown");
+  await expect(page.locator(".rate li i")).toHaveCount(2);
+  await expect(page.locator(".rate li i.unknown")).toHaveAttribute("style", "height: 100%;");
+  await expect(page.locator(".shown")).toContainText("0% right, 100% unknown");
 });
 
 test("the history comes in pages and can be filtered", async ({ page, baseURL }) => {

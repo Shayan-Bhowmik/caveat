@@ -48,6 +48,7 @@ class Recording(BaseModel):
     tools: dict[str, str]
     patterns: list[str]
     replay_rules: int = 1  # Files from before this was saved don't have it.
+    server: str | None = None  # The version of the model server. None if it wasn't saved.
 
 
 @dataclass(frozen=True)
@@ -74,7 +75,9 @@ def _case_marks(cases: list[dict[str, Any]]) -> dict[str, str]:
     return marks
 
 
-def describe_recording(folder: Path, version: Version, root: Path) -> None:
+def describe_recording(
+    folder: Path, version: Version, root: Path, build: str | None = None
+) -> None:
     """Adds recording.json, which marks the recording as finished."""
     settings = version.settings
     recording = Recording(
@@ -85,6 +88,7 @@ def describe_recording(folder: Path, version: Version, root: Path) -> None:
         tools=settings.tools,
         patterns=settings.secrets.patterns,
         replay_rules=RULES,
+        server=build,
     )
     text = recording.model_dump_json(indent=1) + "\n"
     (folder / "recording.json").write_text(text, encoding="utf-8", newline="\n")
@@ -183,6 +187,12 @@ def add_runs(
     folder: Path, settings: Settings, side: Side, seeds: dict[str, list[int]], state: server.Running
 ) -> None:
     """Replays one side against the recording. `settings` are the ones that judge both sides."""
+    recorded = open_recording(folder).server
+    if recorded and (now := server.build(state.url)) != recorded:
+        raise SettingsError(
+            f"The model server is {now} now, but the recording was made with {recorded}. That "
+            f"alone can change the agent's replies. {AGAIN}"
+        )
     run_version(
         side.version,
         side.runs,

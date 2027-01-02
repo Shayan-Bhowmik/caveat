@@ -118,6 +118,7 @@ def record(
         check_imports(Path.cwd(), agent, load_agent(settings))
         with server.borrowed(root, settings.model.name) as state:
             model, seeds, at_once = Model(state.url), range(1, runs + 1), state.runs_at_once
+            build = server.build(state.url)
             typer.echo("Recording the agent ...")
             folder = record_runs(settings, model, seeds, at_once, allow_changes, _show_run)
             check_imports(Path.cwd(), agent)
@@ -137,7 +138,7 @@ def record(
             )
             replayed = load_runs(baseline)
             check_copy_works(live, replayed)
-            describe_recording(folder, agent, root)
+            describe_recording(folder, agent, root, build)
     except PROBLEMS as error:
         _fail(error)
     result = score(run for runs in replayed.values() for run in runs)

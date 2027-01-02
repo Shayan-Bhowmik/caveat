@@ -1,7 +1,7 @@
 import { API, ask, canSignIn } from "./account";
 
 export type Shared = { visibility: "unlisted" | "private" | "sample"; report: object };
-export type Problem = "missing" | "offline" | "server" | "database" | "busy";
+export type Problem = "missing" | "offline" | "server" | "database" | "busy" | "unreadable";
 
 const LINK = /^[\w-]{32,100}$/;
 
@@ -70,7 +70,7 @@ const LOOK = `.caveat-report {
 .caveat-report .logo { display: none; }`;
 
 /** In a shadow root, so that the styles of the site and of the viewer can't mix. */
-export async function show(host: HTMLElement, report: object) {
+export async function show(host: HTMLElement, report: object): Promise<Problem | undefined> {
   const root = host.shadowRoot ?? host.attachShadow({ mode: "open" });
   const style = document.createElement("link");
   style.rel = "stylesheet";
@@ -83,6 +83,14 @@ export async function show(host: HTMLElement, report: object) {
   look.textContent = LOOK;
   const target = document.createElement("div");
   root.replaceChildren(style, look, target);
-  await Promise.all([styled, loadViewer()]);
-  CaveatReport.render(target, report);
+  try {
+    await Promise.all([styled, loadViewer()]);
+  } catch {
+    return "server";
+  }
+  try {
+    CaveatReport.render(target, report);
+  } catch {
+    return "unreadable"; // An upload can hold anything that fits the format.
+  }
 }

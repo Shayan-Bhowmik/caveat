@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** T21 is built: the dashboard at `/dashboard`. It was tested with the real API and a temporary database on this PC, and not yet on the live site. T20 is done: Shayan shared a real report on the live site on 2 January 2027 and opened it in a private window and on a phone. Next, after the strict review of T21, is T22. The API is live at https://caveat-ukdx.onrender.com and the website at https://caveat-nine.vercel.app. Still open from T16 and T17: a test of the whole site on a phone, and one person who explains the site back. Version 0.0.1 is on PyPI as an early alpha, from before `blame` and `report`.
+**Now:** T21 is built: the dashboard at `/dashboard`. It was tested with the real API and a temporary database on this PC, and not yet on the live site. The strict review on 2 January 2027 found two serious and four smaller problems, and all six are fixed. T20 is done: Shayan shared a real report on the live site on 2 January 2027 and opened it in a private window and on a phone. Next is T22. The API is live at https://caveat-ukdx.onrender.com and the website at https://caveat-nine.vercel.app. Still open from T16 and T17: a test of the whole site on a phone, and one person who explains the site back. Version 0.0.1 is on PyPI as an early alpha, from before `blame` and `report`.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
@@ -25,7 +25,7 @@
 | T18 | API and database | 24 to 25 Jan | Done |
 | T19 | Login and tokens | 26 to 27 Jan | Built, login with the real services open |
 | T20 | Shareable reports | 28 Jan | Done |
-| T21 | Dashboard | 29 to 30 Jan | Built, use on the live site and strict review open |
+| T21 | Dashboard | 29 to 30 Jan | Built and reviewed, use on the live site open |
 | T22 | GitHub check and LangGraph | 31 Jan to 1 Feb | Not started |
 | T23 | Outside test | 2 to 3 Feb | Not started |
 | T24 | Launch | 4 to 6 Feb | Not started |
@@ -319,7 +319,21 @@ To run the website's tests, the site must be built with the two website settings
 
 ## Dashboard (T21)
 - `/dashboard` shows one project at a time, first the one that was tested last. A project is an agent's name
-- Pass rate: runs of the new agent that were right, of all its runs with a known result, for the last 20 tests. It says nothing about the old agent
+- Pass rate: how often the new agent was right, as the average over the cases, for the last 20 tests. Runs without a known result are drawn apart. It says nothing about the old agent
 - Most blamed files: in how many shared reports a file had an edit that was proven guilty. Suspects don't count
 - There is no new SQL. Everything is worked out from the stored reports when the page asks
 - The website and the API have to be deployed together. Until Render is ready, the dashboard shows an error
+
+## Strict review after T21
+Done on 2 January 2027. The published score was judged again from the saved runs and came out exactly the same. None of these problems touched it.
+
+| Problem | Fix |
+| --- | --- |
+| Serious: an agent could do something real in a helper process, where the guard didn't see it | No helper process may start during a test |
+| Serious: a report with absurd numbers could freeze a reader's tab | The API refuses it, and the viewer draws only a limited number of boxes |
+| The pass rate made an agent that fails less look worse | Every case counts the same, and unknown runs are drawn apart |
+| A made-up report looked checked | The page says that Caveat didn't check it |
+| Old and new agents could run on different versions of the model server | The recording remembers the version, and a test with another one stops |
+| No security headers on the website | A Content-Security-Policy and `nosniff` on every page |
+
+Still open for T24: the README is out of date, and about ten full accounts could fill the free database.

@@ -330,9 +330,12 @@
 
 **Why:** one report says what broke today. The history shows whether an agent gets worse, and which file is behind it again and again. It is also where the owner takes a report back.
 
-**What the checks found:** messages at the top of the page were out of sight when a button further down was used, so they now float at the bottom. Uploads may contain absurd numbers, and a test makes sure that they can't break the page.
+**What the checks found:** messages at the top of the page were out of sight when a button further down was used, so they now float at the bottom.
+
+**What the strict review found:** a helper process could do something real during a test, because the guard only watched the agent's own process. A report that claimed 30 million runs froze the reader's tab. And the pass rate could make the better agent look worse. All three are fixed, with tests that fail without the fix.
 
 **Interview questions**
 1. **How do you make sure that a user only sees their own projects?** The user's id comes from the checked login, never from the request, and is part of every query. Asking for somebody else's project gives the same empty answer as one that doesn't exist. Tests try it with a second user, and they fail if the check is taken out of a query.
 2. **Why are the lists loaded in pages, and how is a row neither skipped nor shown twice?** So that the answer stays small. The rows are sorted by date and then by two more columns, because two reports can have the same date. Without that, the database may order them differently each time. A delete in another tab can still move a row, which is fine for 100 reports.
 3. **The user clicks two filters quickly, and the first answer arrives last. What happens?** It is ignored. Every request knows whether the user has moved on, and a test delays the first answer on purpose.
+4. **Why is the pass rate an average over the cases, not over all runs?** Caveat runs an unclear case up to 20 times and a clear one 5 times. Added up, a case that is right 40% of the time weighs four times as much as one that always fails, so the better agent gets the lower number.

@@ -12,8 +12,7 @@ export type Verdict = "pass" | "block" | "unsure";
 export type Test = {
   tested: string;
   verdict: Verdict;
-  passed: number;
-  judged: number;
+  right: number; // In percent, like `unknown`. Every case counts the same.
   unknown: number;
 };
 type Report = Test & { link: string; visibility: "unlisted" | "private" };
@@ -29,9 +28,8 @@ export const day = (date: string) =>
   new Date(date).toLocaleDateString("en-GB", { dateStyle: "medium" });
 const time = (date: string) => new Date(date).toLocaleTimeString("en-GB", { timeStyle: "short" });
 export const many = (n: number, what: string) => `${n} ${what}${n === 1 ? "" : "s"}`;
-export const right = ({ passed, judged, unknown }: Test) =>
-  (judged ? `${passed} of ${many(judged, "run")} right` : "No run with a known result") +
-  (unknown ? `, ${unknown} unknown` : "");
+export const rate = ({ right, unknown }: Test) =>
+  `${right}% right` + (unknown ? `, ${unknown}% unknown` : "");
 
 /** The start of a day where the user is. */
 function midnight(date: string, later = 0) {
@@ -281,7 +279,7 @@ export function Dashboard() {
                           {day(report.tested)}, {time(report.tested)}
                         </h3>
                         <p className="quiet">
-                          {right(report)}
+                          {rate(report)}
                           {report.visibility === "private" && " · Private"}
                         </p>
                       </div>

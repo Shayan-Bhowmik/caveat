@@ -8,6 +8,7 @@ from typing import Any
 from jsonschema import Draft202012Validator
 
 LARGEST = 500_000  # Bytes. Reports of the sample agents have about 35,000.
+MOST_RUNS = 1_000  # Of one agent in one case. Caveat uses 20.
 
 # Made from the package by scripts/report_schema.py. Render only sees this folder.
 SCHEMA = json.loads(Path(__file__).with_name("report.schema.json").read_text(encoding="utf-8"))
@@ -32,7 +33,28 @@ def check(body: bytes) -> tuple[dict[str, Any], datetime]:
     report = _storable(report)
     if not 1 <= len(report["agent"].strip()) <= 200:
         raise BadReport("The name of the agent must have 1 to 200 characters")
+    if problem := _contradiction(report):
+        raise BadReport(f"This report contradicts itself: {problem}. Make it again with Caveat")
     return report, _tested(report["tested"])
+
+
+def _contradiction(report: dict[str, Any]) -> str | None:
+    """A page can't show these. The schema can't describe them."""
+    blame = report["blame"] or {"evidence": [], "guilty": [], "suspects": []}
+    counts = [case[side] for case in report["cases"] for side in ("old", "new")]
+    counts += [each["counts"] for each in blame["evidence"] if each["counts"]]
+    for each in counts:
+        if min(each.values()) < 0 or each["passed"] + each["left"] > each["runs"]:
+            return "the numbers of runs don't add up"
+        if each["runs"] > MOST_RUNS:
+            return f"one case has more than {MOST_RUNS:,} runs"
+    numbers = [edit["number"] for edit in report["edits"]]
+    if numbers != list(range(1, len(numbers) + 1)):
+        return "the edits are not numbered from 1"
+    named = [blame["guilty"], blame["suspects"], *(each["edits"] for each in blame["evidence"])]
+    if any(not 1 <= number <= len(numbers) for some in named for number in some):
+        return "blame names an edit that isn't there"
+    return None
 
 
 def _storable(value: Any) -> Any:

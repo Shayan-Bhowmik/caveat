@@ -7,6 +7,8 @@ const CaveatReport = (() => {
   const VERDICTS = { block: "Blocked", unsure: "Unsure", pass: "Passed" };
   const ORDER = ["block", "unsure", "pass"];
   const SHORT = 160; // Longer answers are folded.
+  const MOST_RUNS = 100; // Drawn as boxes for each side of a case.
+  const MOST_BOXES = 5000; // For the mixes. More could freeze the page, so only the numbers stay.
 
   const el = (tag, name, ...children) => {
     const node = document.createElement(tag);
@@ -100,8 +102,9 @@ const CaveatReport = (() => {
   }
 
   function evidence(blame, edits) {
+    const drawn = blame.evidence.length * edits.length <= MOST_BOXES ? edits : [];
     const row = (each) => {
-      const boxes = edits.map((edit) => {
+      const boxes = drawn.map((edit) => {
         const guilty = blame.guilty.includes(edit.number) ? "fault" : "in";
         return el("i", each.edits.includes(edit.number) ? guilty : "");
       });
@@ -141,8 +144,8 @@ const CaveatReport = (() => {
 
   function bars(name, counts) {
     const failed = counts.runs - counts.passed - counts.left;
-    const boxes = [["in", counts.passed], ["fault", failed], ["left", counts.left]]
-      .flatMap(([kind, count]) => Array.from({ length: count }, () => el("i", kind)));
+    const kinds = counts.runs > MOST_RUNS ? [] : [["in", counts.passed], ["fault", failed], ["left", counts.left]];
+    const boxes = kinds.flatMap(([kind, count]) => Array.from({ length: count }, () => el("i", kind)));
     return el("div", "rate", el("span", "mute", name), el("span", "boxes", boxes), el("span", "end", rate(counts)));
   }
 
@@ -192,7 +195,7 @@ const CaveatReport = (() => {
         el("span", "mute", `${found.old.passed}/${found.old.runs} before, ${found.new.passed}/${found.new.runs} now${found.new.left ? `, ${found.new.left} unknown` : ""}`),
         chip(found.verdict)),
       el("div", "body",
-        el("p", "", `${found.reason[0].toUpperCase()}${found.reason.slice(1)}.`),
+        el("p", "", `${found.reason.charAt(0).toUpperCase()}${found.reason.slice(1)}.`),
         bars("Before", found.old), bars("After", found.new),
         reasons("What went wrong", found.failures),
         reasons("Why runs left the recording", found.left_because),

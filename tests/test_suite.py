@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from caveat import cli, starter, versions
+from caveat import cli, server, starter, versions
 from caveat.replay import latest_recording, load_runs
 from caveat.settings import SettingsError
 from caveat.versions import fingerprint, git_version, open_version, working_version
@@ -275,6 +275,47 @@ def test_a_real_action_is_stopped_before_it_happens(project):
         assert result.exit_code == 3, result.output
         assert f"The agent tried to {found}" in result.output
         assert real.read_text() == "safe"
+
+
+@pytest.mark.parametrize("kind", ["multiprocessing", "concurrent.futures", "_winapi", "os.fork"])
+def test_a_real_action_in_a_helper_process_is_stopped(project, kind):
+    """The guard can't watch another process, so none may start."""
+    if (kind == "_winapi") != (sys.platform == "win32") and kind in ("_winapi", "os.fork"):
+        pytest.skip("not on this system")
+    real, agent = project / "demo" / "real.txt", project / "demo" / "agent.py"
+    (project / "demo" / "act.py").write_text(
+        f"def act():\n    open({real.as_posix()!r}, 'w').write('paid')\n"
+    )
+    action = {
+        "multiprocessing": "p = multiprocessing.get_context('spawn').Process(target=act); "
+        "p.start(); p.join()",
+        "concurrent.futures": "concurrent.futures.ProcessPoolExecutor(1).submit(act).result(20)",
+        "_winapi": "_winapi.CreateProcess(None, 'cmd /c exit', None, None, 0, 0, None, None, None)",
+        "os.fork": "os.fork() or os._exit(0)",
+    }[kind]
+    hidden = (
+        f"    from demo.act import act\n    import {kind.replace('os.fork', 'os')}\n"
+        f"    try:\n        {action}\n    except Exception:\n        pass\n"
+    )
+    working = agent.read_text(encoding="utf-8")
+    agent.write_text(working.replace("    tools = session", f"{hidden}    tools = session"))
+    result = caveat("test")
+    assert result.exit_code == 3, result.output
+    assert "The agent tried to start a helper process" in result.output
+    assert not real.exists()
+
+
+def test_a_recording_from_another_model_server_is_refused(project, borrowed):
+    """Otherwise the old agent's runs come from one server and the new agent's from another."""
+    server.borrowed.http.build = "b2-made-up"
+    result = caveat("test")
+    assert result.exit_code == 3
+    assert "is b2-made-up now, but the recording was made with b1-made-up" in " ".join(
+        result.output.split()
+    )
+    # Recordings from before this was saved can still be used.
+    edit(latest_recording("demo") / "recording.json", ',\n "server": "b1-made-up"', "")
+    assert caveat("test").exit_code == 0
 
 
 @pytest.fixture

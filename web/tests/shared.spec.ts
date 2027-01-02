@@ -47,6 +47,25 @@ async function accessible(page: Page) {
   );
 }
 
+test("every page tells the browser to load and show nothing from elsewhere", async ({
+  request,
+}) => {
+  for (const path of [
+    "/",
+    "/account",
+    "/dashboard",
+    "/r/sample",
+    `/r/${ID}`,
+    "/viewer/report.js",
+  ]) {
+    const headers = (await request.get(path)).headers();
+    const policy = headers["content-security-policy"];
+    expect(policy, path).toContain("frame-ancestors 'none'");
+    expect(policy, path).toContain("connect-src 'self' https://api.test https://supabase.test;");
+    expect(headers["x-content-type-options"], path).toBe("nosniff");
+  }
+});
+
 test("the sample report opens without asking the API", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/r/sample"); // Any request to another address would fail this test.
@@ -73,10 +92,34 @@ test.describe("reports from the API", () => {
     const asked = await pretend(page, baseURL!, [good(report)]);
     await page.goto(`/r/${ID}`);
     await expect(page.locator("h1")).toHaveText("Blocked");
-    await expect(page.getByText("Anyone with this link can read")).toBeVisible();
+    await expect(page.getByText("We didn’t check that the result is real.")).toBeVisible();
     await expect(page.getByText(SCRIPT).first()).toBeVisible();
     await expect(page.locator(".caveat-report img, .caveat-report script")).toHaveCount(0);
     expect(new Set(asked)).toEqual(new Set([`/reports/${ID}`]));
+  });
+
+  test("a report with absurd numbers can't freeze the page", async ({ page, baseURL }) => {
+    const report = structuredClone(sample);
+    Object.assign(report.cases[0].new, { runs: 30_000_000, passed: 30_000_000, left: 0 });
+    report.cases[0].reason = "";
+    const mix = report.blame.evidence[0];
+    report.blame.evidence = Array.from({ length: 3000 }, () => mix);
+    const edit = report.edits[0];
+    report.edits = Array.from({ length: 2000 }, (_, i) => ({ ...edit, number: i + 1 }));
+    await pretend(page, baseURL!, [good(report)]);
+    await page.goto(`/r/${ID}`);
+    await expect(page.locator("h1")).toHaveText("Blocked", { timeout: 8000 });
+    await expect(page.getByText("30000000 of 30000000 correct").first()).toBeAttached();
+    expect(await page.locator(".caveat-report .boxes i").count()).toBeLessThan(1000);
+  });
+
+  test("a report that can't be shown doesn't blame the server", async ({ page, baseURL }) => {
+    const blame = { ...sample.blame, guilty: [99] };
+    await pretend(page, baseURL!, [good({ ...sample, blame })]);
+    await page.goto(`/r/${ID}`);
+    await expect(page.locator("h1")).toContainText("Can’t show this one.");
+    await expect(page.getByRole("button", { name: "Try again" })).toHaveCount(0);
+    await accessible(page);
   });
 
   test("a sleeping server is explained and waited for", async ({ page, baseURL }) => {
