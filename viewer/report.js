@@ -188,7 +188,7 @@ const CaveatReport = (() => {
     const marked = found.first_difference ? found.first_difference.step : 0;
     const node = el("details", "case",
       el("summary", "",
-        el("span", "name", found.name),
+        el("h3", "name", found.name),
         el("span", "mute", `${found.old.passed}/${found.old.runs} before, ${found.new.passed}/${found.new.runs} now${found.new.left ? `, ${found.new.left} unknown` : ""}`),
         chip(found.verdict)),
       el("div", "body",

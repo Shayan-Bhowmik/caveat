@@ -3,7 +3,7 @@ import type { GoTrueClient, User } from "@supabase/auth-js";
 // All three are public. The site can't do more with them than any visitor.
 const SUPABASE = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_KEY;
-const API = process.env.NEXT_PUBLIC_API_URL ?? "https://caveat-ukdx.onrender.com";
+export const API = process.env.NEXT_PUBLIC_API_URL ?? "https://caveat-ukdx.onrender.com";
 
 export const canSignIn = !!SUPABASE && !!KEY;
 

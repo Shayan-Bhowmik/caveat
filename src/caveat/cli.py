@@ -12,9 +12,10 @@ from caveat import blame as blaming
 from caveat import doctor as pc
 from caveat import report as reporting
 from caveat import server, starter
+from caveat import share as sharing
 from caveat.lock import AGAIN, changes_since, lock_file, read_lock, write_lock
 from caveat.model import Model, ModelError
-from caveat.record import changes_message, load_agent
+from caveat.record import changes_message, load_agent, make_redactor
 from caveat.record import record as record_runs
 from caveat.replay import latest_recording, load_runs, score
 from caveat.runs import Run, RunFileError
@@ -36,7 +37,14 @@ from caveat.worker import run_version
 EXIT = {"pass": 0, "block": 1, "unsure": 2}  # 3 is an error.
 # A mistyped option normally exits with 2, which would look like Unsure. This is UsageError.
 typer.BadParameter.__base__.exit_code = 3
-PROBLEMS = (SettingsError, server.ServerError, ModelError, RunFileError, OSError)
+PROBLEMS = (
+    SettingsError,
+    server.ServerError,
+    ModelError,
+    RunFileError,
+    sharing.ShareError,
+    OSError,
+)
 Config = Annotated[Path, typer.Option(help="The settings file.")]
 
 app = typer.Typer(help="Find the edit that broke your AI agent.", no_args_is_help=True)
@@ -208,6 +216,54 @@ def report(config: Config = Path("caveat.toml")) -> None:
     except PROBLEMS as error:
         _fail(error)
     typer.echo(f"Saved to {page.resolve()}\nDouble-click it to open it. The data is in report.json")
+
+
+@app.command()
+def login() -> None:
+    """Save an upload token for `caveat share`. Nothing else needs it."""
+    typer.echo(f"Create an upload token at {sharing.SITE}/account and paste it here.")
+    try:
+        # A cancelled question normally exits with 1, which would look like Block.
+        file = sharing.save_token(typer.prompt("Token (stays hidden)", hide_input=True).strip())
+    except typer.Abort:
+        _fail(RuntimeError("Stopped. Nothing was saved"))
+    except PROBLEMS as error:
+        _fail(error)
+    typer.echo(f"Saved to {file}. Git ignores it. Next: caveat share")
+
+
+@app.command()
+def share(config: Config = Path("caveat.toml")) -> None:
+    """Upload the report of the last test and print its link. Asks first."""
+    try:
+        token = sharing.load_token()
+        now = working_version(config)
+        folder = latest_recording(now.settings.agent.name)
+        place = reporting.last_test(folder)
+        report = reporting.build(folder, place, now)
+        report = sharing.clean(report, make_redactor(now.settings))
+        body = sharing.body_of(report)
+        page = reporting.save(report, place)  # Exactly what would be uploaded.
+        typer.echo("This will be uploaded:")
+        for line in sharing.describe(report, len(body)):
+            typer.echo(f"  {line}")
+        typer.echo(
+            f"\nLook at it first: {page.resolve()}\n"
+            "Keys, passwords, emails and card numbers were removed again. Names, addresses and "
+            "other private text are still in it.\n"
+            "Anyone with the link can read it."
+        )
+        if not typer.confirm("Upload it?"):
+            typer.echo("Nothing was uploaded")
+            return
+        link = sharing.upload(body, token, typer.echo)
+    except typer.Abort:
+        _fail(RuntimeError("Stopped. Nothing was uploaded"))
+    except KeyboardInterrupt:
+        _fail(RuntimeError("Stopped. The report may have been uploaded already"))
+    except PROBLEMS as error:
+        _fail(error)
+    typer.echo(f"\n{link}")
 
 
 @app.command()

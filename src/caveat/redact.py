@@ -25,6 +25,7 @@ _PATTERNS = [
     ("key", r"\beyJ[\w-]{5,}\.[\w-]{5,}\.[\w-]*"),  # JSON Web Token
     ("key", r"\b(?:sk|pk|rk)[-_][\w-]{16,}"),  # OpenAI, Anthropic, Stripe
     ("key", r"\b(?:gh[pousr]_|github_pat_|glpat-|xox[a-z]-|hf_|npm_|pypi-|sbp_)[\w-]{10,}"),
+    ("key", r"\bcav_[\w-]{20,}"),  # Caveat's own upload tokens
     ("key", r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b"),  # Amazon
     ("key", r"\bAIza[\w-]{30,}"),  # Google
     ("key", r"(?i)(?<=\bbearer )[\w.~+/=-]{12,}"),

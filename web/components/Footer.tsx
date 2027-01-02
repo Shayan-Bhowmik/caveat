@@ -15,7 +15,7 @@ export function Footer() {
         <p>One change. Five helpers looking at it.</p>
       </div>
       <div>
-        <h3>Pages</h3>
+        <h2>Pages</h2>
         <ul>
           {PAGES.map(({ path, name }) => (
             <li key={path}>
@@ -26,10 +26,13 @@ export function Footer() {
       </div>
       <div className="plants">
         <img className="hill" src="/crew/hill.webp" alt="" loading="lazy" />
-        <h3>Project</h3>
+        <h2>Project</h2>
         <ul>
           <li>
             <a href={REPO}>GitHub</a>
+          </li>
+          <li>
+            <PageLink href="/r/sample">Sample report</PageLink>
           </li>
           <li>
             <a href="https://pypi.org/project/caveat/">PyPI</a>

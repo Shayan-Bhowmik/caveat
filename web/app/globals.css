@@ -1441,6 +1441,15 @@ pre {
   font: 400 13px/1.6 var(--mono);
 }
 
+/* A shared report. The report itself has the styles of the viewer */
+.shared a:not(.btn) {
+  text-decoration: underline;
+}
+.shared > .quiet {
+  max-width: 1120px; /* As wide as the report. */
+  margin: 0 auto 28px;
+}
+
 /* Account */
 .account [role="status"],
 .account [role="alert"] {
@@ -2240,9 +2249,10 @@ footer .plants .hill {
   width: 80%;
   transform: scaleX(-1);
 }
-footer h3 {
+footer h2 {
   font-size: 15px;
   font-weight: 500;
+  line-height: 1.25;
   color: var(--mute);
   letter-spacing: 0;
   margin-bottom: 10px;

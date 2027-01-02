@@ -32,6 +32,8 @@ from fastapi.testclient import TestClient
 from psycopg.conninfo import conninfo_to_dict
 from temp_postgres import fill, temp_postgres
 
+from caveat import share
+
 SCRIPT = "<script>alert(1)</script><img src=x onerror=alert(2)>"
 
 
@@ -541,6 +543,12 @@ def test_a_report_that_is_too_large_is_refused_even_without_its_size(client, peo
         answer = client.post("/reports", headers=people[0].upload, content=body)
         assert answer.status_code == 413
     assert count(db, "reports") == 0
+
+
+def test_the_tool_and_the_api_agree_on_the_limits():
+    assert share.LARGEST == uploads.LARGEST
+    assert share.SITE in service.SITES
+    assert share.TOKEN.fullmatch(store.PREFIX + "a" * 43)
 
 
 def test_characters_that_postgres_cannot_store_are_replaced(client, people):

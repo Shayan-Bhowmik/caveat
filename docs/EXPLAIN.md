@@ -305,3 +305,19 @@
 1. **Why isn't checking the signature enough?** A signed login stays valid until it expires, usually for an hour. Somebody who signs out or deletes the account expects it to end now. So the API also asks whether the session still exists. That costs one small database query for each private request.
 2. **What is the difference between a login and an upload token?** A login belongs to a person in a browser, ends by itself and can manage everything of that person. An upload token belongs to a script, has no end date and can only upload. If it leaks, nobody can read or delete reports with it, and the owner can remove it. The database only has its hash, so a stolen database contains no usable tokens.
 3. **How do you know that deleting an account leaves nothing behind?** Every row belongs to a user, and every user belongs to a login. The database itself deletes along this chain, in one step. A test fills two accounts, deletes one, and counts the rows in every table. It also checks that the old login and token no longer work.
+
+## T20: Shareable reports
+**What was built**
+- `caveat login` saves an upload token without showing it
+- `caveat share` removes secrets again, says what will be uploaded, asks, uploads and prints a link
+- A page on the website that opens such a link without a login, with a clear message when something is in the way
+- A sample report that is stored in the website, so it opens even when the server sleeps
+
+**Why:** the person who has to approve a change often doesn't have Caveat. A link is enough for them. But a report contains parts of prompts and of what the agent did, so nothing may leave the PC without a look and a yes.
+
+**What the checks found:** the secret filter didn't know Caveat's own upload tokens, so one in a prompt could have been shared. It does now. The headings of the report were also out of order for screen readers.
+
+**Interview questions**
+1. **How do you keep secrets out of a shared report?** They are removed when a run is saved, when the report is built and once more before the upload. The test plants seven kinds of secrets in a prompt, shares the report with a stand-in server and searches everything that arrived. The limit: a filter knows patterns, not meaning. A customer's name stays in, so the command says that and shows the file first.
+2. **What happens when the free server is asleep?** It needs about a minute. The command and the page keep asking a harmless question until it answers, and say what they are waiting for. They tell a sleeping server from a paused database, because the second one doesn't fix itself in a minute.
+3. **Someone uploads a report with a script in it. What does the reader see?** The script's text. The viewer never turns text into HTML, and a test opens such a report and checks that no image or script came out of it.

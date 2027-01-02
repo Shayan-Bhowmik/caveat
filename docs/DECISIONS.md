@@ -180,3 +180,10 @@ Earlier choices are in "Decisions so far" in `PLAN.md`.
 | 31 Dec 2026 | T19 | The login is kept in the browser's local storage | It is Supabase's usual way for a site without its own server. The risk is a foreign script on the page, so the site loads none from elsewhere |
 | 31 Dec 2026 | T19 | The settings page is called Account and is in the menu. The site has no share picture for it and asks search engines to skip it | A visitor who isn't signed in looks for an account, not for settings |
 | 31 Dec 2026 | T19 | Before the first request, the website asks `/health` until the API is awake, for up to 90 seconds | This can be repeated without harm. Repeating "create a token" could make two |
+| 2 Jan 2027 | T20 | A private report and a missing one get the same message on the website | The API gives the same answer on purpose, so that nobody can find out which links are real. The message names both reasons, and the owner can open a private report after signing in |
+| 2 Jan 2027 | T20 | `caveat share` builds the report again and saves it before it asks | What the user can look at is then exactly what is uploaded |
+| 2 Jan 2027 | T20 | The path of the user's own folder becomes `~` in a shared report | It often holds the person's name, and no secret pattern would find it |
+| 2 Jan 2027 | T20 | The upload is never repeated by itself, only the waiting for the server is | A second try after a broken connection could create the report twice |
+| 2 Jan 2027 | T20 | The website shows a report with the same viewer files, in a separate part of the page (shadow root) | One viewer for both places, and the styles of the site and of the report can't mix |
+| 2 Jan 2027 | T20 | The report page is the same empty page for every link, and the browser gets the report from the API | Vercel never stores a report, and making one private works at once |
+| 2 Jan 2027 | T20 | `.caveat/` gets its own `.gitignore` | The token stays out of Git also in projects that were not made with `caveat init` |

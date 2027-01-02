@@ -170,7 +170,7 @@ export function Account() {
               <h2>Upload tokens</h2>
               <p>
                 A token lets a computer upload reports to your account. It can’t read, change or
-                delete anything.
+                delete anything. To use it there, run <b>caveat login</b>, then <b>caveat share</b>.
               </p>
               {fresh && <CopyCommand command={fresh} />}
               <form onSubmit={create}>

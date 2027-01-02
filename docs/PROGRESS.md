@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** T19 is built: GitHub login, upload tokens and deleting an account. It was only tested with a pretend login server so far. The real login works after the manual steps in Supabase, GitHub, Render and Vercel. Next is T20, shareable reports. The API is live at https://caveat-ukdx.onrender.com and the website at https://caveat-nine.vercel.app. Still open from T16 and T17: a test on a phone, and one person who explains the site back. Version 0.0.1 is on PyPI as an early alpha, from before `blame` and `report`.
+**Now:** T20 is built: `caveat login`, `caveat share` and the page `/r/<id>`. It was tested with the real API and database on this PC, and not yet on the live site. Next is T21, the dashboard. The API is live at https://caveat-ukdx.onrender.com and the website at https://caveat-nine.vercel.app. Still open from T16 and T17: a test on a phone, and one person who explains the site back. Version 0.0.1 is on PyPI as an early alpha, from before `blame` and `report`.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
@@ -24,7 +24,7 @@
 | T17 | The other four pages | 22 to 23 Jan | Done, test with one person open |
 | T18 | API and database | 24 to 25 Jan | Done |
 | T19 | Login and tokens | 26 to 27 Jan | Built, login with the real services open |
-| T20 | Shareable reports | 28 Jan | Not started |
+| T20 | Shareable reports | 28 Jan | Built, share on the live site open |
 | T21 | Dashboard | 29 to 30 Jan | Not started |
 | T22 | GitHub check and LangGraph | 31 Jan to 1 Feb | Not started |
 | T23 | Outside test | 2 to 3 Feb | Not started |
@@ -208,14 +208,12 @@ Both Unsure results have one cause: the agent asked `check_path` about a path th
 - **For T15 and the website:** say next to the score that the tuning rule was not followed for Caveat's own limits, and why
 - **For T15:** all tests of one recording reuse the same old runs, so their results are not independent. The published range must allow for that
 - **Before T22:** the package can't download the model or llama.cpp. Only this repo's scripts can. A new user needs a way to do that within the 10 minutes in the PRD
-- **For T20:** a recording holds a copy of the agent's files. Upload only `report.json`, never that copy. The report still shows every edit and up to three lines around the guilty one, so the user should see that before sharing. An error message in it can also contain a folder name from the PC
 - **For T22:** when the GitHub Action exists, the "Decide" stage of the tour can say again that GitHub holds the merge. Now it only says that the check fails
 - **Before T24:** the README still says that nothing is ready and that accuracy is not measured. The Get started page sends people to the repo, so this should change with the launch or earlier
 - **With the next PyPI version:** the Get started page says what version 0.0.1 is missing. Change that text together with the release
-- **For T20 and T21:** if the website gets a new address, change `SITES` in `api/service.py` and the redirect list in Supabase
-- **For T20:** the Account page can already make upload tokens, but `caveat share` doesn't exist yet
-- **For T20:** a report can have at most 500,000 bytes, and a user at most 100 reports. `caveat share` should say so before it uploads
-- **For T20:** a report that was private and becomes unlisted again keeps its old link. Say so next to the switch
+- **For T21:** if the website gets a new address, change `SITES` in `api/service.py`, `SITE` in `src/caveat/share.py` and the redirect list in Supabase
+- **For T21:** the API can make a report private or delete it, but no page has a button for it yet
+- **For T21:** a report that was private and becomes unlisted again keeps its old link. Say so next to the switch
 - **Before T24:** 100 full-size reports are up to 50 MB, and the free database holds 500 MB. Real reports have about 35 KB. Look at the size before the launch
 - **After a change to a command of the tool:** push it, then run `python scripts/first_run.py` (about 12 minutes, uses the graphics card) and `python scripts/site_data.py`. A test fails if the page shows a command that was not run
 
@@ -313,3 +311,8 @@ The page is `/account` on the website. Its code is in `web/lib/account.ts` and `
 All three are public. `db/002_login.sql` must be run once in Supabase before the API is deployed. Without `SUPABASE_URL` the new API doesn't start, and Render keeps the old one running.
 
 To run the website's tests, the site must be built with the two website settings. Any values work, because the tests answer all requests themselves.
+
+## Sharing (T20)
+- `caveat login` saves the token in `.caveat/credentials` of the project. `CAVEAT_TOKEN` is used first if it is set
+- `caveat share` uploads only `report.json` of the last test. It rebuilds the report, removes secrets again, saves that version and asks
+- `/r/sample` is the change `multi_refund_half_when_late` from the final test. `python scripts/site_data.py` makes it, and copies the viewer to `web/public/viewer`. Run it after a change to `viewer/`; a test fails if the copies differ

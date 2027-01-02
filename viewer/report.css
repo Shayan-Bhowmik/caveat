@@ -77,7 +77,7 @@ body { margin: 0; background: #fff; }
 .caveat-report .cases { border-bottom: 1px solid var(--line); }
 .caveat-report .case { border-top: 1px solid var(--line); }
 .caveat-report .case > summary { display: flex; align-items: center; gap: 18px; padding: 15px 0; }
-.caveat-report .case > summary .name { flex: 1; font-weight: 500; font-size: 19px; letter-spacing: -.02em; }
+.caveat-report .case > summary .name { flex: 1; margin: 0; font-weight: 500; font-size: 19px; letter-spacing: -.02em; }
 .caveat-report .chip { border-radius: 8px; border: 1px solid var(--ink); padding: 4px 11px; font-weight: 500; font-size: 15px; }
 .caveat-report .chip.block { color: var(--red); border-color: var(--red); background: var(--redbg); }
 .caveat-report .chip.unsure { border-style: dashed; }

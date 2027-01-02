@@ -7,10 +7,13 @@ playground.json  the whole search for the guilty edit in three changes, with eve
 benchmark.json   all changes of the final test, from bench/results/score.json
 how.json         the verdict that Caveat's own code gives for every possible result
 agent.json       the file and the settings that connect the sample agent to Caveat
+sample.json      the report of the same change as product.json, for the page /r/sample
 first_run.json   what the commands of the Get started page printed, from scripts/first_run.py
 
 Verdicts and blame come from bench/results/. Steps and messages come from the saved runs, which are
 only on the PC where the test ran.
+
+It also copies the report viewer, because Vercel only sees the web folder.
 """
 
 import json
@@ -24,8 +27,10 @@ from caveat.checks import Checker, Result
 from caveat.edits import split
 from caveat.record import make_redactor
 from caveat.replay import load_runs
+from caveat.report import build
 from caveat.runs import Run
 from caveat.settings import load_cases
+from caveat.share import clean
 from caveat.verdict import LIMITS, chance_of_drop, judge
 from caveat.versions import open_version
 
@@ -36,6 +41,10 @@ CHANGE = "multi_refund_half_when_late"
 FINAL = ROOT / "runs" / "bench" / "final"
 RUNS = FINAL / "refund"
 # One change for each sample agent, and each time another kind of guilty edit.
+VIEWER = {
+    ROOT / "viewer" / name: ROOT / "web/public/viewer" / name
+    for name in ("report.js", "report.css")
+}
 PLAYED = ("multi_files_five_steps", "multi_calendar_longer_day", "multi_refund_refund_cap")
 CASES = 5  # Every sample agent is tested on five cases, which share the chance of a false block.
 AGENT = Path("agents") / "refund"
@@ -293,6 +302,12 @@ def first_run() -> dict[str, Any]:
     return load("bench/results/first_run.json")
 
 
+def sample() -> dict[str, Any]:
+    place = RUNS / f"test_{CHANGE}"
+    redactor = make_redactor(open_version(place / "version", AGENT / "caveat.toml").settings)
+    return clean(build(RUNS, place), redactor).model_dump(mode="json")
+
+
 def product() -> dict[str, Any]:
     found = published()
     return found | {"edits": edits(), "runs": saved_runs(found["case"], found["new"]["runs"])}
@@ -310,11 +325,15 @@ def playground() -> list[dict[str, Any]]:
 
 def main() -> None:
     DATA.mkdir(parents=True, exist_ok=True)
-    for make in (product, playground, benchmark, how, agent, first_run):
+    for make in (product, playground, benchmark, how, agent, first_run, sample):
         file = DATA / f"{make.__name__}.json"
         text = json.dumps(make(), indent=1, ensure_ascii=False) + "\n"
         file.write_text(text, encoding="utf-8", newline="\n")
         print(f"Saved to {file}")
+    for source, copy in VIEWER.items():
+        copy.parent.mkdir(exist_ok=True)
+        copy.write_bytes(source.read_bytes())
+        print(f"Saved to {copy}")
 
 
 if __name__ == "__main__":
