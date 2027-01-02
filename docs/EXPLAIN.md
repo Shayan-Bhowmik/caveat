@@ -339,3 +339,17 @@
 2. **Why are the lists loaded in pages, and how is a row neither skipped nor shown twice?** So that the answer stays small. The rows are sorted by date and then by two more columns, because two reports can have the same date. Without that, the database may order them differently each time. A delete in another tab can still move a row, which is fine for 100 reports.
 3. **The user clicks two filters quickly, and the first answer arrives last. What happens?** It is ignored. Every request knows whether the user has moved on, and a test delays the first answer on purpose.
 4. **Why is the pass rate an average over the cases, not over all runs?** Caveat runs an unclear case up to 20 times and a clear one 5 times. Added up, a case that is right 40% of the time weighs four times as much as one that always fails, so the better agent gets the lower number.
+
+## T22: GitHub check and LangGraph
+**What was built**
+- An action for GitHub that compares `caveat.lock` with the files of a pull request. It fails if something changed after the last test, or if that test wasn't a Pass. Its summary names the verdict and the guilty edit, and GitHub shows a note at the guilty line
+- An adapter that connects a LangGraph agent to Caveat, and a small example with it
+
+**Why:** a test only helps if nobody forgets it. GitHub has no graphics card for free, so it can't run the test again. But it can check that the test belongs to exactly this version of the files. And many agents are built with LangGraph, not in plain Python.
+
+**What the checks found:** LangGraph starts several tool calls at the same time, which would mix up the recorded order. So the adapter insists on one after another. A wrong setup first counted as a crash of the agent, which could have become a false Block. Now it stops the test with an explanation.
+
+**Interview questions**
+1. **Can somebody cheat this check?** Yes. The test runs on the developer's PC, and the lock is a text file that anyone can edit. It catches the honest mistake: changing a prompt and forgetting to test it. Every summary says so. Stopping cheating would need a server with a graphics card that runs the test itself.
+2. **Why does the action never run the agent?** It doesn't have to, and a pull request can come from a stranger. Comparing fingerprints of files is safe and takes seconds. It also uses the trigger that gives a stranger's pull request no secrets.
+3. **How does the adapter work without changing the agent?** LangGraph agents get their model and tools from outside. The adapter hands in a model and tools that look the same but go through Caveat's session. In a test, the answers then come from the recording or a fake, and the real tools are never called.
