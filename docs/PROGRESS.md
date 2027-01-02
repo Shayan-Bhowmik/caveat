@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** T20 is built: `caveat login`, `caveat share` and the page `/r/<id>`. It was tested with the real API and database on this PC, and not yet on the live site. Next is T21, the dashboard. The API is live at https://caveat-ukdx.onrender.com and the website at https://caveat-nine.vercel.app. Still open from T16 and T17: a test on a phone, and one person who explains the site back. Version 0.0.1 is on PyPI as an early alpha, from before `blame` and `report`.
+**Now:** T21 is built: the dashboard at `/dashboard`. It was tested with the real API and a temporary database on this PC, and not yet on the live site. T20 is done: Shayan shared a real report on the live site on 2 January 2027 and opened it in a private window and on a phone. Next, after the strict review of T21, is T22. The API is live at https://caveat-ukdx.onrender.com and the website at https://caveat-nine.vercel.app. Still open from T16 and T17: a test of the whole site on a phone, and one person who explains the site back. Version 0.0.1 is on PyPI as an early alpha, from before `blame` and `report`.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
@@ -24,8 +24,8 @@
 | T17 | The other four pages | 22 to 23 Jan | Done, test with one person open |
 | T18 | API and database | 24 to 25 Jan | Done |
 | T19 | Login and tokens | 26 to 27 Jan | Built, login with the real services open |
-| T20 | Shareable reports | 28 Jan | Built, share on the live site open |
-| T21 | Dashboard | 29 to 30 Jan | Not started |
+| T20 | Shareable reports | 28 Jan | Done |
+| T21 | Dashboard | 29 to 30 Jan | Built, use on the live site and strict review open |
 | T22 | GitHub check and LangGraph | 31 Jan to 1 Feb | Not started |
 | T23 | Outside test | 2 to 3 Feb | Not started |
 | T24 | Launch | 4 to 6 Feb | Not started |
@@ -211,9 +211,8 @@ Both Unsure results have one cause: the agent asked `check_path` about a path th
 - **For T22:** when the GitHub Action exists, the "Decide" stage of the tour can say again that GitHub holds the merge. Now it only says that the check fails
 - **Before T24:** the README still says that nothing is ready and that accuracy is not measured. The Get started page sends people to the repo, so this should change with the launch or earlier
 - **With the next PyPI version:** the Get started page says what version 0.0.1 is missing. Change that text together with the release
-- **For T21:** if the website gets a new address, change `SITES` in `api/service.py`, `SITE` in `src/caveat/share.py` and the redirect list in Supabase
-- **For T21:** the API can make a report private or delete it, but no page has a button for it yet
-- **For T21:** a report that was private and becomes unlisted again keeps its old link. Say so next to the switch
+- **Later:** if the website gets a new address, change `SITES` in `api/service.py`, `SITE` in `src/caveat/share.py` and the redirect list in Supabase
+- **Known limit:** Brave with Shields on blocks the website's requests to the API, so shared reports, the account and the dashboard don't load there. Shayan decided on 2 January 2027 to leave it
 - **Before T24:** 100 full-size reports are up to 50 MB, and the free database holds 500 MB. Real reports have about 35 KB. Look at the size before the launch
 - **After a change to a command of the tool:** push it, then run `python scripts/first_run.py` (about 12 minutes, uses the graphics card) and `python scripts/site_data.py`. A test fails if the page shows a command that was not run
 
@@ -294,7 +293,8 @@ The two download scripts found the models that were already on this PC. So their
 | `GET /health` | Everyone. Also says whether the database can be reached |
 | `POST /reports` | An upload token |
 | `GET /reports/{link}` | Everyone if unlisted, only the owner if private |
-| `GET /reports`, `PATCH` and `DELETE /reports/{link}` | The owner |
+| `PATCH` and `DELETE /reports/{link}` | The owner |
+| `GET /projects`, `GET /projects/{id}/reports`, `GET /projects/{id}/charts` | The owner. Lists have 10 rows a page |
 | `GET /tokens`, `POST /tokens`, `DELETE /tokens/{id}` | The owner. The token itself is only in the answer that creates it |
 | `DELETE /account` | The owner. Deletes the login and everything that belongs to it |
 
@@ -316,3 +316,10 @@ To run the website's tests, the site must be built with the two website settings
 - `caveat login` saves the token in `.caveat/credentials` of the project. `CAVEAT_TOKEN` is used first if it is set
 - `caveat share` uploads only `report.json` of the last test. It rebuilds the report, removes secrets again, saves that version and asks
 - `/r/sample` is the change `multi_refund_half_when_late` from the final test. `python scripts/site_data.py` makes it, and copies the viewer to `web/public/viewer`. Run it after a change to `viewer/`; a test fails if the copies differ
+
+## Dashboard (T21)
+- `/dashboard` shows one project at a time, first the one that was tested last. A project is an agent's name
+- Pass rate: runs of the new agent that were right, of all its runs with a known result, for the last 20 tests. It says nothing about the old agent
+- Most blamed files: in how many shared reports a file had an edit that was proven guilty. Suspects don't count
+- There is no new SQL. Everything is worked out from the stored reports when the page asks
+- The website and the API have to be deployed together. Until Render is ready, the dashboard shows an error

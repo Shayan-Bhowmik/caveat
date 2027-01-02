@@ -1,85 +1,49 @@
 "use client";
 
-import type { User } from "@supabase/auth-js";
-import { type FormEvent, useEffect, useRef, useState } from "react";
-import { ask, canSignIn, followLogin, signIn, signOut } from "@/lib/account";
+import { type FormEvent, useEffect, useState } from "react";
+import { ask, canSignIn, signIn, signOut } from "@/lib/account";
 import { CopyCommand } from "./CopyCommand";
 import { PageHead } from "./PageHead";
+import { PageLink } from "./PageLink";
+import { useAccount } from "./useAccount";
+import { useQuestion } from "./useQuestion";
 
 type Token = { id: string; name: string; created: string };
-type Question = { title: string; text: string; yes: string; action: () => Promise<void> };
 
 const day = (date: string) => new Date(date).toLocaleDateString("en-GB", { dateStyle: "long" });
 
 export function Account() {
-  const [user, setUser] = useState<User | null>(); // undefined: not known yet.
+  const { user, busy, problem, status, setNote, run } = useAccount();
+  const [confirm, question] = useQuestion(act);
   const [tokens, setTokens] = useState<Token[]>();
   const [fresh, setFresh] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [slow, setSlow] = useState(false);
-  const [note, setNote] = useState("");
-  const [problem, setProblem] = useState("");
-  const [question, setQuestion] = useState<Question>();
-  const dialog = useRef<HTMLDialogElement>(null);
-
-  async function run(action: () => Promise<void>) {
-    setBusy(true);
-    setNote("");
-    setProblem("");
-    try {
-      await action();
-    } catch (error) {
-      setProblem((error as Error).message);
-    }
-    setBusy(false);
-  }
 
   const load = async () => setTokens(await ask<Token[]>("GET", "/tokens"));
 
-  useEffect(() => {
-    if (!canSignIn) return;
-    return followLogin(
-      (user) => {
-        setUser(user);
-        if (user) return;
-        setTokens(undefined);
-        setFresh("");
-      },
-      (why) => {
-        setUser(null);
-        setProblem(why);
-      },
-    );
-  }, []);
+  /** Like run, but for what the user starts. The last message is old then. */
+  function act(action: () => Promise<void>) {
+    setNote("");
+    return run(action);
+  }
 
   const id = user?.id;
   useEffect(() => {
     if (id) run(load);
+    setTokens(undefined);
+    setFresh("");
   }, [id]);
-
-  useEffect(() => {
-    setSlow(false);
-    if (!busy) return;
-    const timer = setTimeout(() => setSlow(true), 4000);
-    return () => clearTimeout(timer);
-  }, [busy]);
 
   function create(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const name = new FormData(form).get("name");
-    run(async () => {
+    act(async () => {
       const { token } = await ask<{ token: string }>("POST", "/tokens", { name: name as string });
       setFresh(token);
       setNote("Your new token is ready. Copy it now, because it is never shown again.");
       form.reset();
       await load();
     });
-  }
-
-  function confirm(question: Question) {
-    setQuestion(question);
-    dialog.current?.showModal();
   }
 
   const remove = ({ id, name }: Token) =>
@@ -107,11 +71,6 @@ export function Account() {
       },
     });
 
-  const status = busy
-    ? slow
-      ? "The server is waking up. That can take about a minute."
-      : "One moment."
-    : note;
   const name = user?.user_metadata.user_name ?? user?.email;
 
   return (
@@ -131,14 +90,19 @@ export function Account() {
             <p className="quiet">Signing in needs JavaScript.</p>
           </noscript>
           {user === null && (
-            <button className="btn" disabled={busy} onClick={() => run(signIn)}>
+            <button className="btn" disabled={busy} onClick={() => act(signIn)}>
               Continue with GitHub
             </button>
           )}
           {user && (
-            <button className="btn alt" disabled={busy} onClick={() => run(signOut)}>
-              Sign out
-            </button>
+            <div className="row">
+              <PageLink className="btn" href="/dashboard">
+                See my reports
+              </PageLink>
+              <button className="btn alt" disabled={busy} onClick={() => act(signOut)}>
+                Sign out
+              </button>
+            </div>
           )}
         </PageHead>
         <p role="status">{status}</p>
@@ -193,7 +157,7 @@ export function Account() {
               </form>
               {tokens?.length === 0 && <p>You have no tokens yet.</p>}
               {!tokens && !busy && (
-                <button className="btn alt" onClick={() => run(load)}>
+                <button className="btn alt" onClick={() => act(load)}>
                   Load my tokens again
                 </button>
               )}
@@ -229,18 +193,7 @@ export function Account() {
         )}
       </section>
 
-      <dialog ref={dialog} aria-labelledby="question">
-        <form method="dialog">
-          <h2 id="question">{question?.title}</h2>
-          <p>{question?.text}</p>
-          <div className="row">
-            <button className="btn alt">Keep it</button>
-            <button className="btn" onClick={() => run(question!.action)}>
-              {question?.yes}
-            </button>
-          </div>
-        </form>
-      </dialog>
+      {question}
     </>
   );
 }

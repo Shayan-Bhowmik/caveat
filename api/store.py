@@ -16,9 +16,12 @@ from psycopg.types.json import Jsonb
 
 MOST_TOKENS = 20  # For each user.
 MOST_REPORTS = 100  # For each user. The free database holds 500 MB.
+PAGE = 10  # Rows in one answer of a list.
+CHARTED = 20  # The latest tests in the chart.
 PREFIX = "cav_"  # So that people and secret scanners recognise a token.
 
 Visibility = Literal["unlisted", "private"]
+Verdict = Literal["pass", "block", "unsure"]
 
 
 class TooManyReports(Exception):
@@ -116,15 +119,95 @@ def read_report(db: Connection, link: str, user: UUID | None) -> dict[str, Any] 
     )
 
 
-def list_reports(db: Connection, user: UUID) -> list[dict[str, Any]]:
-    return _all(
+# The new agent's runs. One that left the recording has no known result, so it is not judged.
+# An upload can claim any number, so they are kept in a range that can be shown.
+_RUNS = """cross join lateral (
+      select {} as passed, {} as judged, {} as unknown
+      from jsonb_array_elements(data->'cases') as c,
+        jsonb_to_record(c->'new') as new(runs numeric, passed numeric, "left" numeric)
+    ) as counted""".format(
+    *(
+        f"greatest(0, least(1000000, coalesce(sum({what}), 0)))::int"
+        for what in ("new.passed", 'new.runs - new."left"', 'new."left"')
+    )
+)
+
+
+def list_projects(db: Connection, user: UUID, page: int) -> dict[str, Any]:
+    """One page, the last tested first, and how much there is in total."""
+    total = _one(
         db,
-        """select link, projects.name as project, visibility, verdict, tested,
-        reports.created_at as created
-        from reports join projects on projects.id = project_id
-        where user_id = %s order by reports.created_at desc""",
+        """select count(distinct projects.id) as total, count(reports.id) as reports
+        from projects left join reports on project_id = projects.id where user_id = %s""",
         (user,),
     )
+    items = _all(
+        db,
+        """select projects.id, name, count(*) as reports, max(tested) as tested,
+        (array_agg(verdict order by tested desc, reports.created_at desc))[1] as verdict
+        from projects join reports on project_id = projects.id where user_id = %s
+        group by projects.id order by max(tested) desc, projects.id limit %s offset %s""",
+        (user, PAGE, (page - 1) * PAGE),
+    )
+    return {"items": items, **total, "most_reports": MOST_REPORTS}
+
+
+def list_reports(
+    db: Connection,
+    user: UUID,
+    project: UUID,
+    page: int,
+    verdict: Verdict | None = None,
+    since: datetime | None = None,
+    until: datetime | None = None,
+) -> dict[str, Any]:
+    """One page, the last tested first. `until` itself is not included."""
+    values = {
+        "user": user,
+        "project": project,
+        "verdict": verdict,
+        "since": since,
+        "until": until,
+        "page": PAGE,
+        "skip": (page - 1) * PAGE,
+    }
+    found = """from reports join projects on projects.id = project_id {}
+        where user_id = %(user)s and project_id = %(project)s
+        and (%(verdict)s::text is null or verdict = %(verdict)s)
+        and (%(since)s::timestamptz is null or tested >= %(since)s)
+        and (%(until)s::timestamptz is null or tested < %(until)s)"""
+    items = _all(
+        db,
+        f"""select link, visibility, verdict, tested, passed, judged, unknown
+        {found.format(_RUNS)}
+        order by tested desc, reports.created_at desc, reports.id
+        limit %(page)s offset %(skip)s""",
+        values,
+    )
+    return {"items": items, **_one(db, f"select count(*) as total {found.format('')}", values)}
+
+
+def charts(db: Connection, user: UUID, project: UUID) -> dict[str, Any]:
+    """The latest tests, oldest first, and the files that were proven guilty most often."""
+    tests = _all(
+        db,
+        f"""select tested, verdict, passed, judged, unknown
+        from reports join projects on projects.id = project_id {_RUNS}
+        where user_id = %s and project_id = %s
+        order by tested desc, reports.created_at desc, reports.id limit %s""",
+        (user, project, CHARTED),
+    )
+    blamed = _all(
+        db,
+        """select edit->>'file' as file, count(distinct reports.id) as tests
+        from reports join projects on projects.id = project_id,
+          jsonb_array_elements(data->'edits') as edit
+        where user_id = %s and project_id = %s
+        and data->'blame'->'guilty' @> (edit->'number')
+        group by file order by tests desc, file limit 5""",
+        (user, project),
+    )
+    return {"tests": tests[::-1], "blamed": blamed}
 
 
 def set_visibility(
@@ -156,11 +239,11 @@ def delete_report(db: Connection, link: str, user: UUID) -> bool:
     return deleted is not None
 
 
-def _one(db: Connection, query: str, values: tuple) -> dict[str, Any] | None:
+def _one(db: Connection, query: str, values: tuple | dict) -> dict[str, Any] | None:
     with db.cursor(row_factory=dict_row) as cursor:
         return cursor.execute(query, values).fetchone()
 
 
-def _all(db: Connection, query: str, values: tuple) -> list[dict[str, Any]]:
+def _all(db: Connection, query: str, values: tuple | dict) -> list[dict[str, Any]]:
     with db.cursor(row_factory=dict_row) as cursor:
         return cursor.execute(query, values).fetchall()

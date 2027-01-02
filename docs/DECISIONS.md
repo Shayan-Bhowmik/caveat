@@ -187,3 +187,12 @@ Earlier choices are in "Decisions so far" in `PLAN.md`.
 | 2 Jan 2027 | T20 | The website shows a report with the same viewer files, in a separate part of the page (shadow root) | One viewer for both places, and the styles of the site and of the report can't mix |
 | 2 Jan 2027 | T20 | The report page is the same empty page for every link, and the browser gets the report from the API | Vercel never stores a report, and making one private works at once |
 | 2 Jan 2027 | T20 | `.caveat/` gets its own `.gitignore` | The token stays out of Git also in projects that were not made with `caveat init` |
+| 2 Jan 2027 | T21 | The dashboard shows one project at a time | A pass rate over different agents would mean nothing |
+| 2 Jan 2027 | T21 | Runs that left the recording are not part of the pass rate. Their number is shown, and a test with only such runs is a gap in the chart | Nobody knows if they were right. Counting them as right or wrong would be a guess |
+| 2 Jan 2027 | T21 | Only files with an edit that was proven guilty count as blamed, once for each report | A suspect is not a result |
+| 2 Jan 2027 | T21 | The numbers are worked out from the stored reports at each request, not saved in columns | With at most 100 reports for each user this is fast enough, and the live database needs no change |
+| 2 Jan 2027 | T21 | `GET /reports` is replaced by lists for each project, in pages of 10 | Nothing used it, and it sent everything at once |
+| 2 Jan 2027 | T21 | The project of somebody else looks like an empty one | Nobody can find out which projects exist |
+| 2 Jan 2027 | T21 | Making a report private happens at once. Sharing it again and deleting it ask first | Only the last two can expose or lose something. The old link works again after sharing, and the question says so |
+| 2 Jan 2027 | T21 | Messages on the dashboard float at the bottom of the screen | The buttons are far down the page. On the Account page, a message at the top was missed |
+| 2 Jan 2027 | T21 | The website stays as it is for Brave with Shields on | Shayan's choice. Switching Shields off for the site solves it |

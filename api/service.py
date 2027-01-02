@@ -19,14 +19,14 @@ import login
 import psycopg
 import store
 import uploads
-from fastapi import APIRouter, Depends, FastAPI, HTTPException, Path, Request, Response
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Path, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from psycopg import Connection
 from psycopg.conninfo import conninfo_to_dict, make_conninfo
 from psycopg_pool import ConnectionPool
-from pydantic import BaseModel, ConfigDict, StringConstraints
+from pydantic import AwareDatetime, BaseModel, ConfigDict, StringConstraints
 
 WAIT = 10  # Seconds for a free connection to the database.
 
@@ -212,6 +212,7 @@ def not_found() -> HTTPException:
 
 Link = Annotated[str, Path(pattern="^[A-Za-z0-9_-]{32,100}$")]
 Owner = Annotated[UUID, Depends(owner)]
+Page = Annotated[int, Query(ge=1, le=1000)]
 router = APIRouter(dependencies=[Depends(slow_down)])
 
 
@@ -231,9 +232,28 @@ def upload(
     return {"link": link, "visibility": "unlisted"}
 
 
-@router.get("/reports")
-def list_own(user: Owner, db: Database) -> list[dict[str, Any]]:
-    return store.list_reports(db, user)
+@router.get("/projects")
+def list_projects(user: Owner, db: Database, page: Page = 1) -> dict[str, Any]:
+    return store.list_projects(db, user, page)
+
+
+# A project of somebody else looks empty, like one that doesn't exist.
+@router.get("/projects/{project}/reports")
+def list_reports(
+    project: UUID,
+    user: Owner,
+    db: Database,
+    page: Page = 1,
+    verdict: store.Verdict | None = None,
+    since: AwareDatetime | None = None,
+    until: AwareDatetime | None = None,
+) -> dict[str, Any]:
+    return store.list_reports(db, user, project, page, verdict, since, until)
+
+
+@router.get("/projects/{project}/charts")
+def charts(project: UUID, user: Owner, db: Database) -> dict[str, Any]:
+    return store.charts(db, user, project)
 
 
 @router.get("/reports/{link}")

@@ -144,6 +144,21 @@ def send(client, person, **changes):
     return answer.json()["link"]
 
 
+def projects(client, person, **query):
+    answer = client.get("/projects", headers=person.login, params=query)
+    assert answer.status_code == 200, answer.text
+    return answer.json()
+
+
+def history(client, person, project=None, **query):
+    """Of the person's last tested project, if no other is given."""
+    project = project or projects(client, person)["items"][0]["id"]
+    place = f"/projects/{project}/reports"
+    answer = client.get(place, headers=person.login, params=query)
+    assert answer.status_code == 200, answer.text
+    return answer.json()
+
+
 def count(db, table):
     return db.execute(f"select count(*) from {table}").fetchone()[0]
 
@@ -168,12 +183,16 @@ def test_links_are_long_and_never_the_same(client, people):
 def test_the_owner_can_list_hide_and_delete(client, people, db):
     ana = people[0]
     first, second = send(client, ana), send(client, ana, agent="calendar", verdict="block")
-    listed = client.get("/reports", headers=ana.login).json()
-    assert [(each["link"], each["project"], each["verdict"]) for each in listed] == [
-        (second, "calendar", "block"),
-        (first, "refund", "pass"),
-    ]
-    assert datetime.fromisoformat(listed[0]["tested"]) == datetime(2026, 12, 30, 11, tzinfo=UTC)
+    listed = {
+        each["name"]: history(client, ana, each["id"])["items"][0]
+        for each in projects(client, ana)["items"]
+    }
+    assert {name: each["link"] for name, each in listed.items()} == {
+        "calendar": second,
+        "refund": first,
+    }
+    tested = datetime.fromisoformat(listed["refund"]["tested"])
+    assert tested == datetime(2026, 12, 30, 11, tzinfo=UTC)
     changed = client.patch(f"/reports/{first}", headers=ana.login, json={"visibility": "private"})
     assert changed.json() == {"link": first, "visibility": "private"}
     assert client.get(f"/reports/{first}").status_code == 404
@@ -183,12 +202,138 @@ def test_the_owner_can_list_hide_and_delete(client, people, db):
     assert (count(db, "reports"), count(db, "projects")) == (1, 1)  # No empty project is left.
 
 
+# The dashboard
+
+
+def charts(client, person, project=None):
+    project = project or projects(client, person)["items"][0]["id"]
+    answer = client.get(f"/projects/{project}/charts", headers=person.login)
+    assert answer.status_code == 200, answer.text
+    return answer.json()
+
+
+def case(passed, runs=5, left=0):
+    counts = {"runs": runs, "passed": passed, "left": left, "broke_never": 0}
+    return report()["cases"][0] | {"new": counts}
+
+
+def blamed(guilty, suspects, *files):
+    edit = {"line": 1, "kind": "prompt", "before": "a", "after": "b", "around": []}
+    edits = [edit | {"number": i, "file": file} for i, file in enumerate(files, 1)]
+    ending = "one" if guilty else "unknown"
+    blame = {"case": "in_time", "ending": ending, "reason": "", "need_each_other": False}
+    blame |= {"evidence": [], "other_cases": [], "runs": 1, "budget": 150}
+    blame |= {"guilty": guilty, "suspects": suspects}
+    return {"verdict": "block", "edits": edits, "blame": blame}
+
+
+def on(day):
+    return f"2026-12-{day:02}T12:00:00Z"
+
+
+def test_lists_come_in_pages_without_gaps_or_repeats(client, people):
+    ana = people[0]
+    # Two share each moment, so the order needs more than the date.
+    sent = {send(client, ana, tested=on(1 + number // 2)) for number in range(23)}
+    pages = [history(client, ana, page=page) for page in (1, 2, 3, 4)]
+    assert [len(page["items"]) for page in pages] == [10, 10, 3, 0]
+    assert {page["total"] for page in pages} == {23}
+    shown = [each for page in pages for each in page["items"]]
+    assert len(shown) == 23 and {each["link"] for each in shown} == sent
+    assert [each["tested"] for each in shown] == sorted(
+        (each["tested"] for each in shown), reverse=True
+    )
+
+
+def test_projects_come_in_pages_with_their_last_result(client, people):
+    ana = people[0]
+    for number in range(12):
+        send(client, ana, agent=f"agent {number}", tested=on(1 + number))
+    send(client, ana, agent="agent 0", tested=on(28), verdict="block")
+    first, second = projects(client, ana), projects(client, ana, page=2)
+    assert (len(first["items"]), len(second["items"])) == (10, 2)
+    assert (first["total"], first["reports"]) == (12, 13)
+    top = first["items"][0]
+    assert (top["name"], top["reports"], top["verdict"]) == ("agent 0", 2, "block")
+    assert [each["name"] for each in second["items"]] == ["agent 2", "agent 1"]
+
+
+def test_reports_are_filtered_by_verdict_and_date(client, people):
+    ana = people[0]
+    links = {}
+    for day, verdict in ((1, "pass"), (2, "block"), (3, "unsure"), (4, "block")):
+        links[day] = send(client, ana, tested=on(day), verdict=verdict)
+
+    def found(**query):
+        answer = history(client, ana, **query)
+        assert answer["total"] == len(answer["items"])
+        return [each["link"] for each in answer["items"]]
+
+    assert found(verdict="block") == [links[4], links[2]]
+    assert found(verdict="unsure") == [links[3]]
+    assert found(since=on(2), until=on(4)) == [links[3], links[2]]  # The end is not included.
+    assert found(since=on(3), verdict="pass") == []
+    # The same moment, written for India.
+    assert found(since="2026-12-04T17:30:00+05:30") == [links[4]]
+
+
+@pytest.mark.parametrize(
+    "query",
+    ["page=0", "page=1001", "page=x", "verdict=fine", "since=yesterday", "since=2026-12-01T00:00"],
+)
+def test_strange_filters_are_refused(client, people, query):
+    send(client, people[0])
+    project = projects(client, people[0])["items"][0]["id"]
+    answer = client.get(f"/projects/{project}/reports?{query}", headers=people[0].login)
+    assert answer.status_code == 422 and isinstance(answer.json()["detail"], str)
+
+
+def test_runs_without_a_known_result_are_not_counted_as_right_or_wrong(client, people):
+    send(client, people[0], cases=[case(5), case(1, left=2)], verdict="unsure")
+    for row in (charts(client, people[0])["tests"][0], history(client, people[0])["items"][0]):
+        assert (row["passed"], row["judged"], row["unknown"]) == (6, 8, 2)
+
+
+def test_the_chart_has_the_latest_tests_of_one_project_oldest_first(client, people, monkeypatch):
+    monkeypatch.setattr(store, "CHARTED", 3)
+    for day in (4, 1, 3, 2):
+        send(client, people[0], tested=on(day), cases=[case(day)])
+    send(client, people[0], agent="other", tested="2026-11-01T12:00:00Z")
+    assert [test["passed"] for test in charts(client, people[0])["tests"]] == [2, 3, 4]
+
+
+def test_only_proven_edits_count_as_blamed(client, people):
+    ana = people[0]
+
+    def blame(*some):
+        send(client, ana, **blamed(*some))
+
+    blame([1, 2], [], "prompt.txt", "prompt.txt", "tools.py")  # One test, so it counts once.
+    blame([2], [], "agent.py", "prompt.txt")
+    blame([1], [], "tools.py")
+    blame([], [1], "agent.py")  # Only suspected.
+    send(client, ana)  # Blame was not run.
+    assert charts(client, ana)["blamed"] == [
+        {"file": "prompt.txt", "tests": 2},
+        {"file": "tools.py", "tests": 1},
+    ]
+
+
+def test_absurd_numbers_in_an_upload_do_not_break_the_dashboard(client, people):
+    cases = [case(-(10**30), runs=10**30), case(10**30, left=5.0)]
+    for some in (cases, [], [case(0, runs=0)]):
+        send(client, people[0], cases=some)
+    for test in charts(client, people[0])["tests"]:
+        assert all(0 <= test[part] <= 1_000_000 for part in ("passed", "judged", "unknown"))
+    assert history(client, people[0])["total"] == 3
+
+
 # Users are kept apart
 
 
 def test_another_user_cannot_read_list_change_or_delete(client, people, db):
     ana, ben = people
-    link = send(client, ana)
+    link = send(client, ana, **blamed([1], [], "prompt.txt"))
     client.patch(f"/reports/{link}", headers=ana.login, json={"visibility": "private"})
     missing = client.get(f"/reports/{'x' * 43}", headers=ben.login)
     attempts = [
@@ -198,7 +343,12 @@ def test_another_user_cannot_read_list_change_or_delete(client, people, db):
     ]
     for answer in attempts:  # Ben can't even find out that it exists.
         assert (answer.status_code, answer.json()) == (404, missing.json())
-    assert client.get("/reports", headers=ben.login).json() == []
+    project = projects(client, ana)["items"][0]["id"]
+    assert charts(client, ana, project)["blamed"] and charts(client, ana, project)["tests"]
+    nothing = (projects(client, ben), history(client, ben, project), charts(client, ben, project))
+    assert nothing[0] == {"items": [], "total": 0, "reports": 0, "most_reports": 100}
+    assert nothing[1:] == (history(client, ben, uuid4()), charts(client, ben, uuid4()))
+    assert nothing[1:] == ({"items": [], "total": 0}, {"tests": [], "blamed": []})
     assert db.execute("select link, visibility from reports").fetchall() == [(link, "private")]
 
 
@@ -216,14 +366,14 @@ def test_same_agent_name_means_two_projects_for_two_users(client, people, db):
     send(client, ana)
     send(client, ben)
     assert count(db, "projects") == 2
-    assert len(client.get("/reports", headers=ben.login).json()) == 1
+    assert projects(client, ben)["reports"] == history(client, ben)["total"] == 1
 
 
 def test_without_a_login_every_private_route_refuses(client, people):
     link = send(client, people[0])
     for extra in ({}, people[0].upload):  # An upload token can only upload.
         change = {"visibility": "private"}
-        assert client.get("/reports", headers=extra).status_code == 401
+        assert client.get("/projects", headers=extra).status_code == 401
         assert client.patch(f"/reports/{link}", headers=extra, json=change).status_code == 401
         assert client.delete(f"/reports/{link}", headers=extra).status_code == 401
 
@@ -239,7 +389,9 @@ def test_an_upload_token_cannot_read_a_private_report(client, people):
 
 
 PRIVATE = [
-    ("GET", "/reports"),
+    ("GET", "/projects"),
+    ("GET", f"/projects/{uuid4()}/reports"),
+    ("GET", f"/projects/{uuid4()}/charts"),
     ("PATCH", f"/reports/{'x' * 43}"),
     ("DELETE", f"/reports/{'x' * 43}"),
     ("GET", "/tokens"),

@@ -321,3 +321,18 @@
 1. **How do you keep secrets out of a shared report?** They are removed when a run is saved, when the report is built and once more before the upload. The test plants seven kinds of secrets in a prompt, shares the report with a stand-in server and searches everything that arrived. The limit: a filter knows patterns, not meaning. A customer's name stays in, so the command says that and shows the file first.
 2. **What happens when the free server is asleep?** It needs about a minute. The command and the page keep asking a harmless question until it answers, and say what they are waiting for. They tell a sleeping server from a paused database, because the second one doesn't fix itself in a minute.
 3. **Someone uploads a report with a script in it. What does the reader see?** The script's text. The viewer never turns text into HTML, and a test opens such a report and checks that no image or script came out of it.
+
+## T21: Dashboard
+**What was built**
+- A page with the user's projects. For each one: the pass rate of its last tests, the files that were blamed most often, and the history with filters for result and date
+- Actions for each report: open, copy the link, make private, share again, delete
+- Three steps for somebody who has no report yet, and clear messages while loading, when nothing matches and when something fails
+
+**Why:** one report says what broke today. The history shows whether an agent gets worse, and which file is behind it again and again. It is also where the owner takes a report back.
+
+**What the checks found:** messages at the top of the page were out of sight when a button further down was used, so they now float at the bottom. Uploads may contain absurd numbers, and a test makes sure that they can't break the page.
+
+**Interview questions**
+1. **How do you make sure that a user only sees their own projects?** The user's id comes from the checked login, never from the request, and is part of every query. Asking for somebody else's project gives the same empty answer as one that doesn't exist. Tests try it with a second user, and they fail if the check is taken out of a query.
+2. **Why are the lists loaded in pages, and how is a row neither skipped nor shown twice?** So that the answer stays small. The rows are sorted by date and then by two more columns, because two reports can have the same date. Without that, the database may order them differently each time. A delete in another tab can still move a row, which is fine for 100 reports.
+3. **The user clicks two filters quickly, and the first answer arrives last. What happens?** It is ignored. Every request knows whether the user has moved on, and a test delays the first answer on purpose.

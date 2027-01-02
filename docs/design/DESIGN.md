@@ -49,6 +49,10 @@ The models are in `web/lib/characters.ts`. The page shows pictures of them from 
 - Same head and grey cards as Get started. The only new parts are a text field, a list with underlined "Remove" buttons and a white question box
 - Problems are written in the fault red, in words
 
+## Dashboard
+- Same head, grey cards and round filter buttons as the other pages. New are the project cards, the column chart, the list with underlined actions and a white message that floats at the bottom
+- Passed is black, blocked is red and unsure is an empty outline, always with the word. Black instead of green, so that it can be told from red without seeing colours
+
 ## Shared reports
 - The viewer keeps its own quiet layout, with the site's font and bold headlines. It sits in one white card between the menu and the footer
 
