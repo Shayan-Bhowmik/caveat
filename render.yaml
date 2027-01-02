@@ -15,3 +15,5 @@ services:
         value: 3.12.16
       - key: DATABASE_URL
         sync: false # Asked for on Render. Never written here.
+      - key: SUPABASE_URL
+        sync: false

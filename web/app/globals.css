@@ -1441,6 +1441,94 @@ pre {
   font: 400 13px/1.6 var(--mono);
 }
 
+/* Account */
+.account [role="status"],
+.account [role="alert"] {
+  font-size: 19px;
+  font-weight: 600;
+}
+.account :is([role="status"], [role="alert"]):not(:empty) {
+  margin-bottom: 20px;
+}
+.account [role="alert"] {
+  color: var(--red);
+}
+.account .needs {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+.account .needs a {
+  text-decoration: underline;
+}
+.account .duo {
+  margin-top: 0;
+  align-items: start;
+}
+.account .cell h2 {
+  margin-bottom: 12px;
+  font-size: clamp(30px, 3.2vw, 46px);
+}
+.account .cell > :is(.btn, .cmd, form) {
+  margin-top: 24px;
+}
+.account .cmd {
+  text-align: left;
+  padding-block: 12px;
+}
+.account label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.account input {
+  flex: 1 1 200px;
+  min-height: 56px;
+  padding: 0 22px;
+  border: 1px solid #85868b;
+  border-radius: 28px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+.tokens {
+  margin-top: 24px;
+}
+.tokens li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.tokens h3 {
+  overflow-wrap: anywhere;
+}
+.tokens button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+dialog {
+  width: min(560px, calc(100vw - 32px));
+  padding: clamp(24px, 4vw, 44px);
+  border: 0;
+  border-radius: 38px;
+  background: var(--panel);
+  color: inherit;
+}
+dialog::backdrop {
+  background: #1d1d1d99;
+}
+dialog h2 {
+  font-size: clamp(32px, 5vw, 52px);
+}
+dialog p {
+  margin: 16px 0 28px;
+  overflow-wrap: anywhere;
+}
+
 /* How it works: five cards that stack up while scrolling */
 .layers {
   display: grid;

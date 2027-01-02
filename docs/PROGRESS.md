@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** T18 is built: the database tables and the API for shared reports. It is live at https://caveat-ukdx.onrender.com, with its database on Supabase. Next is T19, login and tokens. The website is live at https://caveat-nine.vercel.app. Still open from T16 and T17: a test on a phone, and one person who explains the site back. Version 0.0.1 is on PyPI as an early alpha, from before `blame` and `report`.
+**Now:** T19 is built: GitHub login, upload tokens and deleting an account. It was only tested with a pretend login server so far. The real login works after the manual steps in Supabase, GitHub, Render and Vercel. Next is T20, shareable reports. The API is live at https://caveat-ukdx.onrender.com and the website at https://caveat-nine.vercel.app. Still open from T16 and T17: a test on a phone, and one person who explains the site back. Version 0.0.1 is on PyPI as an early alpha, from before `blame` and `report`.
 
 | Ticket | Work | Planned | Status |
 | --- | --- | --- | --- |
@@ -23,7 +23,7 @@
 | T16 | Website base and Product page | 20 to 21 Jan | Done, phone test open |
 | T17 | The other four pages | 22 to 23 Jan | Done, test with one person open |
 | T18 | API and database | 24 to 25 Jan | Done |
-| T19 | Login and tokens | 26 to 27 Jan | Not started |
+| T19 | Login and tokens | 26 to 27 Jan | Built, login with the real services open |
 | T20 | Shareable reports | 28 Jan | Not started |
 | T21 | Dashboard | 29 to 30 Jan | Not started |
 | T22 | GitHub check and LangGraph | 31 Jan to 1 Feb | Not started |
@@ -212,8 +212,8 @@ Both Unsure results have one cause: the agent asked `check_path` about a path th
 - **For T22:** when the GitHub Action exists, the "Decide" stage of the tour can say again that GitHub holds the merge. Now it only says that the check fails
 - **Before T24:** the README still says that nothing is ready and that accuracy is not measured. The Get started page sends people to the repo, so this should change with the launch or earlier
 - **With the next PyPI version:** the Get started page says what version 0.0.1 is missing. Change that text together with the release
-- **For T19:** `login()` in `api/service.py` is the only place that says who is signed in. It always says "nobody" until T19 checks the Supabase login there. A new user also needs a row in `users`. `store.new_token` already makes upload tokens
-- **For T19:** the API doesn't allow requests from the website in a browser yet (CORS). Allow only the site's own address
+- **For T20 and T21:** if the website gets a new address, change `SITES` in `api/service.py` and the redirect list in Supabase
+- **For T20:** the Account page can already make upload tokens, but `caveat share` doesn't exist yet
 - **For T20:** a report can have at most 500,000 bytes, and a user at most 100 reports. `caveat share` should say so before it uploads
 - **For T20:** a report that was private and becomes unlisted again keeps its old link. Say so next to the switch
 - **Before T24:** 100 full-size reports are up to 50 MB, and the free database holds 500 MB. Real reports have about 35 KB. Look at the size before the launch
@@ -296,6 +296,20 @@ The two download scripts found the models that were already on this PC. So their
 | `GET /health` | Everyone. Also says whether the database can be reached |
 | `POST /reports` | An upload token |
 | `GET /reports/{link}` | Everyone if unlisted, only the owner if private |
-| `GET /reports`, `PATCH` and `DELETE /reports/{link}` | The owner. Refused for everyone until T19 |
+| `GET /reports`, `PATCH` and `DELETE /reports/{link}` | The owner |
+| `GET /tokens`, `POST /tokens`, `DELETE /tokens/{id}` | The owner. The token itself is only in the answer that creates it |
+| `DELETE /account` | The owner. Deletes the login and everything that belongs to it |
 
-Limits: 120 requests a minute for each address, 30 uploads an hour for each user.
+Limits: 120 requests a minute for each address, 30 uploads an hour, 100 reports and 20 tokens for each user.
+
+## Login (T19)
+The page is `/account` on the website. Its code is in `web/lib/account.ts` and `web/components/Account.tsx`, and the API's check is in `api/login.py`.
+
+| Setting | Where |
+| --- | --- |
+| `SUPABASE_URL` | Render, and `.env` for `python scripts/run_api.py --real` |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_KEY` | Vercel, and `web/.env.local` for `npm run dev` |
+
+All three are public. `db/002_login.sql` must be run once in Supabase before the API is deployed. Without `SUPABASE_URL` the new API doesn't start, and Render keeps the old one running.
+
+To run the website's tests, the site must be built with the two website settings. Any values work, because the tests answer all requests themselves.

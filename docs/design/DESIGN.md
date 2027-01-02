@@ -45,6 +45,10 @@ The models are in `web/lib/characters.ts`. The page shows pictures of them from 
 - Headlines: weight 750, letter spacing -0.055em, up to 136 px. The closing headline is in capitals and fills the width
 - Buttons look like sewn-on patches, with a dashed seam
 
+## Account page
+- Same head and grey cards as Get started. The only new parts are a text field, a list with underlined "Remove" buttons and a white question box
+- Problems are written in the fault red, in words
+
 ## Motion
 - The helpers sway, blink, lean towards the cursor and introduce themselves. They don't turn or hop. Their speech bubbles open over the leaves, on a phone in the free space above them, and never cover text
 - Cards and helpers come up while scrolling. Small movements may bounce a little

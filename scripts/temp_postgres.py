@@ -14,8 +14,31 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
+import psycopg
+
 INSTALL = "pip install --no-deps pixeltable-pgserver==0.7.2"
-TABLES = Path(__file__).resolve().parents[1] / "db" / "001_start.sql"
+TABLES = sorted((Path(__file__).resolve().parents[1] / "db").glob("*.sql"))
+
+# What Supabase already has: roles that get rights on every new table, and the logins.
+LIKE_SUPABASE = """
+create role anon; create role authenticated; create role service_role;
+alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
+create schema auth;
+create table auth.users (id uuid primary key);
+create table auth.sessions (
+  id uuid primary key,
+  user_id uuid not null references auth.users on delete cascade,
+  not_after timestamptz
+);
+"""
+
+
+def fill(url: str) -> None:
+    """Makes an empty database look like ours on Supabase."""
+    with psycopg.connect(url) as db:
+        db.execute(LIKE_SUPABASE)
+        for file in TABLES:
+            db.execute(file.read_text(encoding="utf-8"))
 
 
 def _programs() -> Path:

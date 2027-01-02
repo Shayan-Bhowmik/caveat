@@ -13,7 +13,7 @@ from uuid import uuid4
 
 import psycopg
 import uvicorn
-from temp_postgres import TABLES, temp_postgres
+from temp_postgres import fill, temp_postgres
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "api"))
@@ -34,12 +34,13 @@ def practice() -> None:
         raise SystemExit("There is no report to try yet. Run: python scripts/sample_reports.py")
     print("Starting a temporary database. Everything in it is deleted when you stop.")
     with temp_postgres() as url:
+        fill(url)
         with psycopg.connect(url) as db:
-            db.execute(TABLES.read_text(encoding="utf-8"))
             user = uuid4()
-            db.execute("insert into users (id) values (%s)", (user,))
+            db.execute("insert into auth.users (id) values (%s)", (user,))
             token = store.new_token(db, user, "practice")
         os.environ["DATABASE_URL"] = url
+        os.environ["SUPABASE_URL"] = "http://127.0.0.1:1"  # Nobody can sign in here.
         print(
             f"\nUpload a report, in a second window:\n\n"
             f'  curl.exe -H "Authorization: Bearer {token}" -H "Content-Type: application/json" '

@@ -14,6 +14,7 @@ from psycopg import Connection
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
+MOST_TOKENS = 20  # For each user.
 MOST_REPORTS = 100  # For each user. The free database holds 500 MB.
 PREFIX = "cav_"  # So that people and secret scanners recognise a token.
 
@@ -24,13 +25,49 @@ class TooManyReports(Exception):
     pass
 
 
+class TooManyTokens(Exception):
+    pass
+
+
+def session_exists(db: Connection, user: UUID, session: UUID) -> bool:
+    """Supabase removes a session at sign-out, and all of them with the account."""
+    query = """select from auth.sessions where id = %s and user_id = %s
+        and (not_after is null or not_after > now())"""
+    return db.execute(query, (session, user)).rowcount > 0
+
+
+def delete_account(db: Connection, user: UUID) -> None:
+    """Deletes the login. Its sessions, tokens, projects and reports go with it, see db/."""
+    db.execute("delete from auth.users where id = %s", (user,))
+
+
 def new_token(db: Connection, user: UUID, name: str) -> str:
     """The only time that the token itself can be seen."""
+    # The first token adds the user. Until then, nothing is saved about them.
+    db.execute("insert into users (id) values (%s) on conflict do nothing", (user,))
+    _lock(db, user)
+    count = "select count(*) from tokens where user_id = %s"
+    if db.execute(count, (user,)).fetchone()[0] >= MOST_TOKENS:
+        raise TooManyTokens
     token = PREFIX + secrets.token_urlsafe(32)
     db.execute(
         "insert into tokens (user_id, name, hash) values (%s, %s, %s)", (user, name, _hash(token))
     )
     return token
+
+
+def list_tokens(db: Connection, user: UUID) -> list[dict[str, Any]]:
+    return _all(
+        db,
+        """select id, name, created_at as created from tokens
+        where user_id = %s order by created_at desc""",
+        (user,),
+    )
+
+
+def delete_token(db: Connection, token: UUID, user: UUID) -> bool:
+    query = "delete from tokens where id = %s and user_id = %s"
+    return db.execute(query, (token, user)).rowcount > 0
 
 
 def _hash(token: str) -> bytes:
@@ -65,7 +102,7 @@ def save_report(db: Connection, user: UUID, report: dict[str, Any], tested: date
 
 
 def _lock(db: Connection, user: UUID) -> None:
-    """One change at a time for each user, so that two uploads at once can't pass the limit."""
+    """One change at a time for each user, so that two at once can't pass a limit."""
     db.execute("select from users where id = %s for update", (user,))
 
 
@@ -80,14 +117,14 @@ def read_report(db: Connection, link: str, user: UUID | None) -> dict[str, Any] 
 
 
 def list_reports(db: Connection, user: UUID) -> list[dict[str, Any]]:
-    with db.cursor(row_factory=dict_row) as cursor:
-        return cursor.execute(
-            """select link, projects.name as project, visibility, verdict, tested,
-            reports.created_at as created
-            from reports join projects on projects.id = project_id
-            where user_id = %s order by reports.created_at desc""",
-            (user,),
-        ).fetchall()
+    return _all(
+        db,
+        """select link, projects.name as project, visibility, verdict, tested,
+        reports.created_at as created
+        from reports join projects on projects.id = project_id
+        where user_id = %s order by reports.created_at desc""",
+        (user,),
+    )
 
 
 def set_visibility(
@@ -122,3 +159,8 @@ def delete_report(db: Connection, link: str, user: UUID) -> bool:
 def _one(db: Connection, query: str, values: tuple) -> dict[str, Any] | None:
     with db.cursor(row_factory=dict_row) as cursor:
         return cursor.execute(query, values).fetchone()
+
+
+def _all(db: Connection, query: str, values: tuple) -> list[dict[str, Any]]:
+    with db.cursor(row_factory=dict_row) as cursor:
+        return cursor.execute(query, values).fetchall()

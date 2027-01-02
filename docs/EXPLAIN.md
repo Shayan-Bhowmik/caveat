@@ -288,3 +288,20 @@
 1. **How do you make sure that one user can't touch another user's reports?** Every query that belongs to a user has the user's id in it, so a forgotten check afterwards can't leak anything. The tests let a second user try to read, list, change and delete a private report, on a real Postgres. The answer is always the same "not found" as for a link that doesn't exist.
 2. **The API checks everything. Why Row Level Security as well?** Supabase also offers the tables directly over the web, with a public key. The API never sees those requests. With Row Level Security on and no rule that allows something, that way is closed. I also take away the rights of the public roles. The limit: the API's own database login is above these rules, so a mistake in the API is not caught by them.
 3. **What happens if somebody uploads a script?** An upload must be JSON and fit the exact format of a report, so a web page is refused. A script inside a text, such as the agent's name, is kept as text. It is sent back as JSON with a header that forbids the browser to guess another type, and the viewer only ever shows it as text.
+
+## T19: Login and tokens
+**What was built**
+- "Continue with GitHub", through Supabase. It asks for the profile and the email address only
+- An Account page: create, name and remove upload tokens, sign out, and delete the account with everything in it
+- The API's check of every login, and tests that try to get in with forged, expired and ended ones
+
+**Why:** people should be able to manage their reports without a new password. The API can't just believe the website, because anybody can send it a request. So it checks every login itself.
+
+**How a login is checked:** Supabase signs each login with a private key, like a seal. The API has the public key, which can check the seal but can't make one. The API also checks that the login is meant for this project and hasn't expired. Then it looks up in the database whether the session still exists.
+
+**What the checks found:** a token name with half an emoji in it crashed the API, because the error message tried to send it back. Now the answer says what is wrong without repeating what was sent.
+
+**Interview questions**
+1. **Why isn't checking the signature enough?** A signed login stays valid until it expires, usually for an hour. Somebody who signs out or deletes the account expects it to end now. So the API also asks whether the session still exists. That costs one small database query for each private request.
+2. **What is the difference between a login and an upload token?** A login belongs to a person in a browser, ends by itself and can manage everything of that person. An upload token belongs to a script, has no end date and can only upload. If it leaks, nobody can read or delete reports with it, and the owner can remove it. The database only has its hash, so a stolen database contains no usable tokens.
+3. **How do you know that deleting an account leaves nothing behind?** Every row belongs to a user, and every user belongs to a login. The database itself deletes along this chain, in one step. A test fills two accounts, deletes one, and counts the rows in every table. It also checks that the old login and token no longer work.

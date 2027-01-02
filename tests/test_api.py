@@ -1,34 +1,38 @@
-"""The API against a real Postgres: a temporary one, or the empty one in TEST_DATABASE_URL."""
+"""The API against a real Postgres: a temporary one, or the empty one in TEST_DATABASE_URL.
 
+Logins are really signed and checked. Only the server that signs them is a stand-in.
+"""
+
+import base64
 import hashlib
+import hmac
 import json
 import os
+import time
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from datetime import UTC, datetime
 from threading import Barrier
 from types import SimpleNamespace
-from uuid import UUID, uuid4
+from uuid import uuid4
 
 import pytest
 
 pytest.importorskip("fastapi", reason="pip install -r api/requirements-local.txt")
 
+import jwt
+import login
 import psycopg
 import service
 import store
 import uploads
-from fastapi import Request
+from cryptography.hazmat.primitives.asymmetric import ec
+from fake_supabase import fake_supabase
 from fastapi.testclient import TestClient
 from psycopg.conninfo import conninfo_to_dict
-from temp_postgres import TABLES, temp_postgres
+from temp_postgres import fill, temp_postgres
 
 SCRIPT = "<script>alert(1)</script><img src=x onerror=alert(2)>"
-# Supabase has these roles, and gives them rights on every new table.
-LIKE_SUPABASE = """
-create role anon; create role authenticated; create role service_role;
-alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
-"""
 
 
 @pytest.fixture(scope="module")
@@ -40,44 +44,45 @@ def url():
     else:
         started = temp_postgres()
     with started as url:
-        with psycopg.connect(url) as db:
-            db.execute(LIKE_SUPABASE + TABLES.read_text(encoding="utf-8"))
+        fill(url)
         yield url
+
+
+@pytest.fixture(scope="module")
+def supabase():
+    with fake_supabase() as supabase:
+        yield supabase
 
 
 @pytest.fixture
 def db(url):
     with psycopg.connect(url, autocommit=True) as db:
-        db.execute("truncate users cascade")
+        db.execute("delete from auth.users")
         yield db
 
 
-def signed_in(request: Request) -> UUID | None:
-    """Stands in for the login of T19."""
-    user = request.headers.get("x-test-user")
-    return UUID(user) if user else None
-
-
 @pytest.fixture
-def client(url, db, monkeypatch):
+def client(url, db, supabase, monkeypatch):
     monkeypatch.setenv("DATABASE_URL", url)
     monkeypatch.setattr(service, "requests_of_address", service.RateLimit(10_000, 60))
     monkeypatch.setattr(service, "uploads_of_user", service.RateLimit(10_000, 60))
-    monkeypatch.setitem(service.app.dependency_overrides, service.login, signed_in)
+    monkeypatch.setenv("SUPABASE_URL", supabase.url)
     with TestClient(service.app, raise_server_exceptions=False) as client:
         yield client
 
 
 @pytest.fixture
-def people(db):
+def people(db, supabase):
     def person(name):
-        user = uuid4()
-        db.execute("insert into users (id) values (%s)", (user,))
+        user, session = uuid4(), uuid4()
+        db.execute("insert into auth.users (id) values (%s)", (user,))
+        db.execute("insert into auth.sessions (id, user_id) values (%s, %s)", (session, user))
         token = store.new_token(db, user, name)
         return SimpleNamespace(
             id=user,
+            session=session,
             token=token,
-            login={"x-test-user": str(user)},
+            login={"Authorization": f"Bearer {supabase.sign(user, session)}"},
             upload={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
         )
 
@@ -225,13 +230,173 @@ def test_an_upload_token_cannot_read_a_private_report(client, people):
     ana = people[0]
     link = send(client, ana)
     client.patch(f"/reports/{link}", headers=ana.login, json={"visibility": "private"})
-    assert client.get(f"/reports/{link}", headers=ana.upload).status_code == 404
+    assert client.get(f"/reports/{link}", headers=ana.upload).status_code == 401
 
 
-def test_until_t19_nobody_is_signed_in(client, people):
-    del service.app.dependency_overrides[service.login]
-    assert service.login() is None
-    assert client.get("/reports", headers=people[0].login).status_code == 401
+# Logins
+
+
+PRIVATE = [
+    ("GET", "/reports"),
+    ("PATCH", f"/reports/{'x' * 43}"),
+    ("DELETE", f"/reports/{'x' * 43}"),
+    ("GET", "/tokens"),
+    ("POST", "/tokens"),
+    ("DELETE", f"/tokens/{uuid4()}"),
+    ("DELETE", "/account"),
+]
+
+
+def refused_everywhere(client, headers):
+    """True if no private route lets it in. The body is right, so only the login can be wrong."""
+    bodies = {"PATCH": {"visibility": "private"}, "POST": {"name": "laptop"}}
+    answers = [
+        client.request(method, path, headers=headers, json=bodies.get(method))
+        for method, path in PRIVATE
+    ]
+    return {answer.status_code for answer in answers} == {401}
+
+
+def test_the_list_of_private_routes_is_complete():
+    open_to_all = {("GET", "/health"), ("POST", "/reports"), ("GET", "/reports/{link}")}
+    routes = {
+        (method, route.path) for route in service.router.routes for method in route.methods
+    } | {("GET", "/health")}
+    assert len(routes - open_to_all) == len(PRIVATE)
+
+
+def test_a_real_login_is_let_in(client, people):
+    assert client.get("/tokens", headers=people[0].login).status_code == 200
+
+
+def signed_with_password(claims, password):
+    """By hand, because the library refuses to make such a login."""
+    head = base64.urlsafe_b64encode(b'{"alg":"HS256","kid":"one","typ":"JWT"}').decode()
+    text = f"{head.rstrip('=')}.{claims}"
+    signature = hmac.digest(password.encode(), text.encode(), "sha256")
+    return f"{text}.{base64.urlsafe_b64encode(signature).decode().rstrip('=')}"
+
+
+def forged(supabase, ana, ben):
+    """Logins that must not work, each with its reason."""
+    stranger = ec.generate_private_key(ec.SECP256R1())
+    good = supabase.sign(ana.id, ana.session)
+    head, claims, signature = good.split(".")
+    other_claims = supabase.sign(ben.id, ben.session).split(".")[1]
+    public = json.dumps(supabase.public["keys"][0])
+    sign = lambda **changes: supabase.sign(ana.id, ana.session, **changes)  # noqa: E731
+    return {
+        "signed by somebody else": sign(key=stranger),
+        "signed with an unknown key": sign(key=stranger, kid="two"),
+        "claims of somebody else": f"{head}.{other_claims}.{signature}",
+        "no signature": f"{head}.{claims}.",
+        "says it needs no signature": jwt.encode(
+            jwt.decode(good, options={"verify_signature": False}),
+            None,
+            algorithm="none",
+            headers={"kid": "one"},
+        ),
+        "public key used as a password": signed_with_password(claims, public),
+        "expired": sign(exp=int(time.time()) - 60),
+        "never expires": sign(exp=None),
+        "from another project": sign(iss="https://other.supabase.co/auth/v1"),
+        "for somebody without a login": sign(aud="anon"),
+        "without a session": sign(session_id=None),
+        "with a made-up session": supabase.sign(ana.id, uuid4()),
+        "with the session of somebody else": supabase.sign(ana.id, ben.session),
+        "with a strange user": supabase.sign("' or true", ana.session),
+        "an upload token": ana.token,
+        "not a login at all": "abc",
+        "empty": "",
+    }
+
+
+def test_forged_and_expired_logins_are_refused(client, people, supabase, db):
+    for reason, token in forged(supabase, *people).items():
+        assert refused_everywhere(client, {"Authorization": f"Bearer {token}"}), reason
+    good = people[0].login["Authorization"].removeprefix("Bearer ")
+    assert refused_everywhere(client, {"Authorization": good})
+    assert refused_everywhere(client, {"Authorization": f"Basic {good}"})
+    assert refused_everywhere(client, {})
+    assert (count(db, "tokens"), count(db, "auth.users")) == (2, 2)
+
+
+def test_a_login_stops_working_at_once_after_signing_out(client, people, db):
+    ana, ben = people
+    db.execute("delete from auth.sessions where id = %s", (ana.session,))  # Supabase does this.
+    assert refused_everywhere(client, ana.login)
+    assert client.get("/tokens", headers=ben.login).status_code == 200
+
+
+def test_a_session_that_supabase_ended_is_refused(client, people, db):
+    db.execute("update auth.sessions set not_after = now() - interval '1 minute'")
+    assert refused_everywhere(client, people[0].login)
+
+
+def test_a_wrong_login_is_not_treated_as_a_visitor(client, people):
+    link = send(client, people[0])
+    wrong = {"Authorization": "Bearer abc"}
+    assert client.get(f"/reports/{link}", headers=wrong).status_code == 401
+
+
+def test_without_the_public_keys_nobody_is_let_in(client, people, monkeypatch):
+    monkeypatch.setenv("SUPABASE_URL", "http://127.0.0.1:1")
+    answer = client.get("/tokens", headers=people[0].login)
+    assert answer.status_code == 503 and "can't be checked" in answer.json()["detail"]
+
+
+def test_the_api_does_not_start_without_the_address_of_supabase(monkeypatch):
+    for wrong in ("", "http://example.com", "my-project"):
+        monkeypatch.setenv("SUPABASE_URL", wrong)
+        with pytest.raises(RuntimeError, match="SUPABASE_URL"):
+            login.supabase_url()
+    monkeypatch.setenv("SUPABASE_URL", " https://abc.supabase.co/ ")
+    assert login.supabase_url() == "https://abc.supabase.co"
+
+
+def test_only_our_own_website_may_use_the_api_in_a_browser(client, people):
+    for site, allowed in (
+        ("https://caveat-nine.vercel.app", True),
+        ("http://localhost:3000", True),
+        ("https://evil.example", False),
+        ("https://caveat-nine.vercel.app.evil.example", False),
+        ("null", False),
+    ):
+        asked = {"Origin": site, "Access-Control-Request-Method": "DELETE"}
+        asked["Access-Control-Request-Headers"] = "authorization"
+        before = client.options("/account", headers=asked)
+        # Refusals too. Otherwise the website couldn't tell people what is wrong.
+        after = client.get("/tokens", headers={"Origin": site})
+        assert after.status_code == 401
+        for answer in (before, after):
+            found = answer.headers.get("access-control-allow-origin")
+            assert found == (site if allowed else None)
+        assert "access-control-allow-credentials" not in after.headers
+
+
+# Accounts
+
+
+def test_deleting_an_account_removes_everything_of_that_user_only(client, people, db):
+    ana, ben = people
+    send(client, ana)
+    send(client, ana, agent="calendar")
+    kept = send(client, ben)
+    assert client.delete("/account", headers=ana.login).status_code == 204
+    assert db.execute("select link from reports").fetchall() == [(kept,)]
+    for table in ("auth.users", "auth.sessions", "users", "tokens", "projects"):
+        assert count(db, table) == 1, table
+    # The old login and token are worth nothing now.
+    assert refused_everywhere(client, ana.login)
+    again = client.post("/reports", headers=ana.upload, content=json.dumps(report()))
+    assert again.status_code == 401
+    assert client.get("/tokens", headers=ben.login).status_code == 200
+
+
+def test_an_account_without_tokens_can_be_deleted_too(client, people, db):
+    db.execute("delete from users where id = %s", (people[0].id,))
+    assert client.delete("/account", headers=people[0].login).status_code == 204
+    assert count(db, "auth.users") == 1
 
 
 # Tokens
@@ -251,6 +416,57 @@ def test_a_removed_token_stops_working(client, people, db):
     db.execute("delete from tokens where user_id = %s", (people[0].id,))
     answer = client.post("/reports", headers=people[0].upload, content=json.dumps(report()))
     assert answer.status_code == 401
+
+
+def test_a_token_can_be_made_named_used_and_removed(client, people, db):
+    ana = people[0]
+    db.execute("delete from users where id = %s", (ana.id,))  # As at the very first visit.
+    assert client.get("/tokens", headers=ana.login).json() == []
+    assert db.execute("select from users where id = %s", (ana.id,)).rowcount == 0
+    made = client.post("/tokens", headers=ana.login, json={"name": "  My laptop 😀 "})
+    assert made.status_code == 201
+    ana.upload["Authorization"] = f"Bearer {made.json()['token']}"
+    send(client, ana)
+    listed = client.get("/tokens", headers=ana.login)
+    assert [each["name"] for each in listed.json()] == ["My laptop 😀"]
+    assert set(listed.json()[0]) == {"id", "name", "created"}
+    assert made.json()["token"] not in listed.text  # Shown once, and never again.
+    path = f"/tokens/{listed.json()[0]['id']}"
+    assert client.delete(path, headers=ana.login).status_code == 204
+    assert client.delete(path, headers=ana.login).status_code == 404
+    refused = client.post("/reports", headers=ana.upload, content=json.dumps(report()))
+    assert refused.status_code == 401
+
+
+def test_nobody_sees_or_removes_the_tokens_of_somebody_else(client, people, db):
+    ana, ben = people
+    (own,) = client.get("/tokens", headers=ana.login).json()
+    assert own["name"] == "Ana"
+    assert [each["name"] for each in client.get("/tokens", headers=ben.login).json()] == ["Ben"]
+    assert client.delete(f"/tokens/{own['id']}", headers=ben.login).status_code == 404
+    assert count(db, "tokens") == 2
+
+
+@pytest.mark.parametrize(
+    "new",
+    [{}, {"name": ""}, {"name": "  "}, {"name": "a" * 101}, {"name": 5}, {"name": "a\0b"}]
+    + [{"name": "a\nb"}, {"name": "half \ud83d"}, {"name": "a", "user_id": str(uuid4())}],
+)
+def test_bad_names_for_tokens_are_refused(client, people, db, new):
+    headers = people[0].login | {"Content-Type": "application/json"}
+    answer = client.post("/tokens", headers=headers, content=json.dumps(new))
+    assert answer.status_code == 422 and isinstance(answer.json()["detail"], str)
+    assert count(db, "tokens") == 2
+
+
+def test_each_user_has_a_limit_of_tokens(client, people, monkeypatch):
+    ana, ben = people
+    monkeypatch.setattr(store, "MOST_TOKENS", 2)
+    codes = [
+        client.post("/tokens", headers=ana.login, json={"name": "x"}).status_code for _ in range(2)
+    ]
+    assert codes == [201, 409]
+    assert client.post("/tokens", headers=ben.login, json={"name": "x"}).status_code == 201
 
 
 def test_only_the_hash_of_a_token_is_saved(people, db):
@@ -448,15 +664,6 @@ def test_no_table_has_a_policy(db):
     assert db.execute("select count(*) from pg_policies").fetchone()[0] == 0
 
 
-def test_deleting_a_user_deletes_everything_of_that_user_only(client, people, db):
-    ana, ben = people
-    send(client, ana)
-    kept = send(client, ben)
-    db.execute("delete from users where id = %s", (ana.id,))
-    assert db.execute("select link from reports").fetchall() == [(kept,)]
-    assert [count(db, table) for table in ("users", "tokens", "projects")] == [1, 1, 1]
-
-
 def test_health_tells_what_is_wrong(client, db, monkeypatch):
     assert client.get("/health").json() == {"api": "ok", "database": "ok"}
     db.execute("alter table reports rename to hidden")
@@ -464,10 +671,16 @@ def test_health_tells_what_is_wrong(client, db, monkeypatch):
         assert "001_start.sql" in client.get("/health").json()["database"]
     finally:
         db.execute("alter table hidden rename to reports")
+    db.execute("alter table users rename constraint users_login to hidden")
+    try:
+        assert "002_login.sql" in client.get("/health").json()["database"]
+    finally:
+        db.execute("alter table users rename constraint hidden to users_login")
 
 
 def test_a_sleeping_database_gives_a_clear_answer_without_details(monkeypatch):
     monkeypatch.setenv("DATABASE_URL", "postgresql://me:geheim@127.0.0.1:1/postgres")
+    monkeypatch.setenv("SUPABASE_URL", "http://127.0.0.1:1")
     monkeypatch.setattr(service, "requests_of_address", service.RateLimit(100, 60))
     monkeypatch.setattr(service, "WAIT", 0.5)
     with TestClient(service.app) as client:

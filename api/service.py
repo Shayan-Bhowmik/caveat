@@ -2,7 +2,7 @@
 
     python scripts/run_api.py    runs it on this PC with a temporary database
 
-An upload token can only upload. Everything about a user's own reports needs that user's login.
+An upload token can only upload. Everything about a user's own things needs that user's login.
 A report that isn't yours looks exactly like one that doesn't exist.
 """
 
@@ -15,17 +15,23 @@ from contextlib import asynccontextmanager
 from typing import Annotated, Any
 from uuid import UUID
 
+import login
 import psycopg
 import store
 import uploads
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Path, Request, Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from psycopg import Connection
 from psycopg.conninfo import conninfo_to_dict, make_conninfo
 from psycopg_pool import ConnectionPool
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, StringConstraints
 
 WAIT = 10  # Seconds for a free connection to the database.
+
+# In a browser, only pages of these addresses may use this API.
+SITES = ["https://caveat-nine.vercel.app", "http://localhost:3000"]
 
 
 class RateLimit:
@@ -75,6 +81,7 @@ def connection_string() -> str:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    login.supabase_url()  # A missing setting should stop the start, not the first login.
     # Starts even if the database sleeps. Then /health says so, and other requests get a 503.
     app.state.pool = ConnectionPool(
         connection_string(),
@@ -103,12 +110,28 @@ async def safe_headers(request: Request, call_next) -> Response:
     return response
 
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=SITES,
+    allow_methods=["GET", "POST", "PATCH", "DELETE"],
+    allow_headers=["Authorization", "Content-Type"],
+)
+
+
 @app.exception_handler(psycopg.OperationalError)
 def no_database(request: Request, error: Exception) -> JSONResponse:
     print(f"Database: {type(error).__name__}", flush=True)  # The details could hold the address.
     return JSONResponse(
         {"detail": "The database can't be reached right now. Try again in a minute"}, 503
     )
+
+
+@app.exception_handler(RequestValidationError)
+def not_understood(request: Request, error: RequestValidationError) -> JSONResponse:
+    """One sentence, without repeating what was sent. Half an emoji couldn't even be sent back."""
+    first = error.errors()[0]
+    place = str(first["loc"][-1]).encode("ascii", "replace").decode()[:50]
+    return JSONResponse({"detail": f"{place}: {first['msg']}"}, 422)
 
 
 def database(request: Request) -> Iterator[Connection]:
@@ -127,31 +150,47 @@ def slow_down(request: Request) -> None:
     requests_of_address.count(address)
 
 
-def uploader(request: Request) -> UUID:
+def refused(reason: str) -> HTTPException:
+    return HTTPException(401, reason, headers={"WWW-Authenticate": "Bearer"})
+
+
+def bearer(request: Request) -> str:
     kind, _, token = request.headers.get("authorization", "").partition(" ")
+    return token if kind.lower() == "bearer" else ""
+
+
+def uploader(request: Request) -> UUID:
+    token = bearer(request)
     user = None
-    if kind.lower() == "bearer" and token.startswith(store.PREFIX):
+    if token.startswith(store.PREFIX):
         # Its own short connection: the upload that follows can be slow.
         with request.app.state.pool.connection() as db:
             user = store.user_of_token(db, token)
     if not user:
-        raise HTTPException(
-            401,
-            "This upload token is missing or not valid",
-            headers={"WWW-Authenticate": "Bearer"},
-        )
+        raise refused("This upload token is missing or not valid")
     uploads_of_user.count(user)
     return user
 
 
-def login() -> UUID | None:
-    """Who is signed in. T19 checks the Supabase login here. Until then, nobody is signed in."""
-    return None
+def signed_in(request: Request) -> UUID | None:
+    """None without a login. One that isn't valid is refused, never ignored."""
+    if "authorization" not in request.headers:
+        return None
+    try:
+        user, session = login.check(bearer(request))
+    except login.BadLogin:
+        raise refused("Your login is not valid or has expired. Sign in again") from None
+    except login.KeysNotReachable:
+        raise HTTPException(503, "Logins can't be checked right now. Try again soon") from None
+    with request.app.state.pool.connection() as db:
+        if not store.session_exists(db, user, session):
+            raise refused("You are signed out. Sign in again")
+    return user
 
 
-def owner(user: Annotated[UUID | None, Depends(login)]) -> UUID:
+def owner(user: Annotated[UUID | None, Depends(signed_in)]) -> UUID:
     if not user:
-        raise HTTPException(401, "Sign in first", headers={"WWW-Authenticate": "Bearer"})
+        raise refused("Sign in first")
     return user
 
 
@@ -173,10 +212,10 @@ def not_found() -> HTTPException:
 
 Link = Annotated[str, Path(pattern="^[A-Za-z0-9_-]{32,100}$")]
 Owner = Annotated[UUID, Depends(owner)]
-router = APIRouter(prefix="/reports", dependencies=[Depends(slow_down)])
+router = APIRouter(dependencies=[Depends(slow_down)])
 
 
-@router.post("", status_code=201)
+@router.post("/reports", status_code=201)
 def upload(
     user: Annotated[UUID, Depends(uploader)], data: Annotated[bytes, Depends(body)], db: Database
 ) -> dict[str, Any]:
@@ -192,13 +231,15 @@ def upload(
     return {"link": link, "visibility": "unlisted"}
 
 
-@router.get("")
+@router.get("/reports")
 def list_own(user: Owner, db: Database) -> list[dict[str, Any]]:
     return store.list_reports(db, user)
 
 
-@router.get("/{link}")
-def read(link: Link, user: Annotated[UUID | None, Depends(login)], db: Database) -> dict[str, Any]:
+@router.get("/reports/{link}")
+def read(
+    link: Link, user: Annotated[UUID | None, Depends(signed_in)], db: Database
+) -> dict[str, Any]:
     if not (found := store.read_report(db, link, user)):
         raise not_found()
     return found
@@ -209,17 +250,57 @@ class Change(BaseModel):
     visibility: store.Visibility
 
 
-@router.patch("/{link}")
+@router.patch("/reports/{link}")
 def change(link: Link, new: Change, user: Owner, db: Database) -> dict[str, Any]:
     if not (changed := store.set_visibility(db, link, user, new.visibility)):
         raise not_found()
     return changed
 
 
-@router.delete("/{link}", status_code=204)
+@router.delete("/reports/{link}", status_code=204)
 def delete(link: Link, user: Owner, db: Database) -> None:
     if not store.delete_report(db, link, user):
         raise not_found()
+
+
+# Without control characters. Postgres can't store some of them.
+Name = Annotated[
+    str,
+    StringConstraints(
+        strip_whitespace=True, min_length=1, max_length=100, pattern=r"^[^\x00-\x1f\x7f]+$"
+    ),
+]
+
+
+class NewToken(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    name: Name
+
+
+@router.get("/tokens")
+def list_tokens(user: Owner, db: Database) -> list[dict[str, Any]]:
+    return store.list_tokens(db, user)
+
+
+@router.post("/tokens", status_code=201)
+def create_token(new: NewToken, user: Owner, db: Database) -> dict[str, str]:
+    try:
+        return {"token": store.new_token(db, user, new.name)}
+    except store.TooManyTokens:
+        raise HTTPException(
+            409, f"You have {store.MOST_TOKENS} tokens, which is the limit. Remove one first"
+        ) from None
+
+
+@router.delete("/tokens/{token}", status_code=204)
+def delete_token(token: UUID, user: Owner, db: Database) -> None:
+    if not store.delete_token(db, token, user):
+        raise HTTPException(404, "There is no such token")
+
+
+@router.delete("/account", status_code=204)
+def delete_account(user: Owner, db: Database) -> None:
+    store.delete_account(db, user)
 
 
 app.include_router(router)
@@ -231,7 +312,8 @@ def health(request: Request) -> dict[str, str]:
     try:
         with request.app.state.pool.connection(timeout=3) as db:
             db.execute("select from reports limit 1")
-        state = "ok"
+            tied = db.execute("select from pg_constraint where conname = 'users_login'").rowcount
+        state = "ok" if tied else "is not finished. Run db/002_login.sql"
     except psycopg.errors.UndefinedTable:
         state = "has no tables yet. Run db/001_start.sql"
     except psycopg.OperationalError:

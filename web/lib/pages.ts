@@ -6,4 +6,5 @@ export const PAGES = [
   { path: "/playground", name: "Playground" },
   { path: "/benchmark", name: "Benchmark" },
   { path: "/get-started", name: "Get started" },
+  { path: "/account", name: "Account" },
 ];
